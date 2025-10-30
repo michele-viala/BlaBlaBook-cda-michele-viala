@@ -16,7 +16,7 @@
 - Matinée : Réunion pour partager le travail (Kanban) :
   - Dorian Raud : User stories et liste des routes
   - Vincent Degorce : Présentation du projet et définition des besoins
-  - Thomas Labeyrie : Chois et justification de l'architecture et Tecnologeis utilisées
+  - Thomas Labeyrie : Choix et justification de l'architecture et Tecnologeis utilisées
   - MVP - Minimun Viable Product
 - 11h : Réunion pour validation de chaque élément élaboré et détermination des éléments d'évolution envisagés par l'équipe.
 - Après-midi : Réunion pour déterminer les role de chacun des collaborateur :
@@ -28,8 +28,8 @@
   - Front-end : Wireframe (Vincent et Thomas)
   - Back-end : MCD et MLD (Doriand et Michèle)
 - Fin d'après-midi : présentation du travail fait et prévision pour le lendemain :
-  - Front : Maquette et charte Graphique
-  - Back : MPD, Dictionnaire de données et Diagrammes (si temps : use Cases).
+  - Front-end : Maquette et charte Graphique
+  - Back-end : MPD, Dictionnaire de données et Diagrammes (si temps : use Cases).
   
   - Fin de journée :
     - Thomas : mise en page du cahier des charges
