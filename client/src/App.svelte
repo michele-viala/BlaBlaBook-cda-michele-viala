@@ -3,6 +3,7 @@
 
   import BookCard from "./lib/BookCard.svelte";
   import Button from "./lib/Button.svelte";
+  import Header from "./lib/Header.svelte";
 
   const book = {
     title: "L'étranger",
@@ -18,6 +19,7 @@
 
 <main>
   <div class="main-container">
+    <Header />
     <BookCard {book} />
     <Button text={"Connexion"} />
   </div>
