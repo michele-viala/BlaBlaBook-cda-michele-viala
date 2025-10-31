@@ -1,0 +1,12 @@
+@apiBaseUrl = http://localhost:3000/api
+
+### Register user
+POST {{apiBaseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "username" : "toto",
+  "email": "toto@oclock.io",
+  "password": "P4$$Mundo",
+  "confirm": "P4$$Mundo"
+}
