@@ -17,3 +17,15 @@ export async function getOneUser(req: Request, res: Response) {
     }
     res.json(user);
 };
+
+export async function getUserBooks (req: Request, res: Response) {
+    const userId = parseInt(req.params.id);
+    const user = await prisma.user.findUnique({
+        where: { id: userId },
+        include : {books : {}}
+    })
+    if (!user) {
+        return res.status(404).json({ error: "Utilisateur non trouvé" });
+    }
+    res.json(user);
+};
