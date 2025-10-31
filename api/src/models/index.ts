@@ -1,6 +1,6 @@
 import { PrismaClient } from "../../generated/prisma/client.ts";
 
-// On exporte interfaces utiles du module
+// On exporte les interfaces utiles du module
 export * from "../../generated/prisma/client.ts";
 
 // On crée un client de connexion vers la base de données
