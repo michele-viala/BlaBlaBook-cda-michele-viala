@@ -19,7 +19,6 @@
 
 <style>
   main {
-    margin-top: 200px;
     max-width: 200px;
     border-radius: 4px;
     cursor: pointer;
@@ -39,10 +38,13 @@
   }
 
   .body {
+    font-family: "Quicksand", Arial;
+    color: var(--dark-green);
+    margin-top: 0.5rem;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: start;
-    margin-top: 0.5rem;
   }
 </style>

@@ -2,6 +2,7 @@
   import cover from "./assets/book_covers/l'étranger.jpg";
 
   import BookCard from "./lib/BookCard.svelte";
+  import Button from "./lib/Button.svelte";
 
   const book = {
     title: "L'étranger",
@@ -18,6 +19,7 @@
 <main>
   <div class="main-container">
     <BookCard {book} />
+    <Button text={"Connexion"} />
   </div>
 </main>
 
@@ -27,5 +29,8 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 50px;
+
+    padding: 5rem;
   }
 </style>
