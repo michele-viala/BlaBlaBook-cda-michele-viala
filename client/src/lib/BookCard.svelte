@@ -25,6 +25,7 @@
     cursor: pointer;
     transition: 100ms;
     padding: 0.75rem;
+    box-shadow: 0 0 10px hsla(0, 0%, 0%, 0.06);
   }
 
   main:hover {
