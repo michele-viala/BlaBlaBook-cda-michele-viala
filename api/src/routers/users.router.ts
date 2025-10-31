@@ -4,3 +4,4 @@ import * as userController from "../controllers/users.controller.ts"
 export const router = Router();
 
 router.get("/users", userController.getAllUsers);
+router.get("/users/:id", userController.getOneUser);
