@@ -3,16 +3,18 @@
 </script>
 
 <main>
-  <div class="left-container">
-    <div class="logo-container">
-      <img
-        src={logo}
-        alt=""
-        class="logo"
-      />
+  <a href="/">
+    <div class="left-container">
+      <div class="logo-container">
+        <img
+          src={logo}
+          alt=""
+          class="logo"
+        />
+      </div>
+      <h1>BlaBlaBook</h1>
     </div>
-    <h1>BlaBlaBook</h1>
-  </div>
+  </a>
 
   <nav>
     <a href="/">Connexion</a>
