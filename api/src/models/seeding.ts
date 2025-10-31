@@ -1,6 +1,6 @@
 import { prisma } from "./index.ts";
 
-// Entités -------------------------------------------------------------------------
+// Utilisateurs -------------------------------------------------------------------------
 await prisma.user.createMany({
   data: [
     { username: "Alice", email: "alice@test.com", password: "alice" },
@@ -9,55 +9,66 @@ await prisma.user.createMany({
   ],
 });
 
+// Éditeurs -------------------------------------------------------------------------
 await prisma.publisher.createMany({
-  data: [{ name: "éditeur 1" }, { name: "éditeur 2" }, { name: "éditeur 3" }],
+  data: [
+    { name: "Gallimard" },
+    { name: "Albin Michel" },
+    { name: "Actes Sud" },
+  ],
 });
 
+// Livres -------------------------------------------------------------------------
 await prisma.book.createMany({
   data: [
     {
-      title: "titre 1",
-      description: "description 1",
-      isbn: "1234567890",
-      publishDate: new Date(),
-      numberOfPages: 500,
+      title: "L'Étranger",
+      description:
+        "Roman philosophique d'Albert Camus qui explore l'absurdité de la condition humaine à travers l’histoire de Meursault.",
+      isbn: "9782070360024",
+      publishDate: new Date("1942-05-19"),
+      numberOfPages: 184,
       coverId: 1,
-      publisherId: 1,
+      publisherId: 1, // Gallimard
     },
     {
-      title: "titre 2",
-      description: "description 2",
-      isbn: "1234567891",
-      publishDate: new Date(),
-      numberOfPages: 400,
+      title: "L'Alchimiste",
+      description:
+        "Conte initiatique de Paulo Coelho suivant le voyage spirituel d’un berger andalou à la recherche de sa légende personnelle.",
+      isbn: "9782221088309",
+      publishDate: new Date("1988-04-15"),
+      numberOfPages: 210,
       coverId: 2,
-      publisherId: 2,
+      publisherId: 2, // Albin Michel
     },
     {
-      title: "titre 3",
-      description: "description 3",
-      isbn: "1234567893",
-      publishDate: new Date(),
-      numberOfPages: 300,
+      title: "Le Petit Prince",
+      description:
+        "Ode poétique et philosophique d’Antoine de Saint-Exupéry sur l’enfance, l’amour et la perte.",
+      isbn: "9782070612758",
+      publishDate: new Date("1943-04-06"),
+      numberOfPages: 96,
       coverId: 3,
-      publisherId: 3,
+      publisherId: 3, // Actes Sud
     },
   ],
 });
 
+// Auteurs -------------------------------------------------------------------------
 await prisma.author.createMany({
   data: [
-    { firstname: "john", lastname: "coucou" },
-    { firstname: "james", lastname: "hello" },
-    { firstname: "william", lastname: "hey" },
+    { firstname: "Albert", lastname: "Camus" },
+    { firstname: "Paulo", lastname: "Coelho" },
+    { firstname: "Antoine", lastname: "de Saint-Exupéry" },
   ],
+});
+
+// Thèmes -------------------------------------------------------------------------
+await prisma.theme.createMany({
+  data: [{ name: "Philosophie" }, { name: "Spiritualité" }, { name: "Poésie" }],
 });
 
 // Relations --------------------------------------------------------------------------
-await prisma.theme.createMany({
-  data: [{ name: "theme 1" }, { name: "theme 2" }, { name: "theme 3" }],
-});
-
 await prisma.booksToAuthors.createMany({
   data: [
     { bookId: 1, authorId: 1, assignedBy: "thomas" },
@@ -72,16 +83,16 @@ await prisma.usersToBooks.createMany({
       userId: 1,
       bookId: 1,
       assignedBy: "thomas",
-      note: 4,
-      comment: "commentaire 1",
-      status: "toRead",
+      note: 5,
+      comment: "Un classique intemporel sur l’absurde et la liberté.",
+      status: "finished",
     },
     {
       userId: 2,
       bookId: 2,
       assignedBy: "thomas",
-      note: 3,
-      comment: "commentaire 2",
+      note: 4,
+      comment: "Inspirant et accessible, une belle fable sur la quête de soi.",
       status: "inProgress",
     },
     {
@@ -89,16 +100,16 @@ await prisma.usersToBooks.createMany({
       bookId: 3,
       assignedBy: "thomas",
       note: 5,
-      comment: "commentaire 3",
-      status: "finished",
+      comment: "Poétique, profond et universel. À relire à tout âge.",
+      status: "toRead",
     },
   ],
 });
 
 await prisma.booksToThemes.createMany({
   data: [
-    { bookId: 1, themeId: 1, assignedBy: "thomas" },
-    { bookId: 2, themeId: 2, assignedBy: "thomas" },
-    { bookId: 3, themeId: 3, assignedBy: "thomas" },
+    { bookId: 1, themeId: 1, assignedBy: "thomas" }, // Philosophie
+    { bookId: 2, themeId: 2, assignedBy: "thomas" }, // Spiritualité
+    { bookId: 3, themeId: 3, assignedBy: "thomas" }, // Poésie
   ],
 });
