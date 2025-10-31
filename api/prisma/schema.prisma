@@ -44,7 +44,7 @@ model Book {
   isbn String @unique
   publishDate DateTime
   numberOfPages Int
-  coverId Int
+  coverId Int @unique
 
   users UsersToBooks[]
   authors BooksToAuthors[]
