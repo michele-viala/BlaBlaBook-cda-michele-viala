@@ -27,5 +27,5 @@ export async function getUserBooks (req: Request, res: Response) {
     if (!user) {
         return res.status(404).json({ error: "Utilisateur non trouvé" });
     }
-    res.json(user);
+    res.json(user.books);
 };
