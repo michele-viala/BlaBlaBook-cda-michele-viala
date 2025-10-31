@@ -1,7 +1,7 @@
 import express from "express";
+import { router } from "./routers/index.ts";
 
 export const app = express();
 
-app.get("/", (req, res) => {
-  res.send("Hello!");
-});
+app.use(router);
+
