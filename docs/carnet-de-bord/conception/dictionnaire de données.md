@@ -23,7 +23,8 @@
 |publishers |VARCHAR(100)||Edition du livre|
 |description|TEXT ||Résumé du livre|
 |number_of_pages | INT| |Nombre de page du livre|
-|cover_url| INT||Numéro du lien ver la couverture|
+|cover_id| INT||Numéro du lien ver la couverture|
+|publisher| ENTITY||id de l'éditeur|
 |created_at|TIMESTAMP|NOT NULL, DEFAULT CURRENT_TIMESTAMP|Date de création de l'utilisateur|
 |updated_at|TIMESTAMP|NOT NULL, DEFAULT CURRENT_TIMESTAMP|Date de mise à jour de l'utilisateur|
 
@@ -63,9 +64,9 @@
 |-------|------|------------------------------------------------|-------------|
 |book |ENTITY |PRIMARY KEY NOT NULL| Identifiant du livre|
 |user| ENTITY|PRIMARY KEY NOT NULL|Identifiant de l'utilisateur|
-|note|Int||Note que l'utilisateur à attribuer au livre|
-|comment|Text||Commentaire que l'utilisateur à fait sur le livre|
-|tag|enum||Avancé de lecture du livre. Il faudra faire un type tag en enumération : lu, en cours ou à lire|
+|status|enum||Avancé de lecture du livre. Il faudra faire un type tag en enumération : lu, en cours ou à lire|
+|note?|Int||Note que l'utilisateur à attribuer au livre|
+|comment?|Text||Commentaire que l'utilisateur à fait sur le livre|
 |created_at|TIMESTAMP|NOT NULL, DEFAULT CURRENT_TIMESTAMP|Date de création de l'utilisateur|
 |updated_at|TIMESTAMP|NOT NULL, DEFAULT CURRENT_TIMESTAMP|Date de mise à jour de l'utilisateur|
 
@@ -78,16 +79,7 @@
 |created_at|TIMESTAMP|NOT NULL, DEFAULT CURRENT_TIMESTAMP|Date de création de l'utilisateur|
 |updated_at|TIMESTAMP|NOT NULL, DEFAULT CURRENT_TIMESTAMP|Date de mise à jour de l'utilisateur|
 
-## Table 8 : publish_book
-
-|Champs | Type | Spécificités                                   | Description |
-|-------|------|------------------------------------------------|-------------|
-|book |ENTITY |PRIMARY KEY NOT NULL| Identifiant du livre|
-|publisher| ENTITY|PRIMARY KEY NOT NULL|Identifiant de l'éditeur|
-|created_at|TIMESTAMP|NOT NULL, DEFAULT CURRENT_TIMESTAMP|Date de création de l'utilisateur|
-|updated_at|TIMESTAMP|NOT NULL, DEFAULT CURRENT_TIMESTAMP|Date de mise à jour de l'utilisateur|
-
-## Table 9 : author_write_book
+## Table 8 : author_write_book
 
 |Champs | Type | Spécificités                                   | Description |
 |-------|------|------------------------------------------------|-------------|
