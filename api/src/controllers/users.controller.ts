@@ -11,18 +11,18 @@ export async function getAllUsers(req: Request, res: Response) {
 
 export async function getOneUser(req: Request, res: Response) {
 
-    const { userId } = req.params;
-
+    const { id } = req.params;
+    
     const user = await prisma.user.findUnique({
         where: {
-            id: parseInt(userId)
+            id: parseInt(id)
         }
     });
     if (!user) {
         return res.status(404).json({ error: "Utilisateur non trouvé" });
     }
     res.json(user);
-};
+}
 
 export async function getUserBooks(req: Request, res: Response) {
 
@@ -40,6 +40,12 @@ export async function getUserBooks(req: Request, res: Response) {
             }
         }
     });
+    //findMany retourne toujours un tableau (vide [] si rien trouvé) donc utiliser res.status
+    if (userBooks.length === 0) {
+        return res.status(404).json({ 
+            error: "Votre bibliothèque est vide" 
+        });
+    }
     res.json(userBooks)
 };
 
@@ -61,5 +67,9 @@ export async function getUserBook(req: Request, res: Response) {
             }
         }
     });
+
+    if (!userBook) {
+        res.status(404).json({ error: "livre non trouvé" })
+    }
     res.json(userBook)
 }
