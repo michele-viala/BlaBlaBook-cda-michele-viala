@@ -21,12 +21,15 @@
 
 <style>
   .main-container {
+    width: 100vw;
+    min-height: 100vh;
+
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
     gap: 50px;
 
-    padding: 5rem;
+    padding: 0 5rem;
   }
 </style>
