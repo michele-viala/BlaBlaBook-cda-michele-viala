@@ -2,7 +2,6 @@
   import BookCard from "./lib/BookCard.svelte";
   import Button from "./lib/Button.svelte";
   import Header from "./lib/Header.svelte";
-  import SearchBar from "./lib/SearchBar.svelte";
   import Footer from "./lib/Footer.svelte";
 
   const tomSawyerID = "OL26237181M";
@@ -16,7 +15,6 @@
     <Header />
     <BookCard {OLID} />
     <Button text={"Connexion"} />
-    <SearchBar />
     <Footer />
   </div>
 </main>

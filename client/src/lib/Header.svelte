@@ -1,5 +1,7 @@
 <script>
+  import { Search } from "@lucide/svelte";
   import logo from "../assets/logo.png";
+  import SearchBar from "./SearchBar.svelte";
 </script>
 
 <main>
@@ -15,6 +17,8 @@
       <h1>BlaBlaBook</h1>
     </div>
   </a>
+
+  <SearchBar />
 
   <nav>
     <a href="/">Connexion</a>
