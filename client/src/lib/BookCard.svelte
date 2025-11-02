@@ -1,18 +1,28 @@
-<script>
-  let { book } = $props();
+<script lang="ts">
+  import { onMount } from "svelte";
+  import { Book } from "./open_lib_api/requester";
+  import { getBook } from "./open_lib_api/requester";
+
+  const { OLID } = $props();
+  let book: Book = $state(new Book());
+
+  onMount(async () => {
+    book = await getBook(OLID);
+  });
 </script>
 
 <main>
   <a href="/">
     <div class="cover">
       <img
-        src={book.coverId}
+        src={book.coverURL}
         alt=""
       />
     </div>
+
     <div class="body">
       <h2>{book.title}</h2>
-      <h6>{book.author} - {book.publishDate.getFullYear()}</h6>
+      <h6>{book.authors} - {book.publishDate}</h6>
     </div>
   </a>
 </main>

@@ -1,26 +1,15 @@
 <script lang="ts">
-  import cover from "./assets/book_covers/l'étranger.jpg";
-
   import BookCard from "./lib/BookCard.svelte";
   import Button from "./lib/Button.svelte";
   import Header from "./lib/Header.svelte";
 
-  const book = {
-    title: "L'étranger",
-    description:
-      "Roman philosophique d'Albert Camus qui explore l'absurdité de la condition humaine à travers l’histoire de Meursault.",
-    author: "Albert Camus",
-    isbn: "1234567890",
-    publishDate: new Date(),
-    numberOfPages: 216,
-    coverId: cover,
-  };
+  const OLID = "OL7440033M";
 </script>
 
 <main>
   <div class="main-container">
     <Header />
-    <BookCard {book} />
+    <BookCard {OLID} />
     <Button text={"Connexion"} />
   </div>
 </main>
