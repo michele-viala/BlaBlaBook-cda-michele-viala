@@ -10,8 +10,14 @@ export async function getAllUsers(req: Request, res: Response) {
 };
 
 export async function getOneUser(req: Request, res: Response) {
-    const userId = parseInt(req.params.id);
-    const user = await prisma.user.findUnique({ where: { id: userId } });
+
+    const { userId } = req.params;
+
+    const user = await prisma.user.findUnique({
+        where: {
+            id: parseInt(userId)
+        }
+    });
     if (!user) {
         return res.status(404).json({ error: "Utilisateur non trouvé" });
     }
@@ -27,20 +33,33 @@ export async function getUserBooks(req: Request, res: Response) {
             userId: parseInt(userId)
         },
         include: {
-            book: true
+            book: {
+                select: {
+                    title: true,
+                }
+            }
         }
     });
     res.json(userBooks)
 };
 
 export async function getUserBook(req: Request, res: Response) {
-    const bookId = parseInt(req.params.bookId);
 
-    const book = await prisma.book.findUnique({
-        where: { id: bookId },
-    })
-    if (!book) {
-        return res.status(404).json({ error: "Livre non trouvé" });
-    }
-    res.json(book);
+    const { userId } = req.params;
+    const { bookId } = req.params;
+
+    const userBook = await prisma.usersToBooks.findFirst({
+        where: {
+            userId: parseInt(userId),
+            bookId: parseInt(bookId)
+        },
+        include: {
+            book: {
+                select: {
+                    title: true,
+                }
+            }
+        }
+    });
+    res.json(userBook)
 }
