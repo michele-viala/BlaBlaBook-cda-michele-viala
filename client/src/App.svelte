@@ -2,8 +2,13 @@
   import BookCard from "./lib/BookCard.svelte";
   import Button from "./lib/Button.svelte";
   import Header from "./lib/Header.svelte";
+  import SearchBar from "./lib/SearchBar.svelte";
+  import Footer from "./lib/Footer.svelte";
 
-  const OLID = "OL7440033M";
+  const tomSawyerID = "OL26237181M";
+  const fantasticMrFoxID = "OL19246197M";
+
+  const OLID = fantasticMrFoxID;
 </script>
 
 <main>
@@ -11,6 +16,8 @@
     <Header />
     <BookCard {OLID} />
     <Button text={"Connexion"} />
+    <SearchBar />
+    <Footer />
   </div>
 </main>
 
