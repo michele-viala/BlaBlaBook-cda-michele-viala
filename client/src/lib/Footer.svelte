@@ -1,5 +1,3 @@
-<script>
-</script>
 
 <main>
   <span>Copyright 2025</span>
