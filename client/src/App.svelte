@@ -4,7 +4,6 @@
   import Footer from "./lib/Footer.svelte";
 
   import Login from "./pages/Login.svelte";
-  import Register from "./pages/Register.svelte";
 
   const tomSawyerID = "OL26237181M";
   const fantasticMrFoxID = "OL19246197M";
@@ -15,6 +14,7 @@
 <main>
   <div class="main-container">
     <Header />
+    <Login />
     <Footer />
   </div>
 </main>
@@ -30,3 +30,4 @@
     align-items: center;
   }
 </style>
+
