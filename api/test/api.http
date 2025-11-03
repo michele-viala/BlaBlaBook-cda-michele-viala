@@ -5,5 +5,8 @@ POST {{apiBaseUrl}}/auth/register
 Content-Type: application/json
 
 {
-  
+  "username" : "Toto",
+  "email" : "toto@gmail.com",
+  "password": "passW0rd",
+  "confirmPassword" : "passW0rd"
 }

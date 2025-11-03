@@ -8,7 +8,7 @@ export async function getAllBooks(req: Request, res: Response){
     res.json(books)
 };
 
-export async function getOneBook(req: Request, res: Response){
+export async function getBookById(req: Request, res: Response){
 
     const { bookId } = req.params;
 
@@ -20,3 +20,7 @@ export async function getOneBook(req: Request, res: Response){
     }
     res.json(book)
 }
+
+export async function getUserLibrary(req:Request, res: Response) {
+    res.send("coucou")
+};

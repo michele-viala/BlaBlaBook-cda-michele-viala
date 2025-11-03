@@ -5,6 +5,6 @@ import {booksRouter} from "../routers/books.router.ts"
 
 export const router = Router();
 
-router.use(authRouter);
+router.use("/auth/",authRouter);
 router.use(usersRouter);
 router.use(booksRouter);
