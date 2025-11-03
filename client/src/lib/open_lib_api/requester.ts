@@ -66,7 +66,7 @@ async function fetchBook(OLID: string): Promise<OLBook> {
 }
 
 // Endpoint /authors pour récupérer les auteurs et leurs infos
-async function fetchAuthors(apiAuthors: OLAuthor[]): Promise<string[]> {
+async function fetchAuthors(apiAuthors: { key?: string }[]): Promise<string[]> {
   let authors = [];
 
   for (const apiAuthor of apiAuthors) {
