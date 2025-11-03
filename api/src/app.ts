@@ -4,7 +4,7 @@ import { prisma } from "./models/index.ts";
 
 export const app = express();
 
-app.use(router);
+app.use("/api",router);
 
 
 
