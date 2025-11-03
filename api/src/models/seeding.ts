@@ -1,5 +1,9 @@
 import { prisma } from "./index.ts";
 
+console.log("🌱 Début du seeding...");
+
+console.log("✅ Seeding terminé !");
+
 // Utilisateurs -------------------------------------------------------------------------
 await prisma.user.createMany({
   data: [
@@ -50,6 +54,106 @@ await prisma.book.createMany({
       numberOfPages: 96,
       coverId: 3,
       publisherId: 3, // Actes Sud
+    },
+    {
+      title: "1984",
+      description:
+        "Dystopie glaçante de George Orwell dépeignant un monde totalitaire où Big Brother surveille chaque pensée et chaque geste.",
+      isbn: "9782070368228",
+      publishDate: new Date("1949-06-08"),
+      numberOfPages: 342,
+      coverId: 4,
+      publisherId: 1, // Gallimard
+    },
+    {
+      title: "Le Seigneur des Anneaux",
+      description:
+        "Épopée fantastique de J.R.R. Tolkien narrant la quête de Frodon pour détruire l'Anneau unique et sauver la Terre du Milieu.",
+      isbn: "9782266154345",
+      publishDate: new Date("1954-07-29"),
+      numberOfPages: 1216,
+      coverId: 5,
+      publisherId: 2, // Albin Michel
+    },
+    {
+      title: "Cent ans de solitude",
+      description:
+        "Chef-d'œuvre de Gabriel García Márquez retraçant l'histoire tumultueuse de la famille Buendía sur plusieurs générations.",
+      isbn: "9782020238113",
+      publishDate: new Date("1967-05-30"),
+      numberOfPages: 448,
+      coverId: 6,
+      publisherId: 3, // Actes Sud
+    },
+    {
+      title: "Crime et Châtiment",
+      description:
+        "Roman psychologique de Dostoïevski explorant la conscience tourmentée d'un étudiant après avoir commis un meurtre.",
+      isbn: "9782253098898",
+      publishDate: new Date("1866-01-01"),
+      numberOfPages: 695,
+      coverId: 7,
+      publisherId: 1, // Gallimard
+    },
+    {
+      title: "Orgueil et Préjugés",
+      description:
+        "Roman romantique de Jane Austen suivant la relation complexe entre Elizabeth Bennet et Mr Darcy dans l'Angleterre du XIXe siècle.",
+      isbn: "9782290349656",
+      publishDate: new Date("1813-01-28"),
+      numberOfPages: 528,
+      coverId: 8,
+      publisherId: 2, // Albin Michel
+    },
+    {
+      title: "Les Misérables",
+      description:
+        "Fresque sociale de Victor Hugo dépeignant la France du XIXe siècle à travers le destin de Jean Valjean et sa quête de rédemption.",
+      isbn: "9782253096337",
+      publishDate: new Date("1862-04-03"),
+      numberOfPages: 1664,
+      coverId: 9,
+      publisherId: 3, // Actes Sud
+    },
+    {
+      title: "Harry Potter à l'école des sorciers",
+      description:
+        "Premier tome de la saga de J.K. Rowling introduisant le jeune Harry Potter dans le monde magique de Poudlard.",
+      isbn: "9782070584628",
+      publishDate: new Date("1997-06-26"),
+      numberOfPages: 320,
+      coverId: 10,
+      publisherId: 1, // Gallimard
+    },
+    {
+      title: "Le Comte de Monte-Cristo",
+      description:
+        "Roman d'aventures d'Alexandre Dumas narrant la vengeance méthodique d'Edmond Dantès après une injuste incarcération.",
+      isbn: "9782253098805",
+      publishDate: new Date("1844-08-28"),
+      numberOfPages: 1344,
+      coverId: 11,
+      publisherId: 2, // Albin Michel
+    },
+    {
+      title: "Fahrenheit 451",
+      description:
+        "Dystopie de Ray Bradbury où les livres sont interdits et brûlés par des pompiers dans une société obsédée par le divertissement.",
+      isbn: "9782070360048",
+      publishDate: new Date("1953-10-19"),
+      numberOfPages: 256,
+      coverId: 12,
+      publisherId: 3, // Actes Sud
+    },
+    {
+      title: "L'Odyssée",
+      description:
+        "Épopée d'Homère racontant le périlleux voyage de retour d'Ulysse après la guerre de Troie, affrontant dieux et créatures mythiques.",
+      isbn: "9782253080770",
+      publishDate: new Date("-700-01-01"),
+      numberOfPages: 432,
+      coverId: 13,
+      publisherId: 1, // Gallimard
     },
   ],
 });
@@ -103,6 +207,38 @@ await prisma.usersToBooks.createMany({
       comment: "Poétique, profond et universel. À relire à tout âge.",
       status: "toRead",
     },
+    {
+      userId: 1,
+      bookId: 4,
+      assignedBy: "thomas",
+      note: 5,
+      comment: "Stylé",
+      status: "finished",
+    },
+    {
+      userId: 1,
+      bookId: 5,
+      assignedBy: "thomas",
+      note: 5,
+      comment: "Hate de le lire",
+      status: "toRead",
+    },
+    {
+      userId: 2,
+      bookId: 6,
+      assignedBy: "thomas",
+      note: 5,
+      comment: "Hate de le lire",
+      status: "toRead",
+    },
+    {
+      userId: 3,
+      bookId: 7,
+      assignedBy: "thomas",
+      note: 5,
+      comment: "Hate de le lire",
+      status: "toRead",
+    },
   ],
 });
 
@@ -113,3 +249,5 @@ await prisma.booksToThemes.createMany({
     { bookId: 3, themeId: 3, assignedBy: "thomas" }, // Poésie
   ],
 });
+
+console.log("✅ Seeding terminé !");
