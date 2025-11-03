@@ -5,7 +5,7 @@ L'API expose des endpoints différents pour 'works' et 'books'.
 Le numéro ISBN n'est trouvable que sur un livre spécifique, donc on utilise l'endpoint '/books'.
 Le synopsis, lui, est trouvable sur l'oeuvre donc on utilise l'endpoint '/works'.
 Pour les auteurs, il faut utiliser l'endpoint '/authors'.
-Il faut donc faire plusieurs requêtes sur des endpoints différents pour récupérer toutes les données nécéssaires à notre livre.
+Il faut donc faire plusieurs requêtes sur des endpoints différents pour récupérer toutes les données nécessaires à notre livre.
 */
 
 import type { OLBook, OLWork, OLAuthor } from "./types.js";
