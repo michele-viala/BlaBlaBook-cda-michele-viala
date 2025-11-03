@@ -108,6 +108,10 @@ async function fetchDescription(apiBook: OLBook): Promise<string> {
 }
 
 async function fetchCover(apiBook: OLBook): Promise<string> {
+  if (!apiBook.covers || apiBook.covers.length === 0) {
+    // Fallback: return empty string or a default cover image URL
+    return "";
+  }
   const coverID = apiBook.covers[0];
   const url = `https://covers.openlibrary.org/b/id/${coverID}-L.jpg`;
 
