@@ -80,4 +80,24 @@
 
 On envoi un message à Loïc pour la validation des modifications.
 
-En attendant, on installe le repo BlaBlaBook.
+En attendant, on installe le repo BlaBlaBook. On peut le récupérer en le clonant et en l'instalant.
+J'intègre le carnet de bord au repo.
+
+Le projet est validé en fin de journée.
+
+### Le 31 Octobre 2025
+
+Réunion rapide pour décider de ce qu'on allait faire aujourd'hui. On a décidé de créer le schema Prisma.
+
+On a fait un liveshare pour pouvoir tous contribuer à la création.
+Lors de la création de la BDD, on a vu des incohérences avec les documents de création. On a modifié ces documents pour que le projet reste harmonieux.
+On commence à intégrer les doccuments de conception aus repo pour avoir un projet complet.
+
+En fin de matinée, on récupère le code et le projet pour ceux qui ne l'avaient pas encore fait.
+
+L'après-midi :
+- Front : création des composant svelte de base (début)
+- Back : Travail en individuel
+  - Dorian : route user(début)
+  - Michèle : route auth (début).
+

@@ -54,5 +54,4 @@ author_write_book (
     author_id #FK -> author.id   #PCK
     book_id #FK -> books.id             #PCK
 )
-
 ```

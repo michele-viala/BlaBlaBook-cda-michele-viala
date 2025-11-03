@@ -1,0 +1,9 @@
+@apiBaseUrl = http://localhost:3000/api
+
+### Register user
+POST {{apiBaseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  
+}
