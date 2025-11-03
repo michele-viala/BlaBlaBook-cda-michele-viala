@@ -1,4 +1,5 @@
 <script>
+  import Carousel from "../lib/Carousel.svelte";
 </script>
 
 <main>
@@ -12,6 +13,7 @@
   <h3>Nos coups de coeur :</h3>
 
   <div class="carousel-container">
+    <Carousel/>
   </div>
 </main>
 

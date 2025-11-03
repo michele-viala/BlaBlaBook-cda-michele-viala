@@ -4,6 +4,8 @@
   import Footer from "./lib/Footer.svelte";
 
   import Login from "./pages/Login.svelte";
+  import Register from "./pages/Register.svelte";
+  import Home from "./pages/Home.svelte";
 
   const tomSawyerID = "OL26237181M";
   const fantasticMrFoxID = "OL19246197M";
@@ -14,7 +16,7 @@
 <main>
   <div class="main-container">
     <Header />
-    <Login />
+    <Home />
     <Footer />
   </div>
 </main>
