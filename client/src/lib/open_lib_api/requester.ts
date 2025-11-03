@@ -86,6 +86,15 @@ async function fetchAuthors(apiAuthors: { key?: string }[]): Promise<string[]> {
 
 // Endpoint /works pour récupérer le synopsis
 async function fetchDescription(apiBook: OLBook): Promise<string> {
+  if (
+    !apiBook.works ||
+    !Array.isArray(apiBook.works) ||
+    apiBook.works.length === 0 ||
+    !apiBook.works[0].key
+  ) {
+    // Fallback: no work key available
+    return "";
+  }
   const key = apiBook.works[0].key;
   const url = `https://openlibrary.org${key}.json`;
 
