@@ -105,7 +105,7 @@ async function fetchCover(apiBook: OLBook): Promise<string> {
   const response = await fetch(url);
 
   if (!response.ok)
-    throw new Error("Erreur lors de la récupération du synopsis");
+    throw new Error("Erreur lors de la récupération de la couverture");
 
   return response.url;
 }
