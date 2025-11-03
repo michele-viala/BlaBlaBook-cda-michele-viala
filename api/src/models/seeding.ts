@@ -2,8 +2,6 @@ import { prisma } from "./index.ts";
 
 console.log("🌱 Début du seeding...");
 
-console.log("✅ Seeding terminé !");
-
 // Utilisateurs -------------------------------------------------------------------------
 await prisma.user.createMany({
   data: [
