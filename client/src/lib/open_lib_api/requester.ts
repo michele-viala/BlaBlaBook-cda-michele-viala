@@ -46,7 +46,7 @@ export async function getBook(OLID: string): Promise<Book> {
   book.title = apiBook.title;
   book.authors = await fetchAuthors(apiBook.authors);
   book.description = await fetchDescription(apiBook);
-  book.isbn = apiBook.isbn_10[0];
+  book.isbn = Array.isArray(apiBook.isbn_10) && apiBook.isbn_10.length > 0 ? apiBook.isbn_10[0] : "";
   book.numberOfPages = apiBook.number_of_pages;
   book.publishDate = apiBook.publish_date;
   book.coverURL = await fetchCover(apiBook);
