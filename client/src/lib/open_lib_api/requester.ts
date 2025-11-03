@@ -41,7 +41,6 @@ export class Book {
 export async function getBook(OLID: string): Promise<Book> {
   const apiBook = await fetchBook(OLID);
   const book = new Book();
-  console.log(apiBook);
 
   book.title = apiBook.title;
   book.authors = await fetchAuthors(apiBook.authors);
