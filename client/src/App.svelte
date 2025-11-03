@@ -4,6 +4,8 @@
   import Header from "./lib/Header.svelte";
   import Footer from "./lib/Footer.svelte";
 
+  import Login from "./pages/Login.svelte";
+
   const tomSawyerID = "OL26237181M";
   const fantasticMrFoxID = "OL19246197M";
 
@@ -13,8 +15,7 @@
 <main>
   <div class="main-container">
     <Header />
-    <BookCard {OLID} />
-    <Button text={"Connexion"} />
+    <Login />
     <Footer />
   </div>
 </main>
@@ -22,14 +23,11 @@
 <style>
   .main-container {
     width: 100vw;
-    min-height: 100vh;
+    height: 100vh;
 
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    gap: 50px;
-
-    padding: 0 5rem;
   }
 </style>
