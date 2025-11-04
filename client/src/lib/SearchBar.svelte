@@ -1,15 +1,35 @@
-<script>
+<script lang="ts">
   import { Search } from "@lucide/svelte";
+
+  function handleSubmit(event: SubmitEvent) {
+    // Get query string
+    event.preventDefault();
+    const formData = new FormData(event.currentTarget as HTMLFormElement);
+
+    const data = Object.fromEntries(formData);
+    console.log(data.query);
+
+    // Call OL API with the query string
+    const url = "https://openlibrary.org/search.json?q=${constructedQuery}";
+  }
 </script>
 
 <main>
-  <input
-    type="text"
-    placeholder="Rechercher un livre.."
-  />
-  <a href="/">
-    <Search />
-  </a>
+  <form
+    action=""
+    method="GET"
+    onsubmit={handleSubmit}
+  >
+    <input
+      type="text"
+      name="query"
+      placeholder="Rechercher.."
+    />
+
+    <button type="submit">
+      <Search />
+    </button>
+  </form>
 </main>
 
 <style>
@@ -20,7 +40,9 @@
     padding: 0.33rem 1rem;
     border-radius: 40px;
     color: var(--yellow);
+  }
 
+  form {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -33,13 +55,13 @@
     color: var(--yellow);
   }
 
-  a {
+  button {
     color: var(--yellow);
     opacity: 0.5;
     transition: 100ms;
   }
 
-  a:hover {
+  button:hover {
     opacity: 1;
   }
 </style>
