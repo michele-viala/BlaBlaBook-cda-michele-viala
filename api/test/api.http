@@ -10,3 +10,12 @@ Content-Type: application/json
   "password": "passW0rd!",
   "confirmPassword" : "passW0rd!"
 }
+
+### Login user
+POST {{apiBaseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "toto@gmail.com",
+  "password": "passW0rd!"
+}
