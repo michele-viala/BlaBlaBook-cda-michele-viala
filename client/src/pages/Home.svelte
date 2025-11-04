@@ -1,19 +1,40 @@
-<script>
-  import Carousel from "../lib/Carousel.svelte";
+<script lang="ts">
+  import cover1984 from "../assets/book_covers/1984.jpg";
+  import coverMonteCristo from "../assets/book_covers/monte_cristo.jpg";
+  import coverTheShining from "../assets/book_covers/the_shining.jpg";
+  import coverCrimeEtChatiment from "../assets/book_covers/crime_et_chatiment.jpg";
+  import coverLetranger from "../assets/book_covers/letranger.jpg";
+  import coverTintin from "../assets/book_covers/tintin_au_tibet.png";
+
+  const covers = [
+    cover1984,
+    coverCrimeEtChatiment,
+    coverLetranger,
+    coverMonteCristo,
+    coverTheShining,
+    coverTintin,
+  ];
 </script>
 
 <main>
-  <h1>Bienvenue sur BlaBlaBook !</h1>
+  <div class="headings">
+    <h1>Bienvenue sur BlaBlaBook !</h1>
+    <h4>
+      Gérez votre bibliothèque, découvrez des nouveaux livres et partagez vos
+      dernières lectures !
+    </h4>
+  </div>
 
-  <h4>
-    Gérez votre bibliothèque, découvrez des nouveaux livres et partagez vos
-    dernières lectures !
-  </h4>
-
-  <h3>Nos coups de coeur :</h3>
-
-  <div class="carousel-container">
-    <Carousel/>
+  <div class="gallery">
+    {#each covers as cover}
+      <div class="cover-container">
+        <img
+          class="cover"
+          src={cover}
+          alt=""
+        />
+      </div>
+    {/each}
   </div>
 </main>
 
@@ -22,9 +43,41 @@
     height: 100%;
     width: 100%;
 
+    overflow: hidden;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
+    gap: 4rem;
+  }
+
+  .headings {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .gallery {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4rem;
+  }
+
+  .cover-container {
+    height: 400px;
+    width: 250px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .cover {
+    object-fit: contain;
+
+    box-shadow: 0px 10px 20px hsla(0, 0%, 0%, 0.25);
   }
 </style>
