@@ -7,6 +7,8 @@
   import Register from "./pages/Register.svelte";
   import Home from "./pages/Home.svelte";
   import Library from "./pages/Library.svelte";
+  import BookDetails from "./pages/BookDetails.svelte";
+  import Search from "./pages/Search.svelte";
 
   const tomSawyerID = "OL26237181M";
   const fantasticMrFoxID = "OL19246197M";
@@ -17,7 +19,7 @@
 <main>
   <div class="main-container">
     <Header />
-    <Library />
+    <Search />
     <Footer />
   </div>
 </main>
