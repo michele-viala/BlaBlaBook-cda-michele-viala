@@ -55,7 +55,7 @@
       <div class="form-field">
         <label
           class="form-label"
-          for="password">Confirmation</label
+          for="password-confirm">Confirmation</label
         >
         <input
           class="form-input"
