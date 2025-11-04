@@ -2,13 +2,6 @@ import type { Request, Response, NextFunction } from "express";
 import type { Role } from "../models/index.ts";
 import { verifyAndDecodeJWT } from "../lib/tokens.ts";
 
-//on ajoute un typage à Request pour pouvoir transmettre le req aux autre middleware avec le userId et le role
-export interface AuthenticatedRequest extends Request {
-  userId?: number;
-  userRole?: string;
-}
-
-
 //Ce middleware ne laisse passer que les membres
 
 function extractAccessToken(req: Request): string {
@@ -33,24 +26,30 @@ function extractAccessToken(req: Request): string {
 // Si Prisma n'avait pas exporté le type Role, on aurait du le coder à la main de cette manière
 // type Role = "member" | "author" | "admin";
 export function checkRoles(roles: Role[]) {
-  return (req: AuthenticatedRequest, res: Response, next: NextFunction) => {
+  return (req: Request, res: Response, next: NextFunction) => {
+    try {
+      // On récupère le token
+      const accessToken = extractAccessToken(req);
 
-    //on récupère le token depuis la fonction précédente
-    const accessToken = extractAccessToken(req);
-  
-    // Valider et décoder l'`access token` (JWT) à l'aide de la librairie `jsonwebtoken`. 
-    // Récupérer l'ID de l'utilisateur depuis le payload du JWT décodé
-    const { role, userId } = verifyAndDecodeJWT(accessToken);
+      // On le vérifie / décode
+      const { role, userId } = verifyAndDecodeJWT(accessToken);
 
-    // Si le rôle de l'utilisateur n'est pas inclu dans les rôles acceptés par la fonction, alors on rejette la réponse avec une 403 - Forbidden
-    if (! roles.includes(role)) { throw new Error("Access denied"); }
+      // Vérification du rôle
+      if (!roles.includes(role)) {
+        return res.status(403).json({ message: "Access denied" });
+      }
 
-    // On accroche 'userId' et 'role' à `req` pour pouvoir s'en servir dans les middlewares suivants
-    // Note : au niveau du typage TS, on a du etendre l'interface Request d'Express afin de rajouter ses propriétés (@types/express.d.ts)
-    req.userId = userId;
-    req.userRole = role;
+      // On attache les infos à req
+      req.userId = userId;
+      req.userRole = role;
 
-    // On appelle le middleware suivant
-    next();
+      // On passe au middleware suivant
+      next();
+    } catch (err: any) {
+      // Gestion des erreurs (token manquant, invalide, etc.)
+      console.error("Auth error:", err.message);
+      return res.status(401).json({ message: "Unauthorized" });
+    }
   };
 }
+
