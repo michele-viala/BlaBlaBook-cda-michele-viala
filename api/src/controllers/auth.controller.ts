@@ -1,8 +1,26 @@
 import type { Request, Response } from "express";
 import { prisma } from "../models/index.ts";
+import z from "zod";
+
+const passwordZodSchema = z
+  .string()
+  .min(8, "password should be at least 8 caracters")
+  .regex(/[a-z]/, "password should contain a lowercased caracter")
+  .regex(/[A-Z]/, "password should contain an uppercased caracter")
+  .regex(/[0-9]/, "password should contain a number")
+  .regex(/[!@#$%^&*]/, "password should contain of of these special caracter : ! @ # $ % ^ & *");
 
 export async function registerUser(req : Request,res : Response) {
-  const {username, email, password, confirmPassword} = req.body;
+
+  //Valider les input avec le schema zod
+  const registerUserSchema = z.object({
+    username: z.string().min(1),
+    email: z.email(),
+    password : passwordZodSchema,
+    confirmPassword: passwordZodSchema
+  });
+
+  const {username, email, password, confirmPassword} = await registerUserSchema.parseAsync(req.body);
 
   //Vérification que tous les champs sont renseignés
   if (!username || !email || !password || !confirmPassword)  {
@@ -50,6 +68,7 @@ export async function registerUser(req : Request,res : Response) {
       message : "Utilisateur créé avec succès",
       user: {id : newUser.id, username : newUser.username ,email : newUser.email}
     });
+
   } catch (error) {
     console.error(error);
     res.status(500)
