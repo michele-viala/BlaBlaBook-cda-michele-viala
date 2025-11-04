@@ -10,7 +10,7 @@
 
     /* Bundler mode */
     "moduleResolution": "bundler",
-    // "allowImportingTsExtensions": true,
+    // The "allowImportingTsExtensions" option is intentionally disabled for compatibility with the router.
     "verbatimModuleSyntax": true,
     "moduleDetection": "force",
     "noEmit": false,
