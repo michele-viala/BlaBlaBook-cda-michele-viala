@@ -69,6 +69,11 @@ export type Author = Prisma.AuthorModel
  */
 export type Theme = Prisma.ThemeModel
 /**
+ * Model RefreshToken
+ * 
+ */
+export type RefreshToken = Prisma.RefreshTokenModel
+/**
  * Model UsersToBooks
  * 
  */

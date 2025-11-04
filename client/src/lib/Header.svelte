@@ -2,10 +2,12 @@
   import { Search } from "@lucide/svelte";
   import logo from "../assets/logo.png";
   import SearchBar from "./SearchBar.svelte";
+  import { isActiveLink } from "sv-router";
+  import { p } from "sv-router/generated";
 </script>
 
 <main>
-  <a href="/">
+  <a href="/home">
     <div class="left-container">
       <div class="logo-container">
         <img
@@ -21,8 +23,15 @@
   <SearchBar />
 
   <nav>
-    <a href="/">Connexion</a>
-    <a href="/">Inscription</a>
+    <a
+      href={p("/login")}
+      use:isActiveLink={{ className: "custom-class" }}>Connexion</a
+    >
+
+    <a
+      href={p("/register")}
+      use:isActiveLink={{ className: "custom-class" }}>Inscription</a
+    >
   </nav>
 </main>
 

@@ -53,6 +53,7 @@ export const ModelName = {
   Publisher: 'Publisher',
   Author: 'Author',
   Theme: 'Theme',
+  RefreshToken: 'RefreshToken',
   UsersToBooks: 'UsersToBooks',
   BooksToAuthors: 'BooksToAuthors',
   BooksToThemes: 'BooksToThemes'
@@ -95,6 +96,7 @@ export const BookScalarFieldEnum = {
   publishDate: 'publishDate',
   numberOfPages: 'numberOfPages',
   coverId: 'coverId',
+  openLibraryId: 'openLibraryId',
   publisherId: 'publisherId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -132,6 +134,17 @@ export const ThemeScalarFieldEnum = {
 } as const
 
 export type ThemeScalarFieldEnum = (typeof ThemeScalarFieldEnum)[keyof typeof ThemeScalarFieldEnum]
+
+
+export const RefreshTokenScalarFieldEnum = {
+  id: 'id',
+  token: 'token',
+  user_id: 'user_id',
+  issued_at: 'issued_at',
+  expires_at: 'expires_at'
+} as const
+
+export type RefreshTokenScalarFieldEnum = (typeof RefreshTokenScalarFieldEnum)[keyof typeof RefreshTokenScalarFieldEnum]
 
 
 export const UsersToBooksScalarFieldEnum = {

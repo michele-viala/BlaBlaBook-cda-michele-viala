@@ -58,6 +58,8 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
+
+    color: var(--dark-green);
   }
 
   .gallery {

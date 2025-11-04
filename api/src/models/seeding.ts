@@ -2,8 +2,6 @@ import { prisma } from "./index.ts";
 
 console.log("🌱 Début du seeding...");
 
-console.log("✅ Seeding terminé !");
-
 // Utilisateurs -------------------------------------------------------------------------
 await prisma.user.createMany({
   data: [
@@ -34,6 +32,7 @@ await prisma.book.createMany({
       numberOfPages: 184,
       coverId: 1,
       publisherId: 1, // Gallimard
+      openLibraryId: "id151684",
     },
     {
       title: "L'Alchimiste",
@@ -44,6 +43,7 @@ await prisma.book.createMany({
       numberOfPages: 210,
       coverId: 2,
       publisherId: 2, // Albin Michel
+      openLibraryId: "id151685"
     },
     {
       title: "Le Petit Prince",
@@ -54,6 +54,7 @@ await prisma.book.createMany({
       numberOfPages: 96,
       coverId: 3,
       publisherId: 3, // Actes Sud
+      openLibraryId: "id151686"
     },
     {
       title: "1984",
@@ -64,6 +65,7 @@ await prisma.book.createMany({
       numberOfPages: 342,
       coverId: 4,
       publisherId: 1, // Gallimard
+      openLibraryId: "id151687"
     },
     {
       title: "Le Seigneur des Anneaux",
@@ -74,6 +76,7 @@ await prisma.book.createMany({
       numberOfPages: 1216,
       coverId: 5,
       publisherId: 2, // Albin Michel
+      openLibraryId: "id151688"
     },
     {
       title: "Cent ans de solitude",
@@ -84,6 +87,7 @@ await prisma.book.createMany({
       numberOfPages: 448,
       coverId: 6,
       publisherId: 3, // Actes Sud
+      openLibraryId: "id151689"
     },
     {
       title: "Crime et Châtiment",
@@ -94,6 +98,7 @@ await prisma.book.createMany({
       numberOfPages: 695,
       coverId: 7,
       publisherId: 1, // Gallimard
+      openLibraryId: "id151699"
     },
     {
       title: "Orgueil et Préjugés",
@@ -104,6 +109,7 @@ await prisma.book.createMany({
       numberOfPages: 528,
       coverId: 8,
       publisherId: 2, // Albin Michel
+      openLibraryId: "id151610"
     },
     {
       title: "Les Misérables",
@@ -114,6 +120,7 @@ await prisma.book.createMany({
       numberOfPages: 1664,
       coverId: 9,
       publisherId: 3, // Actes Sud
+      openLibraryId: "id151698"
     },
     {
       title: "Harry Potter à l'école des sorciers",
@@ -124,6 +131,7 @@ await prisma.book.createMany({
       numberOfPages: 320,
       coverId: 10,
       publisherId: 1, // Gallimard
+      openLibraryId: "id151777"
     },
     {
       title: "Le Comte de Monte-Cristo",
@@ -134,6 +142,7 @@ await prisma.book.createMany({
       numberOfPages: 1344,
       coverId: 11,
       publisherId: 2, // Albin Michel
+      openLibraryId: "id155555"
     },
     {
       title: "Fahrenheit 451",
@@ -144,6 +153,7 @@ await prisma.book.createMany({
       numberOfPages: 256,
       coverId: 12,
       publisherId: 3, // Actes Sud
+      openLibraryId: "id15161515"
     },
     {
       title: "L'Odyssée",
@@ -154,6 +164,7 @@ await prisma.book.createMany({
       numberOfPages: 432,
       coverId: 13,
       publisherId: 1, // Gallimard
+      openLibraryId: "id151111"
     },
   ],
 });
