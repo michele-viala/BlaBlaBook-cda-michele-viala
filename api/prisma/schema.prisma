@@ -46,6 +46,7 @@ model Book {
   publishDate DateTime
   numberOfPages Int
   coverId Int @unique
+  openLibraryId String @unique
 
   users UsersToBooks[]
   authors BooksToAuthors[]

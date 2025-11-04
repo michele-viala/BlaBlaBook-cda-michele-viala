@@ -47,6 +47,7 @@ export type BookMinAggregateOutputType = {
   publishDate: Date | null
   numberOfPages: number | null
   coverId: number | null
+  openLibraryId: string | null
   publisherId: number | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -60,6 +61,7 @@ export type BookMaxAggregateOutputType = {
   publishDate: Date | null
   numberOfPages: number | null
   coverId: number | null
+  openLibraryId: string | null
   publisherId: number | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -73,6 +75,7 @@ export type BookCountAggregateOutputType = {
   publishDate: number
   numberOfPages: number
   coverId: number
+  openLibraryId: number
   publisherId: number
   createdAt: number
   updatedAt: number
@@ -102,6 +105,7 @@ export type BookMinAggregateInputType = {
   publishDate?: true
   numberOfPages?: true
   coverId?: true
+  openLibraryId?: true
   publisherId?: true
   createdAt?: true
   updatedAt?: true
@@ -115,6 +119,7 @@ export type BookMaxAggregateInputType = {
   publishDate?: true
   numberOfPages?: true
   coverId?: true
+  openLibraryId?: true
   publisherId?: true
   createdAt?: true
   updatedAt?: true
@@ -128,6 +133,7 @@ export type BookCountAggregateInputType = {
   publishDate?: true
   numberOfPages?: true
   coverId?: true
+  openLibraryId?: true
   publisherId?: true
   createdAt?: true
   updatedAt?: true
@@ -228,6 +234,7 @@ export type BookGroupByOutputType = {
   publishDate: Date
   numberOfPages: number
   coverId: number
+  openLibraryId: string
   publisherId: number
   createdAt: Date
   updatedAt: Date
@@ -264,6 +271,7 @@ export type BookWhereInput = {
   publishDate?: Prisma.DateTimeFilter<"Book"> | Date | string
   numberOfPages?: Prisma.IntFilter<"Book"> | number
   coverId?: Prisma.IntFilter<"Book"> | number
+  openLibraryId?: Prisma.StringFilter<"Book"> | string
   publisherId?: Prisma.IntFilter<"Book"> | number
   createdAt?: Prisma.DateTimeFilter<"Book"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Book"> | Date | string
@@ -281,6 +289,7 @@ export type BookOrderByWithRelationInput = {
   publishDate?: Prisma.SortOrder
   numberOfPages?: Prisma.SortOrder
   coverId?: Prisma.SortOrder
+  openLibraryId?: Prisma.SortOrder
   publisherId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -294,6 +303,7 @@ export type BookWhereUniqueInput = Prisma.AtLeast<{
   id?: number
   isbn?: string
   coverId?: number
+  openLibraryId?: string
   AND?: Prisma.BookWhereInput | Prisma.BookWhereInput[]
   OR?: Prisma.BookWhereInput[]
   NOT?: Prisma.BookWhereInput | Prisma.BookWhereInput[]
@@ -308,7 +318,7 @@ export type BookWhereUniqueInput = Prisma.AtLeast<{
   authors?: Prisma.BooksToAuthorsListRelationFilter
   themes?: Prisma.BooksToThemesListRelationFilter
   publisher?: Prisma.XOR<Prisma.PublisherScalarRelationFilter, Prisma.PublisherWhereInput>
-}, "id" | "isbn" | "coverId">
+}, "id" | "isbn" | "coverId" | "openLibraryId">
 
 export type BookOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -318,6 +328,7 @@ export type BookOrderByWithAggregationInput = {
   publishDate?: Prisma.SortOrder
   numberOfPages?: Prisma.SortOrder
   coverId?: Prisma.SortOrder
+  openLibraryId?: Prisma.SortOrder
   publisherId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -339,6 +350,7 @@ export type BookScalarWhereWithAggregatesInput = {
   publishDate?: Prisma.DateTimeWithAggregatesFilter<"Book"> | Date | string
   numberOfPages?: Prisma.IntWithAggregatesFilter<"Book"> | number
   coverId?: Prisma.IntWithAggregatesFilter<"Book"> | number
+  openLibraryId?: Prisma.StringWithAggregatesFilter<"Book"> | string
   publisherId?: Prisma.IntWithAggregatesFilter<"Book"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Book"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Book"> | Date | string
@@ -351,6 +363,7 @@ export type BookCreateInput = {
   publishDate: Date | string
   numberOfPages: number
   coverId: number
+  openLibraryId: string
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UsersToBooksCreateNestedManyWithoutBookInput
@@ -367,6 +380,7 @@ export type BookUncheckedCreateInput = {
   publishDate: Date | string
   numberOfPages: number
   coverId: number
+  openLibraryId: string
   publisherId: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -382,6 +396,7 @@ export type BookUpdateInput = {
   publishDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   numberOfPages?: Prisma.IntFieldUpdateOperationsInput | number
   coverId?: Prisma.IntFieldUpdateOperationsInput | number
+  openLibraryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UsersToBooksUpdateManyWithoutBookNestedInput
@@ -398,6 +413,7 @@ export type BookUncheckedUpdateInput = {
   publishDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   numberOfPages?: Prisma.IntFieldUpdateOperationsInput | number
   coverId?: Prisma.IntFieldUpdateOperationsInput | number
+  openLibraryId?: Prisma.StringFieldUpdateOperationsInput | string
   publisherId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -414,6 +430,7 @@ export type BookCreateManyInput = {
   publishDate: Date | string
   numberOfPages: number
   coverId: number
+  openLibraryId: string
   publisherId: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -426,6 +443,7 @@ export type BookUpdateManyMutationInput = {
   publishDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   numberOfPages?: Prisma.IntFieldUpdateOperationsInput | number
   coverId?: Prisma.IntFieldUpdateOperationsInput | number
+  openLibraryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -438,6 +456,7 @@ export type BookUncheckedUpdateManyInput = {
   publishDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   numberOfPages?: Prisma.IntFieldUpdateOperationsInput | number
   coverId?: Prisma.IntFieldUpdateOperationsInput | number
+  openLibraryId?: Prisma.StringFieldUpdateOperationsInput | string
   publisherId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -451,6 +470,7 @@ export type BookCountOrderByAggregateInput = {
   publishDate?: Prisma.SortOrder
   numberOfPages?: Prisma.SortOrder
   coverId?: Prisma.SortOrder
+  openLibraryId?: Prisma.SortOrder
   publisherId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -471,6 +491,7 @@ export type BookMaxOrderByAggregateInput = {
   publishDate?: Prisma.SortOrder
   numberOfPages?: Prisma.SortOrder
   coverId?: Prisma.SortOrder
+  openLibraryId?: Prisma.SortOrder
   publisherId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -484,6 +505,7 @@ export type BookMinOrderByAggregateInput = {
   publishDate?: Prisma.SortOrder
   numberOfPages?: Prisma.SortOrder
   coverId?: Prisma.SortOrder
+  openLibraryId?: Prisma.SortOrder
   publisherId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -602,6 +624,7 @@ export type BookCreateWithoutPublisherInput = {
   publishDate: Date | string
   numberOfPages: number
   coverId: number
+  openLibraryId: string
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UsersToBooksCreateNestedManyWithoutBookInput
@@ -617,6 +640,7 @@ export type BookUncheckedCreateWithoutPublisherInput = {
   publishDate: Date | string
   numberOfPages: number
   coverId: number
+  openLibraryId: string
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UsersToBooksUncheckedCreateNestedManyWithoutBookInput
@@ -661,6 +685,7 @@ export type BookScalarWhereInput = {
   publishDate?: Prisma.DateTimeFilter<"Book"> | Date | string
   numberOfPages?: Prisma.IntFilter<"Book"> | number
   coverId?: Prisma.IntFilter<"Book"> | number
+  openLibraryId?: Prisma.StringFilter<"Book"> | string
   publisherId?: Prisma.IntFilter<"Book"> | number
   createdAt?: Prisma.DateTimeFilter<"Book"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Book"> | Date | string
@@ -673,6 +698,7 @@ export type BookCreateWithoutUsersInput = {
   publishDate: Date | string
   numberOfPages: number
   coverId: number
+  openLibraryId: string
   createdAt?: Date | string
   updatedAt?: Date | string
   authors?: Prisma.BooksToAuthorsCreateNestedManyWithoutBookInput
@@ -688,6 +714,7 @@ export type BookUncheckedCreateWithoutUsersInput = {
   publishDate: Date | string
   numberOfPages: number
   coverId: number
+  openLibraryId: string
   publisherId: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -718,6 +745,7 @@ export type BookUpdateWithoutUsersInput = {
   publishDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   numberOfPages?: Prisma.IntFieldUpdateOperationsInput | number
   coverId?: Prisma.IntFieldUpdateOperationsInput | number
+  openLibraryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   authors?: Prisma.BooksToAuthorsUpdateManyWithoutBookNestedInput
@@ -733,6 +761,7 @@ export type BookUncheckedUpdateWithoutUsersInput = {
   publishDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   numberOfPages?: Prisma.IntFieldUpdateOperationsInput | number
   coverId?: Prisma.IntFieldUpdateOperationsInput | number
+  openLibraryId?: Prisma.StringFieldUpdateOperationsInput | string
   publisherId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -747,6 +776,7 @@ export type BookCreateWithoutAuthorsInput = {
   publishDate: Date | string
   numberOfPages: number
   coverId: number
+  openLibraryId: string
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UsersToBooksCreateNestedManyWithoutBookInput
@@ -762,6 +792,7 @@ export type BookUncheckedCreateWithoutAuthorsInput = {
   publishDate: Date | string
   numberOfPages: number
   coverId: number
+  openLibraryId: string
   publisherId: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -792,6 +823,7 @@ export type BookUpdateWithoutAuthorsInput = {
   publishDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   numberOfPages?: Prisma.IntFieldUpdateOperationsInput | number
   coverId?: Prisma.IntFieldUpdateOperationsInput | number
+  openLibraryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UsersToBooksUpdateManyWithoutBookNestedInput
@@ -807,6 +839,7 @@ export type BookUncheckedUpdateWithoutAuthorsInput = {
   publishDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   numberOfPages?: Prisma.IntFieldUpdateOperationsInput | number
   coverId?: Prisma.IntFieldUpdateOperationsInput | number
+  openLibraryId?: Prisma.StringFieldUpdateOperationsInput | string
   publisherId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -821,6 +854,7 @@ export type BookCreateWithoutThemesInput = {
   publishDate: Date | string
   numberOfPages: number
   coverId: number
+  openLibraryId: string
   createdAt?: Date | string
   updatedAt?: Date | string
   users?: Prisma.UsersToBooksCreateNestedManyWithoutBookInput
@@ -836,6 +870,7 @@ export type BookUncheckedCreateWithoutThemesInput = {
   publishDate: Date | string
   numberOfPages: number
   coverId: number
+  openLibraryId: string
   publisherId: number
   createdAt?: Date | string
   updatedAt?: Date | string
@@ -866,6 +901,7 @@ export type BookUpdateWithoutThemesInput = {
   publishDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   numberOfPages?: Prisma.IntFieldUpdateOperationsInput | number
   coverId?: Prisma.IntFieldUpdateOperationsInput | number
+  openLibraryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UsersToBooksUpdateManyWithoutBookNestedInput
@@ -881,6 +917,7 @@ export type BookUncheckedUpdateWithoutThemesInput = {
   publishDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   numberOfPages?: Prisma.IntFieldUpdateOperationsInput | number
   coverId?: Prisma.IntFieldUpdateOperationsInput | number
+  openLibraryId?: Prisma.StringFieldUpdateOperationsInput | string
   publisherId?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -896,6 +933,7 @@ export type BookCreateManyPublisherInput = {
   publishDate: Date | string
   numberOfPages: number
   coverId: number
+  openLibraryId: string
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -907,6 +945,7 @@ export type BookUpdateWithoutPublisherInput = {
   publishDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   numberOfPages?: Prisma.IntFieldUpdateOperationsInput | number
   coverId?: Prisma.IntFieldUpdateOperationsInput | number
+  openLibraryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UsersToBooksUpdateManyWithoutBookNestedInput
@@ -922,6 +961,7 @@ export type BookUncheckedUpdateWithoutPublisherInput = {
   publishDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   numberOfPages?: Prisma.IntFieldUpdateOperationsInput | number
   coverId?: Prisma.IntFieldUpdateOperationsInput | number
+  openLibraryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   users?: Prisma.UsersToBooksUncheckedUpdateManyWithoutBookNestedInput
@@ -937,6 +977,7 @@ export type BookUncheckedUpdateManyWithoutPublisherInput = {
   publishDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   numberOfPages?: Prisma.IntFieldUpdateOperationsInput | number
   coverId?: Prisma.IntFieldUpdateOperationsInput | number
+  openLibraryId?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -998,6 +1039,7 @@ export type BookSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   publishDate?: boolean
   numberOfPages?: boolean
   coverId?: boolean
+  openLibraryId?: boolean
   publisherId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1016,6 +1058,7 @@ export type BookSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   publishDate?: boolean
   numberOfPages?: boolean
   coverId?: boolean
+  openLibraryId?: boolean
   publisherId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1030,6 +1073,7 @@ export type BookSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   publishDate?: boolean
   numberOfPages?: boolean
   coverId?: boolean
+  openLibraryId?: boolean
   publisherId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
@@ -1044,12 +1088,13 @@ export type BookSelectScalar = {
   publishDate?: boolean
   numberOfPages?: boolean
   coverId?: boolean
+  openLibraryId?: boolean
   publisherId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type BookOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "isbn" | "publishDate" | "numberOfPages" | "coverId" | "publisherId" | "createdAt" | "updatedAt", ExtArgs["result"]["book"]>
+export type BookOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "title" | "description" | "isbn" | "publishDate" | "numberOfPages" | "coverId" | "openLibraryId" | "publisherId" | "createdAt" | "updatedAt", ExtArgs["result"]["book"]>
 export type BookInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   users?: boolean | Prisma.Book$usersArgs<ExtArgs>
   authors?: boolean | Prisma.Book$authorsArgs<ExtArgs>
@@ -1080,6 +1125,7 @@ export type $BookPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     publishDate: Date
     numberOfPages: number
     coverId: number
+    openLibraryId: string
     publisherId: number
     createdAt: Date
     updatedAt: Date
@@ -1517,6 +1563,7 @@ export interface BookFieldRefs {
   readonly publishDate: Prisma.FieldRef<"Book", 'DateTime'>
   readonly numberOfPages: Prisma.FieldRef<"Book", 'Int'>
   readonly coverId: Prisma.FieldRef<"Book", 'Int'>
+  readonly openLibraryId: Prisma.FieldRef<"Book", 'String'>
   readonly publisherId: Prisma.FieldRef<"Book", 'Int'>
   readonly createdAt: Prisma.FieldRef<"Book", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Book", 'DateTime'>

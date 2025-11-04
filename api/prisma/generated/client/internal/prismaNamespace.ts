@@ -1143,6 +1143,7 @@ export const BookScalarFieldEnum = {
   publishDate: 'publishDate',
   numberOfPages: 'numberOfPages',
   coverId: 'coverId',
+  openLibraryId: 'openLibraryId',
   publisherId: 'publisherId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
