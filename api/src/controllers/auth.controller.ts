@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import { prisma } from "../models/index.ts";
-import z from "zod";
+import z, { email } from "zod";
+import { generateAuthentificationTokens, saveRefreshToken, setTokensInCookies } from "../lib/tokens.ts";
 
 const passwordZodSchema = z
   .string()
@@ -10,7 +11,7 @@ const passwordZodSchema = z
   .regex(/[0-9]/, "password should contain a number")
   .regex(/[!@#$%^&*]/, "password should contain of of these special caracter : ! @ # $ % ^ & *");
 
-export async function registerUser(req : Request,res : Response) {
+export async function registerUser(req : Request, res : Response) {
 
   //Valider les input avec le schema zod
   const registerUserSchema = z.object({
@@ -75,3 +76,47 @@ export async function registerUser(req : Request,res : Response) {
     .json({ message: "Erreur lors de la création de l'utilisateur." });
   }
 };
+
+export async function loginUser (req: Request, res : Response) {
+
+  //Valider les input avec le schema zod
+  const loginUserSchema = z.object({
+    email: z.email(),
+    password : z.string()
+  });
+  const {email, password} = await loginUserSchema.parseAsync(req.body);
+  
+  //Récupérer l'utilisateur
+  const user = await prisma.user.findFirst({where: {email}});
+  
+  //Vérifier que le l'utilisateur existe
+  if (!user) {
+    return res
+      .status(401)
+      .json({message :"L'email et le mot de passe ne correspondent pas"});
+  }
+
+  //Vérifier que les mots de passe correspondent
+  const isMatching = (user.password === password); // /!\ à modifier avec argon
+  if(!isMatching){
+    return res
+      .status(401)
+      .json({message :"L'email et le mot de passe ne correspondent pas"});
+  }
+
+//Générer les tokens
+  const {accessToken, refreshToken} = generateAuthentificationTokens(user);
+  await saveRefreshToken(user, refreshToken);
+
+//Préparer les données utilisateur  à renvoyer
+  const userData = {
+    id: user.id,
+    username: user.username,
+    email: user.email,
+    role: user.role,
+  };
+
+  //Envoyer la réponse
+  setTokensInCookies(res, accessToken, refreshToken);
+  res.json({accessToken, refreshToken, user : userData});
+}
