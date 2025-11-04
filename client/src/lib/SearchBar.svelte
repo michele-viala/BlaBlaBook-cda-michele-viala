@@ -5,7 +5,7 @@
 <main>
   <input
     type="text"
-    placeholder="Rechercher un livre.."
+    placeholder="Rechercher.."
   />
   <a href="/">
     <Search />
