@@ -14,6 +14,7 @@ interface Token {
 export interface AuthPayload extends JwtPayload {
   userId: number;
   userRole: Role;
+  username: string; 
 }
 
 //Temps d'expiration des tokens
