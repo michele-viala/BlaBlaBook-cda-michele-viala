@@ -1,8 +1,27 @@
 import type { Request, Response } from "express";
 import { prisma } from "../models/index.ts";
+import z, { email } from "zod";
+import { generateAuthentificationTokens, saveRefreshToken, setTokensInCookies } from "../lib/tokens.ts";
 
-export async function registerUser(req : Request,res : Response) {
-  const {username, email, password, confirmPassword} = req.body;
+const passwordZodSchema = z
+  .string()
+  .min(8, "password should be at least 8 caracters")
+  .regex(/[a-z]/, "password should contain a lowercased caracter")
+  .regex(/[A-Z]/, "password should contain an uppercased caracter")
+  .regex(/[0-9]/, "password should contain a number")
+  .regex(/[!@#$%^&*]/, "password should contain of of these special caracter : ! @ # $ % ^ & *");
+
+export async function registerUser(req : Request, res : Response) {
+
+  //Valider les input avec le schema zod
+  const registerUserSchema = z.object({
+    username: z.string().min(1),
+    email: z.email(),
+    password : passwordZodSchema,
+    confirmPassword: passwordZodSchema
+  });
+
+  const {username, email, password, confirmPassword} = await registerUserSchema.parseAsync(req.body);
 
   //Vérification que tous les champs sont renseignés
   if (!username || !email || !password || !confirmPassword)  {
@@ -18,7 +37,7 @@ export async function registerUser(req : Request,res : Response) {
   try {
     // Vérification que l'utilisateur n'existe pas déjà
     /* SQL :
-    SELECT * FROM "User" WHERE EMAIL = $1 LIMIT 1, [email]*/
+    SELECT * FROM "User" WHERE email = $1 LIMIT 1, [email] */
     const existingUser = await prisma.user.findUnique({
       where: {email}
     });
@@ -50,11 +69,54 @@ export async function registerUser(req : Request,res : Response) {
       message : "Utilisateur créé avec succès",
       user: {id : newUser.id, username : newUser.username ,email : newUser.email}
     });
+
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Erreur lors de la création de l'utilisateur." });
+    res.status(500)
+    .json({ message: "Erreur lors de la création de l'utilisateur." });
   }
 };
 
+export async function loginUser (req: Request, res : Response) {
 
+  //Valider les input avec le schema zod
+  const loginUserSchema = z.object({
+    email: z.email(),
+    password : z.string()
+  });
+  const {email, password} = await loginUserSchema.parseAsync(req.body);
+  
+  //Récupérer l'utilisateur
+  const user = await prisma.user.findFirst({where: {email}});
+  
+  //Vérifier que le l'utilisateur existe
+  if (!user) {
+    return res
+      .status(401)
+      .json({message :"L'email et le mot de passe ne correspondent pas"});
+  }
 
+  //Vérifier que les mots de passe correspondent
+  const isMatching = (user.password === password); // /!\ à modifier avec argon
+  if(!isMatching){
+    return res
+      .status(401)
+      .json({message :"L'email et le mot de passe ne correspondent pas"});
+  }
+
+//Générer les tokens
+  const {accessToken, refreshToken} = generateAuthentificationTokens(user);
+  await saveRefreshToken(user, refreshToken);
+
+//Préparer les données utilisateur  à renvoyer
+  const userData = {
+    id: user.id,
+    username: user.username,
+    email: user.email,
+    role: user.role,
+  };
+
+  //Envoyer la réponse
+  setTokensInCookies(res, accessToken, refreshToken);
+  res.json({accessToken, refreshToken, user : userData});
+}
