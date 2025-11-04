@@ -6,7 +6,7 @@
 
 <main>
   <form
-    action="/"
+    action="/home"
     method="POST"
     onsubmit={handleSubmit}
   >
