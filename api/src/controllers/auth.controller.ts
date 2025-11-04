@@ -18,7 +18,7 @@ export async function registerUser(req : Request,res : Response) {
   try {
     // Vérification que l'utilisateur n'existe pas déjà
     /* SQL :
-    SELECT * FROM "User" WHERE EMAIL = $1 LIMIT 1, [email]*/
+    SELECT * FROM "User" WHERE email = $1 LIMIT 1, [email] */
     const existingUser = await prisma.user.findUnique({
       where: {email}
     });
@@ -52,9 +52,7 @@ export async function registerUser(req : Request,res : Response) {
     });
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: "Erreur lors de la création de l'utilisateur." });
+    res.status(500)
+    .json({ message: "Erreur lors de la création de l'utilisateur." });
   }
 };
-
-
-
