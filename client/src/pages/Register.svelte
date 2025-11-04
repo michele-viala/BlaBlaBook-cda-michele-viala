@@ -29,7 +29,7 @@
       <div class="form-field">
         <label
           class="form-label"
-          for="password">Email</label
+          for="email">Email</label
         >
         <input
           class="form-input"
