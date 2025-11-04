@@ -19,7 +19,9 @@
 <main>
   <div class="main-container">
     <Header />
-    <Search />
+
+    <Home />
+
     <Footer />
   </div>
 </main>

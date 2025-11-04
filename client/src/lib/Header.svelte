@@ -18,7 +18,7 @@
     </div>
   </a>
 
-  <!-- <SearchBar /> -->
+  <SearchBar />
 
   <nav>
     <a href="/">Connexion</a>

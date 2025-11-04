@@ -66,7 +66,12 @@
       </div>
     </div>
 
-    <button type="submit"> Inscription </button>
+    <button
+      class="form-button"
+      type="submit"
+    >
+      Inscription
+    </button>
   </form>
 </main>
 
