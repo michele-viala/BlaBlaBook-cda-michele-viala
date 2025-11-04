@@ -1,5 +1,4 @@
 <script lang="ts">
-  import BookCard from "./lib/BookCard.svelte";
   import Header from "./lib/Header.svelte";
   import Footer from "./lib/Footer.svelte";
 
