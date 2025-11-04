@@ -42,12 +42,13 @@
   main {
     height: 100%;
     width: 100%;
+    padding: 8rem 0;
 
     overflow: hidden;
 
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
     gap: 4rem;
   }
