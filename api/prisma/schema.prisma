@@ -24,6 +24,7 @@ model User {
   role Role @default(member)
 
   books UsersToBooks[]
+  refresh_tokens RefreshToken[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @default(now()) @updatedAt
@@ -45,6 +46,7 @@ model Book {
   publishDate DateTime
   numberOfPages Int
   coverId Int @unique
+  openLibraryId String @unique
 
   users UsersToBooks[]
   authors BooksToAuthors[]
@@ -99,6 +101,20 @@ model Theme {
   @@map("theme")
 }
 
+model RefreshToken {
+  id Int @id @default(autoincrement())
+
+  token String
+
+  user    User @relation(fields: [user_id], references: [id])
+  user_id Int
+
+  issued_at  DateTime @default(now())
+  expires_at DateTime
+
+  @@map("refresh_token")
+}
+
 // Relations Many-to-many ----------------------------------------------------------------------------------------------------------------
 model UsersToBooks {
   book       Book     @relation(fields: [bookId], references: [id])
@@ -148,3 +164,5 @@ model BooksToThemes {
 
   @@id([bookId, themeId])  
 }
+
+

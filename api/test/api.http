@@ -5,8 +5,17 @@ POST {{apiBaseUrl}}/auth/register
 Content-Type: application/json
 
 {
-  "username" : "toto",
-  "email": "toto@oclock.io",
-  "password": "P4$$Mundo",
-  "confirm": "P4$$Mundo"
+  "username" : "Toto",
+  "email" : "toto@gmail.com",
+  "password": "passW0rd!",
+  "confirmPassword" : "passW0rd!"
+}
+
+### Login user
+POST {{apiBaseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "toto@gmail.com",
+  "password": "passW0rd!"
 }
