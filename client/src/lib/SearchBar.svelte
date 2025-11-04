@@ -3,7 +3,6 @@
 
   function handleSubmit(event: SubmitEvent) {
     // Get query string
-    event.preventDefault();
     const formData = new FormData(event.currentTarget as HTMLFormElement);
 
     const data = Object.fromEntries(formData);
@@ -16,7 +15,7 @@
 
 <main>
   <form
-    action=""
+    action="/search"
     method="GET"
     onsubmit={handleSubmit}
   >
@@ -44,6 +43,7 @@
 
   form {
     display: flex;
+    flex-direction: row;
     justify-content: space-between;
     align-items: center;
   }

@@ -72,3 +72,8 @@ button {
 .form-button:hover {
   background-color: var(--green);
 }
+
+/* Marks the active links */
+nav a.custom-class {
+  color: var(--orange);
+}

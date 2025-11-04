@@ -1,20 +1,17 @@
 <script>
   import BookCard from "../lib/BookCard.svelte";
-  import SearchBar from "../lib/SearchBar.svelte";
+
+  const query = "victor hugo";
 
   const fantasticMrFoxID = "OL19246197M";
-
-  const OLID = fantasticMrFoxID;
 </script>
 
 <main>
-  <h1>Bonjour Thomas !</h1>
-
-  <SearchBar />
+  <h1>Résultats pour : "{query}""</h1>
 
   <div class="library-container">
-    {#each { length: 24 }}
-      <BookCard {OLID} />
+    {#each { length: 24 } as one}
+      <BookCard OLID={fantasticMrFoxID} />
     {/each}
   </div>
 </main>
