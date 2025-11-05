@@ -1,6 +1,5 @@
 import type { Request, Response } from "express";
 import { prisma } from "../models/index.ts"
-import { Prisma, type Book } from "../models/index.js";
 
 export interface FormattedBook {
     title: string;
