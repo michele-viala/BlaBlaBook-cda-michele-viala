@@ -19,3 +19,10 @@ Content-Type: application/json
   "email": "toto@gmail.com",
   "password": "passW0rd!"
 }
+
+### Déconnexion d'un utilisateur
+POST {{apiBaseUrl}}/auth/logout
+Content-Type: application/json
+Cookie: accessToken=abc123; refreshToken=xyz789
+
+{}

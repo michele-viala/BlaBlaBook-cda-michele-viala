@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import { prisma } from "../models/index.ts";
-import z, { email } from "zod";
+import z   from "zod";
 import { generateAuthentificationTokens, saveRefreshToken, setTokensInCookies } from "../lib/tokens.ts";
 
 const passwordZodSchema = z
@@ -62,12 +62,18 @@ export async function registerUser(req : Request, res : Response) {
       },
     });
 
+    //Générer les tokens
+    const {accessToken, refreshToken} = generateAuthentificationTokens(newUser);
+    await saveRefreshToken(newUser, refreshToken);
+
+
     // Réponse
+    setTokensInCookies(res, accessToken, refreshToken);
     res
     .status(201)
     .json({
       message : "Utilisateur créé avec succès",
-      user: {id : newUser.id, username : newUser.username ,email : newUser.email}
+      user: {id : newUser.id, username : newUser.username ,email : newUser.email, accessToken, refreshToken}
     });
 
   } catch (error) {
@@ -87,36 +93,59 @@ export async function loginUser (req: Request, res : Response) {
   const {email, password} = await loginUserSchema.parseAsync(req.body);
   
   //Récupérer l'utilisateur
+  /* SQL :
+  SELECT* FROM "User" WHERE "email" = $1 LIMIT 1, [email]*/
   const user = await prisma.user.findFirst({where: {email}});
   
-  //Vérifier que le l'utilisateur existe
-  if (!user) {
-    return res
-      .status(401)
-      .json({message :"L'email et le mot de passe ne correspondent pas"});
+  try {
+    //Vérifier que le l'utilisateur existe
+    if (!user) {
+      return res
+        .status(401)
+        .json({message :"L'email et le mot de passe ne correspondent pas"});
+    }
+
+    //Vérifier que les mots de passe correspondent
+    const isMatching = (user.password === password); // /!\ à modifier avec argon
+    if(!isMatching){
+      return res
+        .status(401)
+        .json({message :"L'email et le mot de passe ne correspondent pas"});
+    }
+
+  //Générer les tokens
+    const {accessToken, refreshToken} = generateAuthentificationTokens(user);
+    await saveRefreshToken(user, refreshToken);
+
+  //Préparer les données utilisateur  à renvoyer
+    const userData = {
+      id: user.id,
+      username: user.username,
+      email: user.email,
+      role: user.role,
+    };
+
+    //Envoyer la réponse
+    setTokensInCookies(res, accessToken, refreshToken);
+    res.json({accessToken, refreshToken, user : userData});
+  } catch (error) {
+    console.error(error);
+    res.status(500)
+    .json({ message: "Erreur lors de la connexion de l'utilisateur." });
   }
+};
 
-  //Vérifier que les mots de passe correspondent
-  const isMatching = (user.password === password); // /!\ à modifier avec argon
-  if(!isMatching){
-    return res
-      .status(401)
-      .json({message :"L'email et le mot de passe ne correspondent pas"});
-  }
-
-//Générer les tokens
-  const {accessToken, refreshToken} = generateAuthentificationTokens(user);
-  await saveRefreshToken(user, refreshToken);
-
-//Préparer les données utilisateur  à renvoyer
-  const userData = {
-    id: user.id,
-    username: user.username,
-    email: user.email,
-    role: user.role,
-  };
-
-  //Envoyer la réponse
-  setTokensInCookies(res, accessToken, refreshToken);
-  res.json({accessToken, refreshToken, user : userData});
+export async function logoutUser(req: Request, res: Response) {
+  try 
+    {//Supprimer le cookie contenant l'accessToken' : on remplace le cookie par deleted avec une durée de vie de 1000ms(1s)
+    res.cookie("accessToken", "DELETED", {maxAge:1000});
+    //Supprimer le cookie contemant le refreshToken : même méthode que pour l'accessToken.
+    res.cookie("refreshToken", "DELETED", {maxAge: 1000});
+    //Réponse de succes
+    res.status(204).send();
+} catch (error) {
+    console.error(error);
+    res.status(500)
+    .json({ message: "Erreur lors de la deconexion de l'utilisateur." });
+}
 }
