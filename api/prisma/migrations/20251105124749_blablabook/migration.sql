@@ -85,7 +85,7 @@ CREATE TABLE "UsersToBooks" (
     "comment" TEXT,
     "status" "Status",
     "assignedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "assignedBy" TEXT NOT NULL,
+    "assignedBy" TEXT NOT NULL DEFAULT 'system',
 
     CONSTRAINT "UsersToBooks_pkey" PRIMARY KEY ("bookId","userId")
 );
@@ -95,7 +95,7 @@ CREATE TABLE "BooksToAuthors" (
     "bookId" INTEGER NOT NULL,
     "authorId" INTEGER NOT NULL,
     "assignedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "assignedBy" TEXT NOT NULL,
+    "assignedBy" TEXT NOT NULL DEFAULT 'system',
 
     CONSTRAINT "BooksToAuthors_pkey" PRIMARY KEY ("bookId","authorId")
 );
@@ -105,7 +105,7 @@ CREATE TABLE "BooksToThemes" (
     "bookId" INTEGER NOT NULL,
     "themeId" INTEGER NOT NULL,
     "assignedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "assignedBy" TEXT NOT NULL,
+    "assignedBy" TEXT NOT NULL DEFAULT 'system',
 
     CONSTRAINT "BooksToThemes_pkey" PRIMARY KEY ("bookId","themeId")
 );

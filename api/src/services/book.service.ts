@@ -5,13 +5,42 @@ import type { OpenLibraryBookData, AddBookResult } from '../types/book.types.ts'
  * Ajoute un livre à la bibliothèque d'un utilisateur
  * Crée le livre s'il n'existe pas, ainsi que ses relations
  */
-export async function addBookToUserLibrary(
-  userId: number,
-  bookData: OpenLibraryBookData
-): Promise<AddBookResult> {
+export async function addBookToUserLibrary(userId: number,bookData: OpenLibraryBookData): Promise<AddBookResult> {
+
+    // 1. Vérifier si le livre existe déjà dans la bibliothèque du user
+    const existingUserBook = await prisma.usersToBooks.findFirst({
+    where: {
+      userId: userId,
+      book: {
+        OR: [
+          { isbn: bookData.isbn },
+          { openLibraryId: bookData.openLibraryId }
+        ]
+      }
+    },
+    include: {
+      book: {
+        include: {
+          authors: { include: { author: true } },
+          publisher: true,
+          themes: { include: { theme: true } }
+        }
+      }
+    }
+  });
+
+  // Si le user a déjà ce livre → STOP
+  if (existingUserBook) {
+    return {
+      success: false,
+      message: 'Ce livre est déjà dans votre bibliothèque',
+      book: existingUserBook.book,
+      alreadyInLibrary: true
+    };
+  }
     
-    // 1. Vérifier si le livre existe déjà
-    let book = await prisma.book.findFirst({
+    // 2. Vérifier si le livre existe en BDD mais n'est pas rattaché au user
+    let book = await prisma.book.findUnique({
       where: {openLibraryId: bookData.openLibraryId},
       include: {
         authors: { include: { author: true } },
@@ -20,9 +49,9 @@ export async function addBookToUserLibrary(
       }
     });
 
-    // 2. Si le livre n'existe pas, le créer avec ses relations
+    // 3. Si le livre n'existe pas, le créer avec ses relations
     if (!book) {
-      // 2a. Gérer le Publisher
+      // 3a. Gérer le Publisher
       const publisher = await prisma.publisher.upsert({
         where: { name: bookData.publisher.name },
         update: {},
@@ -31,7 +60,7 @@ export async function addBookToUserLibrary(
         }
       });
 
-      // 2b. Gérer les Authors
+      // 3b. Gérer les Authors
       const authorIds: number[] = [];
       for (const authorData of bookData.authors) {
         const author = await prisma.author.upsert({
@@ -46,7 +75,7 @@ export async function addBookToUserLibrary(
         authorIds.push(author.id);
       }
 
-      // 2c. Gérer les Themes (optionnel)
+      // 3c. Gérer les Themes 
       const themeIds: number[] = [];
       if (bookData.themes && bookData.themes.length > 0) {
         for (const themeData of bookData.themes) {
@@ -59,7 +88,7 @@ export async function addBookToUserLibrary(
         }
       }
 
-      // 2d. Créer le livre
+      // 3d. Créer le livre avec ses relations
       book = await prisma.book.create({
         data: {
           title: bookData.title,
@@ -87,25 +116,6 @@ export async function addBookToUserLibrary(
           themes: { include: { theme: true } }
         }
       });
-    }
-
-    // 3. Vérifier si déjà dans la bibliothèque
-    const existingUserBook = await prisma.usersToBooks.findUnique({
-      where: {
-        userId_bookId: {
-          userId: userId,
-          bookId: book.id
-        }
-      }
-    });
-
-    if (existingUserBook) {
-      return {
-        success: false,
-        message: 'Ce livre est déjà dans votre bibliothèque',
-        book: book,
-        alreadyInLibrary: true
-      };
     }
 
     // 4. Ajouter à la bibliothèque
@@ -139,13 +149,13 @@ export async function getUserLibrary(userId: number) {
           }
         }
       },
-      orderBy: { createdAt: 'desc' }
+      orderBy: { assignedAt: 'desc' }
     });
 
     type UserBook = typeof userBooks[0];
 
     return userBooks.map((userBook: UserBook) => ({
       ...userBook.book,
-      addedAt: userBook.createdAt
+      addedAt: userBook.assignedAt
     }));
 }
