@@ -2,22 +2,17 @@
   import { Search } from "@lucide/svelte";
   import { searchBook } from "./open_lib_api/requester.ts";
 
-  async function handleSubmit(event: SubmitEvent) {
-    // Get query string
-    const formData = new FormData(event.currentTarget as HTMLFormElement);
-
-    const data = Object.fromEntries(formData);
-    console.log("query: ", data.query);
-  }
+  let { value = $bindable(), handleSubmit } = $props();
 </script>
 
 <main>
   <form
-    action="/search"
+    action=""
     method="GET"
     onsubmit={handleSubmit}
   >
     <input
+      bind:value
       type="text"
       name="query"
       placeholder="Rechercher.."
@@ -33,10 +28,11 @@
   main {
     max-width: 500px;
     width: 100%;
-    background-color: var(--green);
     padding: 0.33rem 1rem;
     border-radius: 40px;
     color: var(--yellow);
+    background-color: var(--transparent-yellow);
+    border: 2px solid var(--orange);
   }
 
   form {
@@ -50,12 +46,15 @@
     width: 100%;
     font-size: 1rem;
     font-weight: 600;
-    color: var(--yellow);
+    color: var(--orange);
+  }
+
+  input::placeholder {
+    color: var(--orange);
   }
 
   button {
-    color: var(--yellow);
-    opacity: 0.5;
+    color: var(--orange);
     transition: 100ms;
   }
 

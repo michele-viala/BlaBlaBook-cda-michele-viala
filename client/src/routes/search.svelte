@@ -1,23 +1,27 @@
-<script>
+<script lang="ts">
   import BookCard from "../lib/BookCard.svelte";
-  import placeholderCover from "../assets/book_covers/placeholder.png";
+  import SearchBar from "../lib/SearchBar.svelte";
   import Loader from "../lib/Loader.svelte";
+  import placeholderCover from "../assets/book_covers/placeholder.png";
   import { Plus } from "@lucide/svelte";
   import { onMount } from "svelte";
   import { searchBook } from "../lib/open_lib_api/requester.ts";
 
-  const query = "victor hugo";
-
-  const fantasticMrFoxID = "OL19246197M";
-
+  let query = $state("");
   let results = $state([]);
 
-  onMount(async () => {
-    results = await searchBook("bukowski");
-  });
+  async function handleSubmit(event: SubmitEvent) {
+    event.preventDefault();
+    results = await searchBook(query);
+  }
 </script>
 
 <main>
+  <SearchBar
+    bind:value={query}
+    {handleSubmit}
+  />
+
   {#if results.numFound > 0}
     <h1>{results.numFound} résultats pour : "{results.q}"</h1>
 
@@ -94,7 +98,7 @@
 
   .table-container {
     width: 80%;
-    padding: 2rem;
+    padding: 0 2rem;
 
     display: flex;
     justify-content: center;
@@ -107,16 +111,8 @@
   .table {
     width: 100%;
     border-collapse: collapse;
-    font-family:
-      system-ui,
-      -apple-system,
-      "Segoe UI",
-      Roboto,
-      Arial,
-      sans-serif;
     font-size: 0.95rem;
     color: #212529;
-    background-color: #fff;
   }
 
   /* Bordures et espacements */
