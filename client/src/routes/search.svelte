@@ -13,7 +13,7 @@
   let results = $state([]);
 
   onMount(async () => {
-    results = await searchBook("un sac de billes");
+    results = await searchBook("bukowski");
   });
 </script>
 
@@ -21,62 +21,60 @@
   {#if results.numFound > 0}
     <h1>{results.numFound} résultats pour : "{results.q}"</h1>
 
-    <div class="library-container">
-      <!-- {#each { length: 24 } as one}
-      <BookCard OLID={fantasticMrFoxID} />
-    {/each} -->
+    <div class="table-container">
+      <table class="table table-striped table-hover">
+        <thead>
+          <tr>
+            <th>Couverture</th>
+            <th>Titre</th>
+            <th></th>
+            <th>Auteur(s)</th>
+            <th>Parution</th>
+          </tr>
+        </thead>
 
-      <div class="table-container">
-        <table class="table table-striped table-hover">
-          <thead>
+        <tbody>
+          {#each results.docs as doc}
             <tr>
-              <th>Couverture</th>
-              <th>Titre</th>
-              <th></th>
-              <th>Auteur(s)</th>
-              <th>Parution</th>
+              <td>
+                {#if doc.cover_i}
+                  <img
+                    src="https://covers.openlibrary.org/b/id/{doc.cover_i}-L.jpg"
+                    width="60"
+                    height="90"
+                    alt="Couverture : {doc.title}"
+                  />
+                {:else}
+                  <img
+                    src={placeholderCover}
+                    width="60"
+                    height="90"
+                    alt="Couverture manquante"
+                  />
+                {/if}
+              </td>
+
+              <td class="title-cell">
+                {doc.title}
+              </td>
+
+              <td>
+                <button class="add-button">
+                  <Plus />
+                </button>
+              </td>
+
+              <td class="author-cell">
+                {#each doc.author_name as author}
+                  <div>{author}</div>
+                {/each}
+              </td>
+
+              <td>{doc.first_publish_year}</td>
             </tr>
-          </thead>
-
-          <tbody>
-            {#each results.docs as doc}
-              <tr>
-                <td>
-                  {#if doc.cover_i}
-                    <img
-                      src="https://covers.openlibrary.org/b/id/{doc.cover_i}-L.jpg"
-                      width="60"
-                      height="90"
-                      alt="Couverture : {doc.title}"
-                    />
-                  {:else}
-                    <img
-                      src={placeholderCover}
-                      width="60"
-                      height="90"
-                      alt="Couverture manquante"
-                    />
-                  {/if}
-                </td>
-
-                <td>
-                  {doc.title}
-                </td>
-
-                <td>
-                  <button class="add-button">
-                    <Plus />
-                  </button>
-                </td>
-
-                <td>{doc.author_name}</td>
-
-                <td>{doc.first_publish_year}</td>
-              </tr>
-            {/each}
-          </tbody>
-        </table>
-      </div>
+          {/each}
+        </tbody>
+      </table>
     </div>
   {:else}
     <Loader />
@@ -94,8 +92,8 @@
     gap: 2rem;
   }
 
-  .library-container {
-    width: 100%;
+  .table-container {
+    width: 80%;
     padding: 2rem;
 
     display: flex;
@@ -126,7 +124,7 @@
   .table td {
     padding: 0.75rem;
     vertical-align: middle;
-    text-align: center;
+    text-align: left;
   }
 
   /* En-tête */
@@ -145,6 +143,10 @@
   .table td:first-child img {
     display: block; /* Supprime l’espace blanc sous l’image */
     margin: 0 auto; /* Centre l’image dans la cellule */
+  }
+
+  .author-cell {
+    text-wrap: nowrap;
   }
 
   .table-hover tbody tr {
@@ -170,9 +172,16 @@
   }
 
   .add-button {
+    height: 36px;
+    width: 36px;
+
     border-radius: 100%;
     padding: 5px;
     transition: 150ms;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
   .add-button:hover {
