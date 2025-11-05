@@ -8,7 +8,7 @@ Pour les auteurs, il faut utiliser l'endpoint '/authors'.
 Il faut donc faire plusieurs requêtes sur des endpoints différents pour récupérer toutes les données nécessaires à notre livre.
 */
 
-import type { OLBook, OLWork, OLAuthor } from "./types.js";
+import type { OLDoc, OLBook, OLWork, OLAuthor } from "./types.js";
 
 export class Book {
   title: string;
@@ -36,6 +36,30 @@ export class Book {
     this.numberOfPages = numberOfPages;
     this.coverURL = coverURL;
   }
+}
+
+export async function searchBook(query: string) {
+  const response = await fetch(
+    `https://openlibrary.org/search.json?q=${query}`
+  );
+
+  if (!response.ok)
+    throw new Error("Erreur lors de la récupération des livres");
+
+  const data = await response.json();
+
+  // On transforme les résultats en données simplifiées
+  // const results = data.docs.map((doc: OLDoc) => {
+  //   return {
+  //     title: doc.title,
+  //     authors: doc.author_name,
+  //     publishDate: doc.first_publish_year,
+  //     coverID: doc.cover_edition_key,
+  //   };
+  // });
+
+  // return results;
+  return data;
 }
 
 export async function getBook(OLID: string): Promise<Book> {

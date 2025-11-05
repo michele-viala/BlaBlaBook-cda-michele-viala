@@ -1,15 +1,13 @@
 <script lang="ts">
   import { Search } from "@lucide/svelte";
+  import { searchBook } from "./open_lib_api/requester.ts";
 
-  function handleSubmit(event: SubmitEvent) {
+  async function handleSubmit(event: SubmitEvent) {
     // Get query string
     const formData = new FormData(event.currentTarget as HTMLFormElement);
 
     const data = Object.fromEntries(formData);
-    console.log(data.query);
-
-    // Call OL API with the query string
-    const url = "https://openlibrary.org/search.json?q=${constructedQuery}";
+    console.log("query: ", data.query);
   }
 </script>
 
