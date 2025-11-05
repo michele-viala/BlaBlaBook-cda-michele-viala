@@ -1,5 +1,6 @@
 import { Router} from "express";
 import * as authController from "../controllers/auth.controller.ts";
+import { checkRoles } from "../middlewares/acces-control-middleware.ts";
 
 export const router = Router();
 
@@ -9,4 +10,4 @@ router.post("/login", authController.loginUser);
 router.post("/logout", authController.logoutUser);
 
 //route privé
-//router.get("/profile", authController.getProfile)
+router.get("/profile", checkRoles(["member", "admin"]),authController.getProfile)
