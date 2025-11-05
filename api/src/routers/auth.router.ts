@@ -7,6 +7,7 @@ export const router = Router();
 //route publique
 router.post("/register", authController.registerUser);
 router.post("/login", authController.loginUser);
+router.post("/refresh", authController.refreshTokens);
 router.post("/logout", authController.logoutUser);
 
 //route privé

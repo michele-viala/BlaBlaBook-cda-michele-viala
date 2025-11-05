@@ -1,4 +1,5 @@
 @apiBaseUrl = http://localhost:3000/api
+@apiKey = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsInJvbGUiOiJtZW1iZXIiLCJ1c2VybmFtZSI6IlRvdG8iLCJpYXQiOjE3NjIzNDY5NTAsImV4cCI6MTc2MjM1MDU1MH0.AcBE9SRDOx4EeqQq8Q51PUw6M1WPc9tglLFJLRVFYWM
 
 ### Register user
 POST {{apiBaseUrl}}/auth/register
@@ -26,3 +27,8 @@ Content-Type: application/json
 Cookie: accessToken=abc123; refreshToken=xyz789
 
 {}
+
+### Voir le profil
+GET {{apiBaseUrl}}/auth/profile
+Authorization: Bearer {{apiKey}}
+
