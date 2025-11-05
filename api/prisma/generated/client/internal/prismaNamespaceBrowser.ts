@@ -119,6 +119,7 @@ export const AuthorScalarFieldEnum = {
   id: 'id',
   firstname: 'firstname',
   lastname: 'lastname',
+  openLibraryId: 'openLibraryId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const

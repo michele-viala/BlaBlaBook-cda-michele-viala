@@ -37,6 +37,7 @@ export type AuthorMinAggregateOutputType = {
   id: number | null
   firstname: string | null
   lastname: string | null
+  openLibraryId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -45,6 +46,7 @@ export type AuthorMaxAggregateOutputType = {
   id: number | null
   firstname: string | null
   lastname: string | null
+  openLibraryId: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -53,6 +55,7 @@ export type AuthorCountAggregateOutputType = {
   id: number
   firstname: number
   lastname: number
+  openLibraryId: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -71,6 +74,7 @@ export type AuthorMinAggregateInputType = {
   id?: true
   firstname?: true
   lastname?: true
+  openLibraryId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -79,6 +83,7 @@ export type AuthorMaxAggregateInputType = {
   id?: true
   firstname?: true
   lastname?: true
+  openLibraryId?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -87,6 +92,7 @@ export type AuthorCountAggregateInputType = {
   id?: true
   firstname?: true
   lastname?: true
+  openLibraryId?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -182,6 +188,7 @@ export type AuthorGroupByOutputType = {
   id: number
   firstname: string
   lastname: string
+  openLibraryId: string | null
   createdAt: Date
   updatedAt: Date
   _count: AuthorCountAggregateOutputType | null
@@ -213,6 +220,7 @@ export type AuthorWhereInput = {
   id?: Prisma.IntFilter<"Author"> | number
   firstname?: Prisma.StringFilter<"Author"> | string
   lastname?: Prisma.StringFilter<"Author"> | string
+  openLibraryId?: Prisma.StringNullableFilter<"Author"> | string | null
   createdAt?: Prisma.DateTimeFilter<"Author"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Author"> | Date | string
   books?: Prisma.BooksToAuthorsListRelationFilter
@@ -222,6 +230,7 @@ export type AuthorOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   firstname?: Prisma.SortOrder
   lastname?: Prisma.SortOrder
+  openLibraryId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   books?: Prisma.BooksToAuthorsOrderByRelationAggregateInput
@@ -229,6 +238,7 @@ export type AuthorOrderByWithRelationInput = {
 
 export type AuthorWhereUniqueInput = Prisma.AtLeast<{
   id?: number
+  openLibraryId?: string
   AND?: Prisma.AuthorWhereInput | Prisma.AuthorWhereInput[]
   OR?: Prisma.AuthorWhereInput[]
   NOT?: Prisma.AuthorWhereInput | Prisma.AuthorWhereInput[]
@@ -237,12 +247,13 @@ export type AuthorWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Author"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Author"> | Date | string
   books?: Prisma.BooksToAuthorsListRelationFilter
-}, "id">
+}, "id" | "openLibraryId">
 
 export type AuthorOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   firstname?: Prisma.SortOrder
   lastname?: Prisma.SortOrder
+  openLibraryId?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.AuthorCountOrderByAggregateInput
@@ -259,6 +270,7 @@ export type AuthorScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"Author"> | number
   firstname?: Prisma.StringWithAggregatesFilter<"Author"> | string
   lastname?: Prisma.StringWithAggregatesFilter<"Author"> | string
+  openLibraryId?: Prisma.StringNullableWithAggregatesFilter<"Author"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Author"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Author"> | Date | string
 }
@@ -266,6 +278,7 @@ export type AuthorScalarWhereWithAggregatesInput = {
 export type AuthorCreateInput = {
   firstname: string
   lastname: string
+  openLibraryId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   books?: Prisma.BooksToAuthorsCreateNestedManyWithoutAuthorInput
@@ -275,6 +288,7 @@ export type AuthorUncheckedCreateInput = {
   id?: number
   firstname: string
   lastname: string
+  openLibraryId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   books?: Prisma.BooksToAuthorsUncheckedCreateNestedManyWithoutAuthorInput
@@ -283,6 +297,7 @@ export type AuthorUncheckedCreateInput = {
 export type AuthorUpdateInput = {
   firstname?: Prisma.StringFieldUpdateOperationsInput | string
   lastname?: Prisma.StringFieldUpdateOperationsInput | string
+  openLibraryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   books?: Prisma.BooksToAuthorsUpdateManyWithoutAuthorNestedInput
@@ -292,6 +307,7 @@ export type AuthorUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   firstname?: Prisma.StringFieldUpdateOperationsInput | string
   lastname?: Prisma.StringFieldUpdateOperationsInput | string
+  openLibraryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   books?: Prisma.BooksToAuthorsUncheckedUpdateManyWithoutAuthorNestedInput
@@ -301,6 +317,7 @@ export type AuthorCreateManyInput = {
   id?: number
   firstname: string
   lastname: string
+  openLibraryId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -308,6 +325,7 @@ export type AuthorCreateManyInput = {
 export type AuthorUpdateManyMutationInput = {
   firstname?: Prisma.StringFieldUpdateOperationsInput | string
   lastname?: Prisma.StringFieldUpdateOperationsInput | string
+  openLibraryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -316,6 +334,7 @@ export type AuthorUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   firstname?: Prisma.StringFieldUpdateOperationsInput | string
   lastname?: Prisma.StringFieldUpdateOperationsInput | string
+  openLibraryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -324,6 +343,7 @@ export type AuthorCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   firstname?: Prisma.SortOrder
   lastname?: Prisma.SortOrder
+  openLibraryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -336,6 +356,7 @@ export type AuthorMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   firstname?: Prisma.SortOrder
   lastname?: Prisma.SortOrder
+  openLibraryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -344,6 +365,7 @@ export type AuthorMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   firstname?: Prisma.SortOrder
   lastname?: Prisma.SortOrder
+  openLibraryId?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -355,6 +377,10 @@ export type AuthorSumOrderByAggregateInput = {
 export type AuthorScalarRelationFilter = {
   is?: Prisma.AuthorWhereInput
   isNot?: Prisma.AuthorWhereInput
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
 }
 
 export type AuthorCreateNestedOneWithoutBooksInput = {
@@ -374,6 +400,7 @@ export type AuthorUpdateOneRequiredWithoutBooksNestedInput = {
 export type AuthorCreateWithoutBooksInput = {
   firstname: string
   lastname: string
+  openLibraryId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -382,6 +409,7 @@ export type AuthorUncheckedCreateWithoutBooksInput = {
   id?: number
   firstname: string
   lastname: string
+  openLibraryId?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -405,6 +433,7 @@ export type AuthorUpdateToOneWithWhereWithoutBooksInput = {
 export type AuthorUpdateWithoutBooksInput = {
   firstname?: Prisma.StringFieldUpdateOperationsInput | string
   lastname?: Prisma.StringFieldUpdateOperationsInput | string
+  openLibraryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -413,6 +442,7 @@ export type AuthorUncheckedUpdateWithoutBooksInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   firstname?: Prisma.StringFieldUpdateOperationsInput | string
   lastname?: Prisma.StringFieldUpdateOperationsInput | string
+  openLibraryId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -452,6 +482,7 @@ export type AuthorSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   id?: boolean
   firstname?: boolean
   lastname?: boolean
+  openLibraryId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   books?: boolean | Prisma.Author$booksArgs<ExtArgs>
@@ -462,6 +493,7 @@ export type AuthorSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   id?: boolean
   firstname?: boolean
   lastname?: boolean
+  openLibraryId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["author"]>
@@ -470,6 +502,7 @@ export type AuthorSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   id?: boolean
   firstname?: boolean
   lastname?: boolean
+  openLibraryId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["author"]>
@@ -478,11 +511,12 @@ export type AuthorSelectScalar = {
   id?: boolean
   firstname?: boolean
   lastname?: boolean
+  openLibraryId?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AuthorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "firstname" | "lastname" | "createdAt" | "updatedAt", ExtArgs["result"]["author"]>
+export type AuthorOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "firstname" | "lastname" | "openLibraryId" | "createdAt" | "updatedAt", ExtArgs["result"]["author"]>
 export type AuthorInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   books?: boolean | Prisma.Author$booksArgs<ExtArgs>
   _count?: boolean | Prisma.AuthorCountOutputTypeDefaultArgs<ExtArgs>
@@ -499,6 +533,7 @@ export type $AuthorPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     id: number
     firstname: string
     lastname: string
+    openLibraryId: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["author"]>
@@ -928,6 +963,7 @@ export interface AuthorFieldRefs {
   readonly id: Prisma.FieldRef<"Author", 'Int'>
   readonly firstname: Prisma.FieldRef<"Author", 'String'>
   readonly lastname: Prisma.FieldRef<"Author", 'String'>
+  readonly openLibraryId: Prisma.FieldRef<"Author", 'String'>
   readonly createdAt: Prisma.FieldRef<"Author", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"Author", 'DateTime'>
 }

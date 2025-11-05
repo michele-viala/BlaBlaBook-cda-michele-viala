@@ -80,6 +80,8 @@ model Author {
   firstname String
   lastname String
 
+  openLibraryId String?  @unique
+
   books BooksToAuthors[]
 
   createdAt DateTime @default(now())
