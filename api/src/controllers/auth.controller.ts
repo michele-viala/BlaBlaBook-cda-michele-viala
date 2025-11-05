@@ -148,4 +148,22 @@ export async function logoutUser(req: Request, res: Response) {
     res.status(500)
     .json({ message: "Erreur lors de la deconexion de l'utilisateur." });
 }
+};
+
+export async function getProfile (req :Request, res: Response) {
+  // On récupère l'id de l'utilisateur grace au middleware checkRoles
+  const userId = req.userId;
+  // on cherche l'utilisateur dans le BDD
+  /*SQL : 
+  SELECT id, username, email, created_at, updated_at
+  FROM user
+  WHERE id = userId;
+  */
+  const user = await prisma.user.findUnique({
+    where: {id: userId},
+    omit :{password: true}
+  });
+
+  //Réponse
+  res.json(user);
 }
