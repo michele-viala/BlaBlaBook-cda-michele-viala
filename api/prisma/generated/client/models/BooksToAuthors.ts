@@ -261,7 +261,7 @@ export type BooksToAuthorsScalarWhereWithAggregatesInput = {
 
 export type BooksToAuthorsCreateInput = {
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
   book: Prisma.BookCreateNestedOneWithoutAuthorsInput
   author: Prisma.AuthorCreateNestedOneWithoutBooksInput
 }
@@ -270,7 +270,7 @@ export type BooksToAuthorsUncheckedCreateInput = {
   bookId: number
   authorId: number
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
 }
 
 export type BooksToAuthorsUpdateInput = {
@@ -291,7 +291,7 @@ export type BooksToAuthorsCreateManyInput = {
   bookId: number
   authorId: number
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
 }
 
 export type BooksToAuthorsUpdateManyMutationInput = {
@@ -438,14 +438,14 @@ export type BooksToAuthorsUncheckedUpdateManyWithoutAuthorNestedInput = {
 
 export type BooksToAuthorsCreateWithoutBookInput = {
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
   author: Prisma.AuthorCreateNestedOneWithoutBooksInput
 }
 
 export type BooksToAuthorsUncheckedCreateWithoutBookInput = {
   authorId: number
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
 }
 
 export type BooksToAuthorsCreateOrConnectWithoutBookInput = {
@@ -486,14 +486,14 @@ export type BooksToAuthorsScalarWhereInput = {
 
 export type BooksToAuthorsCreateWithoutAuthorInput = {
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
   book: Prisma.BookCreateNestedOneWithoutAuthorsInput
 }
 
 export type BooksToAuthorsUncheckedCreateWithoutAuthorInput = {
   bookId: number
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
 }
 
 export type BooksToAuthorsCreateOrConnectWithoutAuthorInput = {
@@ -525,7 +525,7 @@ export type BooksToAuthorsUpdateManyWithWhereWithoutAuthorInput = {
 export type BooksToAuthorsCreateManyBookInput = {
   authorId: number
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
 }
 
 export type BooksToAuthorsUpdateWithoutBookInput = {
@@ -549,7 +549,7 @@ export type BooksToAuthorsUncheckedUpdateManyWithoutBookInput = {
 export type BooksToAuthorsCreateManyAuthorInput = {
   bookId: number
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
 }
 
 export type BooksToAuthorsUpdateWithoutAuthorInput = {

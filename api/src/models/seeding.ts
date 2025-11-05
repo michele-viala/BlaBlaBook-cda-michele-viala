@@ -172,9 +172,9 @@ await prisma.book.createMany({
 // Auteurs -------------------------------------------------------------------------
 await prisma.author.createMany({
   data: [
-    { firstname: "Albert", lastname: "Camus" },
-    { firstname: "Paulo", lastname: "Coelho" },
-    { firstname: "Antoine", lastname: "de Saint-Exupéry" },
+    { firstname: "Albert", lastname: "Camus", openLibraryId: "12346" },
+    { firstname: "Paulo", lastname: "Coelho", openLibraryId: "15151" },
+    { firstname: "Antoine", lastname: "de Saint-Exupéry", openLibraryId: "1245555" },
   ],
 });
 

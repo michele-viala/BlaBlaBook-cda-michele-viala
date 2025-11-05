@@ -80,6 +80,8 @@ model Author {
   firstname String
   lastname String
 
+  openLibraryId String?  @unique
+
   books BooksToAuthors[]
 
   createdAt DateTime @default(now())
@@ -128,7 +130,7 @@ model UsersToBooks {
   status Status?
 
   assignedAt DateTime @default(now())
-  assignedBy String
+  assignedBy String @default("system")
 
   @@id([bookId, userId])
 }
@@ -147,7 +149,7 @@ model BooksToAuthors {
   authorId Int // relation scalar field (used in the `@relation` attribute above)
 
   assignedAt DateTime @default(now())
-  assignedBy String
+  assignedBy String @default("system")
 
   @@id([bookId, authorId])
 }
@@ -160,7 +162,7 @@ model BooksToThemes {
   themeId Int // relation scalar field (used in the `@relation` attribute above)
 
   assignedAt DateTime @default(now())
-  assignedBy String
+  assignedBy String @default("system")
 
   @@id([bookId, themeId])  
 }

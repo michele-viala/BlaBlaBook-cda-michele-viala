@@ -304,7 +304,7 @@ export type UsersToBooksCreateInput = {
   comment?: string | null
   status?: $Enums.Status | null
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
   book: Prisma.BookCreateNestedOneWithoutUsersInput
   user: Prisma.UserCreateNestedOneWithoutBooksInput
 }
@@ -316,7 +316,7 @@ export type UsersToBooksUncheckedCreateInput = {
   comment?: string | null
   status?: $Enums.Status | null
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
 }
 
 export type UsersToBooksUpdateInput = {
@@ -346,7 +346,7 @@ export type UsersToBooksCreateManyInput = {
   comment?: string | null
   status?: $Enums.Status | null
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
 }
 
 export type UsersToBooksUpdateManyMutationInput = {
@@ -516,10 +516,6 @@ export type NullableIntFieldUpdateOperationsInput = {
   divide?: number
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
-}
-
 export type NullableEnumStatusFieldUpdateOperationsInput = {
   set?: $Enums.Status | null
 }
@@ -529,7 +525,7 @@ export type UsersToBooksCreateWithoutUserInput = {
   comment?: string | null
   status?: $Enums.Status | null
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
   book: Prisma.BookCreateNestedOneWithoutUsersInput
 }
 
@@ -539,7 +535,7 @@ export type UsersToBooksUncheckedCreateWithoutUserInput = {
   comment?: string | null
   status?: $Enums.Status | null
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
 }
 
 export type UsersToBooksCreateOrConnectWithoutUserInput = {
@@ -586,7 +582,7 @@ export type UsersToBooksCreateWithoutBookInput = {
   comment?: string | null
   status?: $Enums.Status | null
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
   user: Prisma.UserCreateNestedOneWithoutBooksInput
 }
 
@@ -596,7 +592,7 @@ export type UsersToBooksUncheckedCreateWithoutBookInput = {
   comment?: string | null
   status?: $Enums.Status | null
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
 }
 
 export type UsersToBooksCreateOrConnectWithoutBookInput = {
@@ -631,7 +627,7 @@ export type UsersToBooksCreateManyUserInput = {
   comment?: string | null
   status?: $Enums.Status | null
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
 }
 
 export type UsersToBooksUpdateWithoutUserInput = {
@@ -667,7 +663,7 @@ export type UsersToBooksCreateManyBookInput = {
   comment?: string | null
   status?: $Enums.Status | null
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
 }
 
 export type UsersToBooksUpdateWithoutBookInput = {
