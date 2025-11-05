@@ -55,12 +55,29 @@ GET {{apiBaseUrl}}/books/8
 GET {{apiBaseUrl}}/library/mine
 Authorization: Bearer {{apiKey}}
 
+# Erreur 500 : la fonction est-elle fini ?
 ### Ajout d'un livre à ma bibliothèque
 POST {{apiBaseUrl}}/library/mine/8
 Content-Type: application/json
 Authorization: Bearer {{apiKey}}
 
-{
-  
-}
+{}
+
+# route user
+
+//routes pour récupérer 1 ou plusieurs livre d'une bibliothèque d'un utilisateur 
+usersRouter.get("/users/:userId/books", userController.getUserBooks);
+usersRouter.get("/users/:userId/books/:bookId", userController.getUserBook);
+
+### Récupération de tous les utilisateurs
+GET {{apiBaseUrl}}/users
+
+### Récupération d'un utilissateur
+GET {{apiBaseUrl}}/users/2
+
+### Récupération de tous les livres d'un utilisateur
+GET {{apiBaseUrl}}/users/1/books
+
+### Récupération d'un livre de l'utilisateur
+GET {{apiBaseUrl}}/users/1/books/4
 

@@ -1,5 +1,6 @@
 import type { Request, Response } from "express";
 import { prisma } from "../models/index.ts";
+import * as argon2 from "argon2";
 import z   from "zod";
 import { generateAuthentificationTokens, saveRefreshToken, setTokensInCookies } from "../lib/tokens.ts";
 
@@ -48,6 +49,8 @@ export async function registerUser(req : Request, res : Response) {
       .json({message :"Cet email est déjà enregistré par un utilisateur"});
     }
 
+    const hash = await argon2.hash(password)
+
     // Création d'un nouvel utilisateur
     /*SQL :
     INSERT INTO "User" ("username", "email", "password")
@@ -58,7 +61,7 @@ export async function registerUser(req : Request, res : Response) {
       data : {
         username,
         email,
-        password, // /!\ Il faudra haché le mot de passe
+        password : hash, 
       },
     });
 
@@ -106,7 +109,7 @@ export async function loginUser (req: Request, res : Response) {
     }
 
     //Vérifier que les mots de passe correspondent
-    const isMatching = (user.password === password); // /!\ à modifier avec argon
+    const isMatching = await argon2.verify(user.password, password); 
     if(!isMatching){
       return res
         .status(401)
