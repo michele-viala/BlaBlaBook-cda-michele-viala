@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import { prisma } from "../models/index.ts";
-import z, { email } from "zod";
+import z   from "zod";
 import { generateAuthentificationTokens, saveRefreshToken, setTokensInCookies } from "../lib/tokens.ts";
 
 const passwordZodSchema = z
@@ -62,12 +62,18 @@ export async function registerUser(req : Request, res : Response) {
       },
     });
 
+    //Générer les tokens
+    const {accessToken, refreshToken} = generateAuthentificationTokens(newUser);
+    await saveRefreshToken(newUser, refreshToken);
+
+
     // Réponse
+    setTokensInCookies(res, accessToken, refreshToken);
     res
     .status(201)
     .json({
       message : "Utilisateur créé avec succès",
-      user: {id : newUser.id, username : newUser.username ,email : newUser.email}
+      user: {id : newUser.id, username : newUser.username ,email : newUser.email, accessToken, refreshToken}
     });
 
   } catch (error) {
