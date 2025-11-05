@@ -131,6 +131,21 @@ export async function loginUser (req: Request, res : Response) {
   } catch (error) {
     console.error(error);
     res.status(500)
-    .json({ message: "Erreur lors de la création de l'utilisateur." });
+    .json({ message: "Erreur lors de la connexion de l'utilisateur." });
   }
 };
+
+export async function logoutUser(req: Request, res: Response) {
+  try 
+    {//Supprimer le cookie contenant l'accessToken' : on remplace le cookie par deleted avec une durée de vie de 1000ms(1s)
+    res.cookie("accessToken", "DELETED", {maxAge:1000});
+    //Supprimer le cookie contemant le refreshToken : même méthode que pour l'accessToken.
+    res.cookie("refreshToken", "DELETED", {maxAge: 1000});
+    //Réponse de succes
+    res.status(204).send();
+} catch (error) {
+    console.error(error);
+    res.status(500)
+    .json({ message: "Erreur lors de la deconexion de l'utilisateur." });
+}
+}
