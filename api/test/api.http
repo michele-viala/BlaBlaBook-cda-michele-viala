@@ -1,4 +1,12 @@
 @apiBaseUrl = http://localhost:3000/api
+@apiKey = eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOjQsInJvbGUiOiJtZW1iZXIiLCJ1c2VybmFtZSI6IlRvdG8iLCJpYXQiOjE3NjIzNTMyMTMsImV4cCI6MTc2MjM1NjgxM30.ifLbC1_8V_xHv7l3MnUKDWnufy3fA8XCvnzhtQqk108
+
+# Route /auth
+
+### Voir le profil
+GET {{apiBaseUrl}}/auth/profile
+Authorization: Bearer {{apiKey}}
+
 
 ### Register user
 POST {{apiBaseUrl}}/auth/register
@@ -19,3 +27,40 @@ Content-Type: application/json
   "email": "toto@gmail.com",
   "password": "passW0rd!"
 }
+
+### Déconnexion d'un utilisateur
+POST {{apiBaseUrl}}/auth/logout
+Content-Type: application/json
+Cookie: accessToken=abc123; refreshToken=xyz789
+
+{}
+
+### Rafraichissement du token
+POST {{apiBaseUrl}}/auth/refresh
+Content-Type: application/json
+
+{
+  "refreshToken" : "spFYI+emCdWa00AhTBBL0E6UFlmom5CEX9u0YNZAnZSeOjhSFC3xZDZ8Id7zbfVH/z4EONCH8bXq9OrDrR/OSQ=="
+}
+
+# Route /book
+
+### Récupération des livres
+GET {{apiBaseUrl}}/books
+
+### Récupération d'un livre
+GET {{apiBaseUrl}}/books/8
+
+### Récupération de ma bibliothèque
+GET {{apiBaseUrl}}/library/mine
+Authorization: Bearer {{apiKey}}
+
+### Ajout d'un livre à ma bibliothèque
+POST {{apiBaseUrl}}/library/mine/8
+Content-Type: application/json
+Authorization: Bearer {{apiKey}}
+
+{
+  
+}
+

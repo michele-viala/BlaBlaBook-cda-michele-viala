@@ -4,6 +4,10 @@
   "compilerOptions": {
     "rootDir": "./",                  // Où se trouve notre code TS
     "outDir": "./dist",               // Où sera généré notre code JS
+    "baseUrl": "./",                  // Base pour les résolutions de chemin (nécessaire pour "paths")
+    "paths": {
+      "@types/*": ["src/types/*"]
+    },               
 
     "target": "esnext",               // Language cible pour la compilation TS -> dernière version de JS
     "module": "nodenext",             // Type de résolution cible pour les modules (ESM)

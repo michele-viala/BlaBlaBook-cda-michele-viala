@@ -261,7 +261,7 @@ export type BooksToThemesScalarWhereWithAggregatesInput = {
 
 export type BooksToThemesCreateInput = {
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
   book: Prisma.BookCreateNestedOneWithoutThemesInput
   theme: Prisma.ThemeCreateNestedOneWithoutBooksInput
 }
@@ -270,7 +270,7 @@ export type BooksToThemesUncheckedCreateInput = {
   bookId: number
   themeId: number
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
 }
 
 export type BooksToThemesUpdateInput = {
@@ -291,7 +291,7 @@ export type BooksToThemesCreateManyInput = {
   bookId: number
   themeId: number
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
 }
 
 export type BooksToThemesUpdateManyMutationInput = {
@@ -438,14 +438,14 @@ export type BooksToThemesUncheckedUpdateManyWithoutThemeNestedInput = {
 
 export type BooksToThemesCreateWithoutBookInput = {
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
   theme: Prisma.ThemeCreateNestedOneWithoutBooksInput
 }
 
 export type BooksToThemesUncheckedCreateWithoutBookInput = {
   themeId: number
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
 }
 
 export type BooksToThemesCreateOrConnectWithoutBookInput = {
@@ -486,14 +486,14 @@ export type BooksToThemesScalarWhereInput = {
 
 export type BooksToThemesCreateWithoutThemeInput = {
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
   book: Prisma.BookCreateNestedOneWithoutThemesInput
 }
 
 export type BooksToThemesUncheckedCreateWithoutThemeInput = {
   bookId: number
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
 }
 
 export type BooksToThemesCreateOrConnectWithoutThemeInput = {
@@ -525,7 +525,7 @@ export type BooksToThemesUpdateManyWithWhereWithoutThemeInput = {
 export type BooksToThemesCreateManyBookInput = {
   themeId: number
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
 }
 
 export type BooksToThemesUpdateWithoutBookInput = {
@@ -549,7 +549,7 @@ export type BooksToThemesUncheckedUpdateManyWithoutBookInput = {
 export type BooksToThemesCreateManyThemeInput = {
   bookId: number
   assignedAt?: Date | string
-  assignedBy: string
+  assignedBy?: string
 }
 
 export type BooksToThemesUpdateWithoutThemeInput = {

@@ -26,6 +26,7 @@ CREATE TABLE "book" (
     "publishDate" TIMESTAMP(3) NOT NULL,
     "numberOfPages" INTEGER NOT NULL,
     "coverId" INTEGER NOT NULL,
+    "openLibraryId" TEXT NOT NULL,
     "publisherId" INTEGER NOT NULL,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -48,6 +49,7 @@ CREATE TABLE "author" (
     "id" SERIAL NOT NULL,
     "firstname" TEXT NOT NULL,
     "lastname" TEXT NOT NULL,
+    "openLibraryId" TEXT,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
@@ -65,6 +67,17 @@ CREATE TABLE "theme" (
 );
 
 -- CreateTable
+CREATE TABLE "refresh_token" (
+    "id" SERIAL NOT NULL,
+    "token" TEXT NOT NULL,
+    "user_id" INTEGER NOT NULL,
+    "issued_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "expires_at" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "refresh_token_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
 CREATE TABLE "UsersToBooks" (
     "bookId" INTEGER NOT NULL,
     "userId" INTEGER NOT NULL,
@@ -72,7 +85,7 @@ CREATE TABLE "UsersToBooks" (
     "comment" TEXT,
     "status" "Status",
     "assignedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "assignedBy" TEXT NOT NULL,
+    "assignedBy" TEXT NOT NULL DEFAULT 'system',
 
     CONSTRAINT "UsersToBooks_pkey" PRIMARY KEY ("bookId","userId")
 );
@@ -82,7 +95,7 @@ CREATE TABLE "BooksToAuthors" (
     "bookId" INTEGER NOT NULL,
     "authorId" INTEGER NOT NULL,
     "assignedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "assignedBy" TEXT NOT NULL,
+    "assignedBy" TEXT NOT NULL DEFAULT 'system',
 
     CONSTRAINT "BooksToAuthors_pkey" PRIMARY KEY ("bookId","authorId")
 );
@@ -92,7 +105,7 @@ CREATE TABLE "BooksToThemes" (
     "bookId" INTEGER NOT NULL,
     "themeId" INTEGER NOT NULL,
     "assignedAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "assignedBy" TEXT NOT NULL,
+    "assignedBy" TEXT NOT NULL DEFAULT 'system',
 
     CONSTRAINT "BooksToThemes_pkey" PRIMARY KEY ("bookId","themeId")
 );
@@ -107,13 +120,25 @@ CREATE UNIQUE INDEX "user_email_key" ON "user"("email");
 CREATE UNIQUE INDEX "book_isbn_key" ON "book"("isbn");
 
 -- CreateIndex
+CREATE UNIQUE INDEX "book_coverId_key" ON "book"("coverId");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "book_openLibraryId_key" ON "book"("openLibraryId");
+
+-- CreateIndex
 CREATE UNIQUE INDEX "publisher_name_key" ON "publisher"("name");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "author_openLibraryId_key" ON "author"("openLibraryId");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "theme_name_key" ON "theme"("name");
 
 -- AddForeignKey
 ALTER TABLE "book" ADD CONSTRAINT "book_publisherId_fkey" FOREIGN KEY ("publisherId") REFERENCES "publisher"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "refresh_token" ADD CONSTRAINT "refresh_token_user_id_fkey" FOREIGN KEY ("user_id") REFERENCES "user"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "UsersToBooks" ADD CONSTRAINT "UsersToBooks_bookId_fkey" FOREIGN KEY ("bookId") REFERENCES "book"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
