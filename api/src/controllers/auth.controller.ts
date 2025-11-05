@@ -93,36 +93,44 @@ export async function loginUser (req: Request, res : Response) {
   const {email, password} = await loginUserSchema.parseAsync(req.body);
   
   //Récupérer l'utilisateur
+  /* SQL :
+  SELECT* FROM "User" WHERE "email" = $1 LIMIT 1, [email]*/
   const user = await prisma.user.findFirst({where: {email}});
   
-  //Vérifier que le l'utilisateur existe
-  if (!user) {
-    return res
-      .status(401)
-      .json({message :"L'email et le mot de passe ne correspondent pas"});
+  try {
+    //Vérifier que le l'utilisateur existe
+    if (!user) {
+      return res
+        .status(401)
+        .json({message :"L'email et le mot de passe ne correspondent pas"});
+    }
+
+    //Vérifier que les mots de passe correspondent
+    const isMatching = (user.password === password); // /!\ à modifier avec argon
+    if(!isMatching){
+      return res
+        .status(401)
+        .json({message :"L'email et le mot de passe ne correspondent pas"});
+    }
+
+  //Générer les tokens
+    const {accessToken, refreshToken} = generateAuthentificationTokens(user);
+    await saveRefreshToken(user, refreshToken);
+
+  //Préparer les données utilisateur  à renvoyer
+    const userData = {
+      id: user.id,
+      username: user.username,
+      email: user.email,
+      role: user.role,
+    };
+
+    //Envoyer la réponse
+    setTokensInCookies(res, accessToken, refreshToken);
+    res.json({accessToken, refreshToken, user : userData});
+  } catch (error) {
+    console.error(error);
+    res.status(500)
+    .json({ message: "Erreur lors de la création de l'utilisateur." });
   }
-
-  //Vérifier que les mots de passe correspondent
-  const isMatching = (user.password === password); // /!\ à modifier avec argon
-  if(!isMatching){
-    return res
-      .status(401)
-      .json({message :"L'email et le mot de passe ne correspondent pas"});
-  }
-
-//Générer les tokens
-  const {accessToken, refreshToken} = generateAuthentificationTokens(user);
-  await saveRefreshToken(user, refreshToken);
-
-//Préparer les données utilisateur  à renvoyer
-  const userData = {
-    id: user.id,
-    username: user.username,
-    email: user.email,
-    role: user.role,
-  };
-
-  //Envoyer la réponse
-  setTokensInCookies(res, accessToken, refreshToken);
-  res.json({accessToken, refreshToken, user : userData});
-}
+};
