@@ -47,18 +47,6 @@ export async function searchBook(query: string) {
     throw new Error("Erreur lors de la récupération des livres");
 
   const data = await response.json();
-
-  // On transforme les résultats en données simplifiées
-  // const results = data.docs.map((doc: OLDoc) => {
-  //   return {
-  //     title: doc.title,
-  //     authors: doc.author_name,
-  //     publishDate: doc.first_publish_year,
-  //     coverID: doc.cover_edition_key,
-  //   };
-  // });
-
-  // return results;
   return data;
 }
 

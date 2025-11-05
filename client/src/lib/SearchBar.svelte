@@ -2,14 +2,14 @@
   import { Search } from "@lucide/svelte";
   import { searchBook } from "./open_lib_api/requester.ts";
 
-  let { value = $bindable(), handleSubmit } = $props();
+  let { value = $bindable(), submitSearch } = $props();
 </script>
 
 <main>
   <form
     action=""
     method="GET"
-    onsubmit={handleSubmit}
+    onsubmit={submitSearch}
   >
     <input
       bind:value

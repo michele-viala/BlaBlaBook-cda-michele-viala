@@ -10,16 +10,23 @@
   let query = $state("");
   let results = $state([]);
 
-  async function handleSubmit(event: SubmitEvent) {
+  $inspect(results);
+
+  async function submitSearch(event: SubmitEvent) {
     event.preventDefault();
     results = await searchBook(query);
+  }
+
+  function sendBookToBackend() {
+    // Get book data
+    // Send it to the correct endpoint
   }
 </script>
 
 <main>
   <SearchBar
     bind:value={query}
-    {handleSubmit}
+    {submitSearch}
   />
 
   {#if results.numFound > 0}
@@ -58,20 +65,25 @@
                 {/if}
               </td>
 
-              <td class="title-cell">
+              <td>
                 {doc.title}
               </td>
 
               <td>
-                <button class="add-button">
+                <button
+                  class="add-button"
+                  onclick={sendBookToBackend}
+                >
                   <Plus />
                 </button>
               </td>
 
-              <td class="author-cell">
-                {#each doc.author_name as author}
-                  <div>{author}</div>
-                {/each}
+              <td>
+                {#if doc.author_name}
+                  {doc.author_name.join(", ")}
+                {:else}
+                  -
+                {/if}
               </td>
 
               <td>{doc.first_publish_year}</td>
@@ -80,14 +92,15 @@
         </tbody>
       </table>
     </div>
-  {:else}
-    <Loader />
+  {:else if results.numFound === 0}
+    <h1>0 résultats pour : "{results.q}"</h1>
   {/if}
 </main>
 
 <style>
   main {
     padding: 4rem;
+    width: 100%;
 
     display: flex;
     flex-direction: column;
@@ -139,10 +152,6 @@
   .table td:first-child img {
     display: block; /* Supprime l’espace blanc sous l’image */
     margin: 0 auto; /* Centre l’image dans la cellule */
-  }
-
-  .author-cell {
-    text-wrap: nowrap;
   }
 
   .table-hover tbody tr {

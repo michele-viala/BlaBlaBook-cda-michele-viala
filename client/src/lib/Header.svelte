@@ -20,6 +20,11 @@
 
   <nav>
     <a
+      href="/search"
+      use:isActiveLink={{ className: "custom-class" }}>Recherche</a
+    >
+
+    <a
       href="/login"
       use:isActiveLink={{ className: "custom-class" }}>Connexion</a
     >
@@ -68,7 +73,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 1rem;
+    gap: 2rem;
   }
 
   a {
