@@ -25,3 +25,10 @@ export class Book {
     this.coverURL = coverURL;
   }
 }
+
+export type User = {
+  username: string,
+  email: string,
+  password: string,
+  confirm?: string,
+}
