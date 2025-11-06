@@ -1,3 +1,10 @@
+export type BookSearchResult = {
+  googleId: string;
+  title: string;
+  authors: string[];
+  thumbnail: string;
+};
+
 export class Book {
   title: string;
   description: string;
