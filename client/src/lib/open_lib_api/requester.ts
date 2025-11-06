@@ -22,7 +22,7 @@ export async function searchBook(query: string) {
   ];
 
   const response = await fetch(
-    `https://openlibrary.org/search.json?q=${query}`
+    `https://openlibrary.org/search.json?q=${query}&fields=${fields.join(",")}`
   );
 
   if (!response.ok)
