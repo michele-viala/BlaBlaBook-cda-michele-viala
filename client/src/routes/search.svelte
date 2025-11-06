@@ -4,7 +4,6 @@
   import Loader from "../lib/Loader.svelte";
   import placeholderCover from "../assets/book_covers/placeholder.png";
   import { Plus } from "@lucide/svelte";
-  import { onMount } from "svelte";
   import { searchBook } from "../lib/open_lib_api/requester.ts";
 
   let query = $state("");
