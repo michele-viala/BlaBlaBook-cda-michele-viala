@@ -1,6 +1,24 @@
-<script>
-  function handleSubmit() {
-    console.log("form submitted!");
+<script lang="ts">
+  import { registerUser } from "../lib/api/requester";
+  import type { User } from "../types/business";
+
+  async function submitNewUser(event: SubmitEvent) {
+    event.preventDefault();
+
+		const form = event.currentTarget as HTMLFormElement;
+		const data = new FormData(form);
+
+    const newUser: User = {
+      username: data.get("username"),
+      email: data.get("email"),
+      password: data.get("password"),
+      confirmPassword: data.get("confirm"),
+    }
+
+    await registerUser(newUser);
+
+    // TODO: si registerUser est réussi, on redirige
+    window.location.href = '/home';
   }
 </script>
 
@@ -8,7 +26,7 @@
   <form
     action="/home"
     method="POST"
-    onsubmit={handleSubmit}
+    onsubmit={submitNewUser}
   >
     <h1 class="form-title">Inscrivez vous</h1>
 
@@ -16,8 +34,8 @@
       <div class="form-field">
         <label
           class="form-label"
-          for="username">Nom d'utilisateur</label
-        >
+          for="username">Nom d'utilisateur
+        </label>
         <input
           class="form-input"
           type="text"
@@ -55,13 +73,13 @@
       <div class="form-field">
         <label
           class="form-label"
-          for="password-confirm">Confirmation</label
+          for="confirm">Confirmation</label
         >
         <input
           class="form-input"
           type="password"
-          name="password-confirm"
-          id="password-confirm"
+          name="confirm"
+          id="confirm"
         />
       </div>
     </div>
