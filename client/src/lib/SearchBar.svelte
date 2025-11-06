@@ -1,7 +1,5 @@
 <script lang="ts">
   import { Search } from "@lucide/svelte";
-  import { searchBook } from "./open_lib_api/requester.ts";
-
   let { value = $bindable(), submitSearch } = $props();
 </script>
 
