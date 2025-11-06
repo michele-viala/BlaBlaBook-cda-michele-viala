@@ -13,7 +13,6 @@
   let book;
   onMount(async () => {
     book = await getBook(query);
-    console.log(book);
   });
 </script>
 
