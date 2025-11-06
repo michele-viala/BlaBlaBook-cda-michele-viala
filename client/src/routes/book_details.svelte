@@ -9,7 +9,6 @@
   const params = new URLSearchParams(window.location.search);
   const query = params.get("q");
 
-  console.log(query);
 
   let book;
   onMount(async () => {
