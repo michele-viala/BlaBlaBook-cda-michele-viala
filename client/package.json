@@ -30,7 +30,6 @@
   "dependencies": {
     "@lucide/svelte": "^0.552.0",
     "@slidy/svelte": "^3.5.3",
-    "dotenv": "^17.2.3",
     "sv-router": "^0.10.4"
   }
 }
