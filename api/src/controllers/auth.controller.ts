@@ -3,6 +3,7 @@ import { prisma } from "../models/index.ts";
 import * as argon2 from "argon2";
 import z   from "zod";
 import { generateAuthentificationTokens, saveRefreshToken, setTokensInCookies } from "../lib/tokens.ts";
+import { BadRequestError, ConflictError } from "../lib/error.ts";
 
 const passwordZodSchema = z
   .string()
@@ -26,14 +27,13 @@ export async function registerUser(req : Request, res : Response) {
 
   //Vérification que tous les champs sont renseignés
   if (!username || !email || !password || !confirmPassword)  {
-    return res
-    .status(400)
-    .json({message : "Tous les champs sont requis"});
+    throw new BadRequestError("Tous les champs sont requis");
   }
 
   if (password !== confirmPassword) {
-    return res.status(400).json({ message: "Les mots de passe ne correspondent pas." });
-  }
+    throw new BadRequestError("Le mot de passe et la confirmation ne correspondent pas") 
+  };
+  
 
   try {
     // Vérification que l'utilisateur n'existe pas déjà
@@ -44,9 +44,7 @@ export async function registerUser(req : Request, res : Response) {
     });
 
     if (existingUser) {
-      return res
-      .status(400)
-      .json({message :"Cet email est déjà enregistré par un utilisateur"});
+      throw new ConflictError("Cet email est déjà enregistré par un utilisateur");
     }
 
     const hash = await argon2.hash(password)

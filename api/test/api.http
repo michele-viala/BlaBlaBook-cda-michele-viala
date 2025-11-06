@@ -65,10 +65,6 @@ Authorization: Bearer {{apiKey}}
 
 # route user
 
-//routes pour récupérer 1 ou plusieurs livre d'une bibliothèque d'un utilisateur 
-usersRouter.get("/users/:userId/books", userController.getUserBooks);
-usersRouter.get("/users/:userId/books/:bookId", userController.getUserBook);
-
 ### Récupération de tous les utilisateurs
 GET {{apiBaseUrl}}/users
 
