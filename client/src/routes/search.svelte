@@ -1,23 +1,29 @@
 <script lang="ts">
   import BookCard from "../lib/BookCard.svelte";
   import SearchBar from "../lib/SearchBar.svelte";
+  import type BookSearchResult from "../lib/types/business";
   import placeholderCover from "../assets/book_covers/placeholder.png";
   import { Plus } from "@lucide/svelte";
-  import { searchBook } from "../lib/open_lib_api/requester.ts";
+  import { searchBook } from "../lib/google_api/requester.ts";
 
   let query = $state("");
-  let results = $state([]);
+  let bookSearchResults = $state([]);
 
-  $inspect(results);
+  $inspect(bookSearchResults);
 
   async function submitSearch(event: SubmitEvent) {
     event.preventDefault();
-    results = await searchBook(query);
-  }
+    const results = await searchBook(query);
 
-  function sendBookToBackend() {
-    // Get book data
-    // Send it to the correct endpoint
+    bookSearchResults = results.items.map(item => {
+      return {
+        googleId: item.id,
+        title: item.volumeInfo.title,
+        authors: item.volumeInfo.authors,
+        publishedDate: item.volumeInfo.publishedDate?.slice(0, 4),
+        thumbnail: item.volumeInfo.imageLinks?.thumbnail,
+      };
+    });
   }
 </script>
 
@@ -27,8 +33,8 @@
     {submitSearch}
   />
 
-  {#if results.numFound > 0}
-    <h1>{results.numFound} résultats pour : "{results.q}"</h1>
+  {#if bookSearchResults.length > 0}
+    <h1>{bookSearchResults.length} résultats pour : "{query}"</h1>
 
     <div class="table-container">
       <table class="table table-striped table-hover">
@@ -43,15 +49,15 @@
         </thead>
 
         <tbody>
-          {#each results.docs as doc}
+          {#each bookSearchResults as result}
             <tr>
               <td>
-                {#if doc.cover_i}
+                {#if result.thumbnail}
                   <img
-                    src="https://covers.openlibrary.org/b/id/{doc.cover_i}-L.jpg"
+                    src={result.thumbnail}
                     width="60"
                     height="90"
-                    alt="Couverture : {doc.title}"
+                    alt="Couverture : {result.title}"
                   />
                 {:else}
                   <img
@@ -64,20 +70,20 @@
               </td>
 
               <td>
-                <a href={`/book_details?q=${doc.key}`}>
-                  {doc.title}
-                </a>
+                <!-- <a href={`/book_details?q=${doc.key}`}> -->
+                {result.title}
+                <!-- </a> -->
               </td>
 
               <td>
-                {#if doc.author_name}
-                  {doc.author_name.join(", ")}
+                {#if result.authors}
+                  {result.authors.join(", ")}
                 {:else}
                   -
                 {/if}
               </td>
 
-              <td>{doc.first_publish_year}</td>
+              <td>{result.publishedDate}</td>
 
               <td>
                 <button
@@ -92,8 +98,8 @@
         </tbody>
       </table>
     </div>
-  {:else if results.numFound === 0}
-    <h1>0 résultats pour : "{results.q}"</h1>
+  {:else if bookSearchResults.length === 0}
+    <h1>0 résultats pour : "{query}"</h1>
   {/if}
 </main>
 
