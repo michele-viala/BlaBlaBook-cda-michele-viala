@@ -1,3 +1,29 @@
+export type OLSearchResponse = {
+  numFound?: number;
+  start?: number;
+  numFoundExact?: boolean;
+  docs: OLDoc[];
+};
+
+export type OLDoc = {
+  author_key?: string[];
+  author_name?: string[];
+  cover_edition_key?: string;
+  cover_i?: number;
+  ebook_access: "no_ebook" | "borrowable" | "public" | "restricted";
+  edition_count: number;
+  first_publish_year?: number;
+  has_fulltext: boolean;
+  ia?: string[];
+  ia_collection_s?: string;
+  key: string; // e.g. "/works/OL886244W"
+  language?: string[];
+  lending_edition_s?: string;
+  lending_identifier_s?: string;
+  public_scan_b: boolean;
+  title: string;
+};
+
 export type OLBook = {
   publishers?: string[];
   identifiers?: {
