@@ -1,6 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import { Book } from "./open_lib_api/requester";
+  import { Book } from "./types/business.ts";
   import { getBook } from "./open_lib_api/requester";
 
   const { OLID } = $props();
@@ -82,7 +82,8 @@
     width: 100%;
     height: 100%;
 
-    background: linear-gradient(0.25turn, transparent, #fff, transparent),
+    background:
+      linear-gradient(0.25turn, transparent, #fff, transparent),
       linear-gradient(#ddd, #ddd), linear-gradient(#ddd, #ddd),
       linear-gradient(#ddd, #ddd);
     background-color: #fff;

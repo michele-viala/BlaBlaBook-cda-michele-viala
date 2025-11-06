@@ -8,37 +8,19 @@ Pour les auteurs, il faut utiliser l'endpoint '/authors'.
 Il faut donc faire plusieurs requêtes sur des endpoints différents pour récupérer toutes les données nécessaires à notre livre.
 */
 
-import type { OLDoc, OLBook, OLWork, OLAuthor } from "./types.js";
-
-export class Book {
-  title: string;
-  authors: string[];
-  description: string;
-  isbn: string;
-  publishDate: string;
-  numberOfPages: number;
-  coverURL: string;
-
-  constructor(
-    title: string = "",
-    authors: string[] = [],
-    description: string = "",
-    isbn: string = "",
-    publishDate: string = "",
-    numberOfPages: number = 0,
-    coverURL: string = ""
-  ) {
-    this.title = title;
-    this.authors = authors;
-    this.description = description;
-    this.isbn = isbn;
-    this.publishDate = publishDate;
-    this.numberOfPages = numberOfPages;
-    this.coverURL = coverURL;
-  }
-}
+import { Book } from "../types/business.js";
+import type { OLDoc, OLBook, OLWork, OLAuthor } from "../types/open_library.js";
 
 export async function searchBook(query: string) {
+  const fields = [
+    "title",
+    "author_name",
+    "cover_i",
+    "first_publish_year",
+    "key",
+    "edition",
+  ];
+
   const response = await fetch(
     `https://openlibrary.org/search.json?q=${query}`
   );
@@ -57,10 +39,6 @@ export async function getBook(OLID: string): Promise<Book> {
   book.title = apiBook.title;
   book.authors = await fetchAuthors(apiBook.authors);
   book.description = await fetchDescription(apiBook);
-  book.isbn =
-    Array.isArray(apiBook.isbn_10) && apiBook.isbn_10.length > 0 ?
-      apiBook.isbn_10[0]
-    : "";
   book.numberOfPages = apiBook.number_of_pages;
   book.publishDate = apiBook.publish_date;
   book.coverURL = await fetchCover(apiBook);

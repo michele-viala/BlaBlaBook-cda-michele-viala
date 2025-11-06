@@ -38,9 +38,9 @@
           <tr>
             <th>Couverture</th>
             <th>Titre</th>
-            <th></th>
             <th>Auteur(s)</th>
             <th>Parution</th>
+            <th>Ajouter</th>
           </tr>
         </thead>
 
@@ -66,16 +66,9 @@
               </td>
 
               <td>
-                {doc.title}
-              </td>
-
-              <td>
-                <button
-                  class="add-button"
-                  onclick={sendBookToBackend}
-                >
-                  <Plus />
-                </button>
+                <a href={`/book_details?q=${doc.key}`}>
+                  {doc.title}
+                </a>
               </td>
 
               <td>
@@ -87,6 +80,15 @@
               </td>
 
               <td>{doc.first_publish_year}</td>
+
+              <td>
+                <button
+                  class="add-button"
+                  onclick={sendBookToBackend}
+                >
+                  <Plus />
+                </button>
+              </td>
             </tr>
           {/each}
         </tbody>
