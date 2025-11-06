@@ -1,7 +1,6 @@
 <script lang="ts">
   import BookCard from "../lib/BookCard.svelte";
   import SearchBar from "../lib/SearchBar.svelte";
-  import Loader from "../lib/Loader.svelte";
   import placeholderCover from "../assets/book_covers/placeholder.png";
   import { Plus } from "@lucide/svelte";
   import { searchBook } from "../lib/open_lib_api/requester.ts";
