@@ -3,7 +3,6 @@
   import { MoveLeft } from "@lucide/svelte";
 
   import { getBook } from "../lib/open_lib_api/requester.ts";
-  import { Book } from "../lib/types/business.ts";
   import coverCrimeEtChatiment from "../assets/book_covers/crime_et_chatiment.jpg";
 
   const params = new URLSearchParams(window.location.search);
