@@ -2,7 +2,7 @@ export type BookSearchResult = {
   googleId: string;
   title: string;
   authors: string[];
-  thumbnail: string;
+  thumbnail: string | undefined;
 };
 
 export class Book {
