@@ -1,25 +1,16 @@
 <script lang="ts">
   import { Search } from "@lucide/svelte";
-
-  function handleSubmit(event: SubmitEvent) {
-    // Get query string
-    const formData = new FormData(event.currentTarget as HTMLFormElement);
-
-    const data = Object.fromEntries(formData);
-    console.log(data.query);
-
-    // Call OL API with the query string
-    const url = "https://openlibrary.org/search.json?q=${constructedQuery}";
-  }
+  let { value = $bindable(), submitSearch } = $props();
 </script>
 
 <main>
   <form
-    action="/search"
+    action=""
     method="GET"
-    onsubmit={handleSubmit}
+    onsubmit={submitSearch}
   >
     <input
+      bind:value
       type="text"
       name="query"
       placeholder="Rechercher.."
@@ -35,10 +26,11 @@
   main {
     max-width: 500px;
     width: 100%;
-    background-color: var(--green);
     padding: 0.33rem 1rem;
     border-radius: 40px;
     color: var(--yellow);
+    background-color: var(--transparent-yellow);
+    border: 2px solid var(--orange);
   }
 
   form {
@@ -52,12 +44,15 @@
     width: 100%;
     font-size: 1rem;
     font-weight: 600;
-    color: var(--yellow);
+    color: var(--orange);
+  }
+
+  input::placeholder {
+    color: var(--orange);
   }
 
   button {
-    color: var(--yellow);
-    opacity: 0.5;
+    color: var(--orange);
     transition: 100ms;
   }
 
