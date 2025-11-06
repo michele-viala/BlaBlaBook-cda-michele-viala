@@ -3,6 +3,7 @@ export type BookSearchResult = {
   title: string;
   authors: string[];
   thumbnail: string | undefined;
+  publishedDate: string | undefined;
 };
 
 export class Book {

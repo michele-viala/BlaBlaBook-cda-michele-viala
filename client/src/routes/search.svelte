@@ -20,15 +20,10 @@
         googleId: item.id,
         title: item.volumeInfo.title,
         authors: item.volumeInfo.authors,
-        publishedDate: item.volumeInfo.publishedDate.slice(0, 4),
+        publishedDate: item.volumeInfo.publishedDate?.slice(0, 4),
         thumbnail: item.volumeInfo.imageLinks?.thumbnail,
       };
     });
-  }
-
-  function sendBookToBackend() {
-    // Get book data
-    // Send it to the correct endpoint
   }
 </script>
 
