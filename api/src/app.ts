@@ -1,4 +1,5 @@
 import express from "express";
+import cookieParser from "cookie-parser";
 import { router } from "./routers/index.ts";
 import cors from "cors";
 import { config } from "../config.ts";
@@ -11,11 +12,10 @@ app.use(express.json());
 
 app.use(cors({ origin: config.allowedOrigin, credentials: true }));
 
-app.use("/api/",router);
+app.use(cookieParser());
 
-app.use(notFoundMiddleware)
+app.use("/api/", router);
+
+app.use(notFoundMiddleware);
 
 app.use(globalErrorHandler);
-
-
-

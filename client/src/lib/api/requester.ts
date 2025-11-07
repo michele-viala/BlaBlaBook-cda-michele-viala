@@ -1,4 +1,5 @@
 import type { User } from "../types/business";
+import { authStore } from "../store/auth_store.svelte";
 
 export async function registerUser(newUser: User) {
   let error = "";
@@ -19,4 +20,11 @@ export async function registerUser(newUser: User) {
   if (response.status === 201) {
     console.log("Inscription réussie");
   }
+}
+
+export async function logout() {
+  const response = await fetch("http://localhost:3000/api/auth/logout", {
+    method: "POST",
+    credentials: "include",
+  });
 }
