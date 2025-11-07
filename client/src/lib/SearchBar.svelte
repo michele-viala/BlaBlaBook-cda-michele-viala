@@ -1,27 +1,41 @@
-<script>
+<script lang="ts">
   import { Search } from "@lucide/svelte";
+  let { value = $bindable(), submitSearch } = $props();
 </script>
 
 <main>
-  <input
-    type="text"
-    placeholder="Rechercher un livre.."
-  />
-  <a href="/">
-    <Search />
-  </a>
+  <form
+    action=""
+    method="GET"
+    onsubmit={submitSearch}
+  >
+    <input
+      bind:value
+      type="text"
+      name="query"
+      placeholder="Rechercher.."
+    />
+
+    <button type="submit">
+      <Search />
+    </button>
+  </form>
 </main>
 
 <style>
   main {
     max-width: 500px;
     width: 100%;
-    background-color: var(--green);
     padding: 0.33rem 1rem;
     border-radius: 40px;
     color: var(--yellow);
+    background-color: var(--transparent-yellow);
+    border: 2px solid var(--orange);
+  }
 
+  form {
     display: flex;
+    flex-direction: row;
     justify-content: space-between;
     align-items: center;
   }
@@ -30,16 +44,19 @@
     width: 100%;
     font-size: 1rem;
     font-weight: 600;
-    color: var(--yellow);
+    color: var(--orange);
   }
 
-  a {
-    color: var(--yellow);
-    opacity: 0.5;
+  input::placeholder {
+    color: var(--orange);
+  }
+
+  button {
+    color: var(--orange);
     transition: 100ms;
   }
 
-  a:hover {
+  button:hover {
     opacity: 1;
   }
 </style>
