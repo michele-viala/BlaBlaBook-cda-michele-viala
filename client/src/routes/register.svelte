@@ -28,12 +28,14 @@
     // Si les données ne sont pas valides on récupère les erreurs
     if (!result.success) {
       errors = result.error.flatten().fieldErrors; // Zod: result.error.flatten().fieldErrors retourne les messages d'erreur par champ (Record<string, string[]>).
+      return;
     }
 
-    await registerUser(newUser);
+    const status = await registerUser(newUser);
 
-    // TODO: si registerUser est réussi, on redirige
-    window.location.href = "/home";
+    if (status === 201) {
+      window.location.href = "/home";
+    }
   }
 
   onMount(() => {

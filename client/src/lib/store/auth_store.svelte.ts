@@ -20,6 +20,12 @@ export async function initAuth() {
 
   if (!res.ok) {
     authStore.isLoading = false;
+    authStore.isAuthenticated = false;
+    authStore.user.id = null;
+    authStore.user.username = null;
+    authStore.user.email = null;
+    authStore.user.role = null;
+
     return;
   }
 

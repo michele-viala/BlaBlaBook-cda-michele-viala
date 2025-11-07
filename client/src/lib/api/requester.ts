@@ -17,9 +17,7 @@ export async function registerUser(newUser: User) {
     error = data.error;
   }
 
-  if (response.status === 201) {
-    console.log("Inscription réussie");
-  }
+  return response.status;
 }
 
 export async function logout() {
