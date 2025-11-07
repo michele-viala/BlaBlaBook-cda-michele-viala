@@ -21,8 +21,7 @@
     const result = registerUserSchema.safeParse(newUser);
 
     if (!result.success) {
-      // Zod: result.error.flatten().fieldErrors retourne les messages d'erreur par champ (Record<string, string[]>).
-      errors = result.error.flatten().fieldErrors;
+      errors = result.error.flatten().fieldErrors; // Zod: result.error.flatten().fieldErrors retourne les messages d'erreur par champ (Record<string, string[]>).
     }
 
     await registerUser(newUser);

@@ -21,18 +21,21 @@
   <nav>
     <a
       href="/search"
-      use:isActiveLink={{ className: "custom-class" }}>Recherche</a
-    >
+      use:isActiveLink={{ className: "custom-class" }}
+      >Recherche
+    </a>
 
     <a
       href="/login"
-      use:isActiveLink={{ className: "custom-class" }}>Connexion</a
-    >
+      use:isActiveLink={{ className: "custom-class" }}
+      >Connexion
+    </a>
 
     <a
       href="/register"
-      use:isActiveLink={{ className: "custom-class" }}>Inscription</a
-    >
+      use:isActiveLink={{ className: "custom-class" }}
+      >Inscription
+    </a>
   </nav>
 </main>
 
