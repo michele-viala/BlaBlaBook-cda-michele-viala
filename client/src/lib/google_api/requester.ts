@@ -1,4 +1,7 @@
-const apiKey = "AIzaSyB5PVE6ySR6T2_81kuU4w4MLKQu-Ecu_mk";
+const apiKey = import.meta.env.VITE_GOOGLE_BOOKS_API_KEY;
+if (!apiKey) {
+  throw new Error("Missing VITE_GOOGLE_BOOKS_API_KEY environment variable");
+}
 
 export async function searchBook(query: string) {
   const url =
