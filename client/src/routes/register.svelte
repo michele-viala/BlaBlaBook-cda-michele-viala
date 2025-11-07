@@ -6,8 +6,10 @@
   let errors = {};
 
   async function submitNewUser(event: SubmitEvent) {
+    // On empêche le formulaire de recharger la page
     event.preventDefault();
 
+    // On récupère les données du formulaire
     const form = event.currentTarget as HTMLFormElement;
     const data = new FormData(form);
 
@@ -18,8 +20,10 @@
       confirmPassword: data.get("confirm"),
     };
 
+    // On valide le nouvel utilisateur avec zod
     const result = registerUserSchema.safeParse(newUser);
 
+    // Si les données ne sont pas valides on récupère les erreurs
     if (!result.success) {
       errors = result.error.flatten().fieldErrors; // Zod: result.error.flatten().fieldErrors retourne les messages d'erreur par champ (Record<string, string[]>).
     }
