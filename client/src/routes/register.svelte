@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { onMount } from "svelte";
+  import { authStore } from "../lib/store/auth_store.svelte";
   import { registerUserSchema } from "../../../shared/schemas/auth_schemas";
   import { registerUser } from "../lib/api/requester";
   import type { User } from "../types/business";
@@ -26,13 +28,21 @@
     // Si les données ne sont pas valides on récupère les erreurs
     if (!result.success) {
       errors = result.error.flatten().fieldErrors; // Zod: result.error.flatten().fieldErrors retourne les messages d'erreur par champ (Record<string, string[]>).
+      return;
     }
 
-    await registerUser(newUser);
+    const status = await registerUser(newUser);
 
-    // TODO: si registerUser est réussi, on redirige
-    // window.location.href = '/home';
+    if (status === 201) {
+      window.location.href = "/home";
+    }
   }
+
+  onMount(() => {
+    if (authStore.isAuthenticated) {
+      window.location.href = "/home";
+    }
+  });
 </script>
 
 <main>
