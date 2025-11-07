@@ -22,7 +22,7 @@ const config: runtime.GetPrismaClientConfig = {
       "value": "prisma-client"
     },
     "output": {
-      "value": "/var/www/html/BlaBlaBook/blablabook-cda/api/prisma/generated/client",
+      "value": "C:\\Users\\Dorian\\Desktop\\Projet CDA\\blablabook-cda\\api\\prisma\\generated\\client",
       "fromEnvVar": null
     },
     "config": {
@@ -31,12 +31,12 @@ const config: runtime.GetPrismaClientConfig = {
     "binaryTargets": [
       {
         "fromEnvVar": null,
-        "value": "debian-openssl-3.0.x",
+        "value": "windows",
         "native": true
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "/var/www/html/BlaBlaBook/blablabook-cda/api/prisma/schema.prisma",
+    "sourceFilePath": "C:\\Users\\Dorian\\Desktop\\Projet CDA\\blablabook-cda\\api\\prisma\\schema.prisma",
     "isCustomOutput": true
   },
   "relativePath": "../..",

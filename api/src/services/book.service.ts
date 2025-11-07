@@ -2,8 +2,8 @@ import { prisma } from "../models/index.ts"
 import type { OpenLibraryBookData, AddBookResult } from '../types/book.types.ts';
 
 /**
- * Ajoute un livre à la bibliothèque d'un utilisateur
- * Crée le livre s'il n'existe pas, ainsi que ses relations
+ * Fonction qui ajoute un livre à la bibliothèque d'un utilisateur
+ * Ou qui crée le livre s'il n'existe pas, ainsi que ses relations
  */
 export async function addBookToUserLibrary(userId: number,bookData: OpenLibraryBookData): Promise<AddBookResult> {
 
@@ -92,11 +92,11 @@ export async function addBookToUserLibrary(userId: number,bookData: OpenLibraryB
       book = await prisma.book.create({
         data: {
           title: bookData.title,
-          description: bookData.description,
+          description: bookData.description || "",
           isbn: bookData.isbn,
           publishDate: new Date(bookData.publishDate),
-          numberOfPages: bookData.numberOfPages,
-          coverId: bookData.coverId,
+          numberOfPages: bookData.numberOfPages || 0,
+          coverId: bookData.coverId || 0,
           openLibraryId: bookData.openLibraryId,
           publisherId: publisher.id,
           authors: {
@@ -132,30 +132,4 @@ export async function addBookToUserLibrary(userId: number,bookData: OpenLibraryB
       book: book,
       alreadyInLibrary: false
     };
-}
-
-/**
- * Récupère tous les livres de la bibliothèque d'un utilisateur
- */
-export async function getUserLibrary(userId: number) {
-    const userBooks = await prisma.usersToBooks.findMany({
-      where: { userId },
-      include: {
-        book: {
-          include: {
-            authors: { include: { author: true } },
-            publisher: true,
-            themes: { include: { theme: true } }
-          }
-        }
-      },
-      orderBy: { assignedAt: 'desc' }
-    });
-
-    type UserBook = typeof userBooks[0];
-
-    return userBooks.map((userBook: UserBook) => ({
-      ...userBook.book,
-      addedAt: userBook.assignedAt
-    }));
 }
