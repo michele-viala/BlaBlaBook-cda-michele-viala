@@ -14,4 +14,7 @@ export async function registerUser(newUser: User) {
         console.log('Inscription réussie');
     }
 
+    const data = await response.json();
+    console.log(data())
+
 }   
