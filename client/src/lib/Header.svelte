@@ -34,7 +34,7 @@
 
     {#if authStore.isAuthenticated}
       <a
-        href="/"
+        href="/library"
         use:isActiveLink={{ className: "custom-class" }}
         >Bibliothèque
       </a>
