@@ -13,7 +13,8 @@
     "allowJs": true,
     "checkJs": true,
     "moduleDetection": "force",
-    "noEmit": false
+    "noEmit": false,
+    "lib": ["ES2022", "DOM"]
   },
   "include": ["src/**/*.ts", "src/**/*.js", "src/**/*.d.ts", "src/**/*.svelte"]
 }

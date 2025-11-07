@@ -8,7 +8,7 @@ Pour les auteurs, il faut utiliser l'endpoint '/authors'.
 Il faut donc faire plusieurs requêtes sur des endpoints différents pour récupérer toutes les données nécessaires à notre livre.
 */
 
-import { Book } from "../types/business.js";
+import { Book } from "../types/business";
 import type { OLDoc, OLBook, OLWork, OLAuthor } from "../types/open_library.js";
 
 export async function searchBook(query: string) {

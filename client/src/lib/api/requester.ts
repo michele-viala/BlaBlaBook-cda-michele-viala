@@ -5,6 +5,7 @@ export async function registerUser(newUser: User) {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify(newUser),
+        credentials: 'include' // ✅ TRÈS IMPORTANT
     })
 
     if (!response.ok)
@@ -15,6 +16,6 @@ export async function registerUser(newUser: User) {
     }
 
     const data = await response.json();
-    console.log(data())
-
+    console.dir("coucou", data); 
+    console.log("coucou", data);
 }   
