@@ -1,24 +1,34 @@
 <script lang="ts">
+  import { registerUserSchema } from "../../../shared/schemas/auth_schemas";
   import { registerUser } from "../lib/api/requester";
   import type { User } from "../types/business";
+
+  let errors = {};
 
   async function submitNewUser(event: SubmitEvent) {
     event.preventDefault();
 
-		const form = event.currentTarget as HTMLFormElement;
-		const data = new FormData(form);
+    const form = event.currentTarget as HTMLFormElement;
+    const data = new FormData(form);
 
     const newUser: User = {
       username: data.get("username"),
       email: data.get("email"),
       password: data.get("password"),
       confirmPassword: data.get("confirm"),
+    };
+
+    const result = registerUserSchema.safeParse(newUser);
+
+    if (!result.success) {
+      // Zod: result.error.flatten().fieldErrors retourne les messages d'erreur par champ (Record<string, string[]>).
+      errors = result.error.flatten().fieldErrors;
     }
 
     await registerUser(newUser);
 
     // TODO: si registerUser est réussi, on redirige
-    window.location.href = '/home';
+    // window.location.href = '/home';
   }
 </script>
 
@@ -34,54 +44,87 @@
       <div class="form-field">
         <label
           class="form-label"
-          for="username">Nom d'utilisateur
+          for="username"
+          >Nom d'utilisateur
         </label>
+
         <input
           class="form-input"
           type="text"
           name="username"
           id="username"
+          required
         />
+        {#if errors.username}
+          {#each errors.username as message}
+            <p>{message}</p>
+          {/each}
+        {/if}
       </div>
 
       <div class="form-field">
         <label
           class="form-label"
-          for="email">Email</label
-        >
+          for="email"
+          >Email
+        </label>
+
         <input
           class="form-input"
           type="email"
           name="email"
           id="email"
+          required
         />
+        {#if errors.email}
+          {#each errors.email as message}
+            <p>{message}</p>
+          {/each}
+        {/if}
       </div>
 
       <div class="form-field">
         <label
           class="form-label"
-          for="password">Mot de passe</label
-        >
+          for="password"
+          >Mot de passe
+        </label>
+
         <input
           class="form-input"
           type="password"
           name="password"
           id="password"
+          required
         />
+        {#if errors.password}
+          <p>Le mot doit contenir :</p>
+          {#each errors.password as message}
+            <p>{message.replace("Le mot de passe doit contenir ", "")}</p>
+          {/each}
+        {/if}
       </div>
 
       <div class="form-field">
         <label
           class="form-label"
-          for="confirm">Confirmation</label
-        >
+          for="confirm"
+          >Confirmation
+        </label>
+
         <input
           class="form-input"
           type="password"
           name="confirm"
           id="confirm"
+          required
         />
       </div>
+      {#if errors.confirmPassword}
+        {#each errors.confirmPassword as message}
+          <p>{message}</p>
+        {/each}
+      {/if}
     </div>
 
     <button
@@ -117,5 +160,10 @@
     justify-content: center;
     align-items: center;
     gap: 2rem;
+  }
+
+  p {
+    font-size: 0.85rem;
+    color: red;
   }
 </style>

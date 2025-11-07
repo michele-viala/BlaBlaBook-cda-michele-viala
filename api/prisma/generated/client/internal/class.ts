@@ -22,7 +22,7 @@ const config: runtime.GetPrismaClientConfig = {
       "value": "prisma-client"
     },
     "output": {
-      "value": "C:\\Users\\Dorian\\Desktop\\Projet CDA\\blablabook-cda\\api\\prisma\\generated\\client",
+      "value": "/Users/emil/Documents/web_dev/o_clock/apotheose/blablabook-cda/api/prisma/generated/client",
       "fromEnvVar": null
     },
     "config": {
@@ -31,12 +31,12 @@ const config: runtime.GetPrismaClientConfig = {
     "binaryTargets": [
       {
         "fromEnvVar": null,
-        "value": "windows",
+        "value": "darwin-arm64",
         "native": true
       }
     ],
     "previewFeatures": [],
-    "sourceFilePath": "C:\\Users\\Dorian\\Desktop\\Projet CDA\\blablabook-cda\\api\\prisma\\schema.prisma",
+    "sourceFilePath": "/Users/emil/Documents/web_dev/o_clock/apotheose/blablabook-cda/api/prisma/schema.prisma",
     "isCustomOutput": true
   },
   "relativePath": "../..",
