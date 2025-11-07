@@ -1,7 +1,14 @@
 <script>
+  import { authStore } from "./store/auth_store.svelte";
+  import { logout } from "./api/requester";
   import { Search } from "@lucide/svelte";
   import logo from "../assets/logo.png";
   import { isActiveLink } from "sv-router";
+
+  async function handleLogout() {
+    await logout();
+    window.location.href = "/home";
+  }
 </script>
 
 <main>
@@ -21,18 +28,38 @@
   <nav>
     <a
       href="/search"
-      use:isActiveLink={{ className: "custom-class" }}>Recherche</a
-    >
+      use:isActiveLink={{ className: "custom-class" }}
+      >Recherche
+    </a>
 
-    <a
-      href="/login"
-      use:isActiveLink={{ className: "custom-class" }}>Connexion</a
-    >
+    {#if authStore.isAuthenticated}
+      <a
+        href="/library"
+        use:isActiveLink={{ className: "custom-class" }}
+        >Bibliothèque
+      </a>
 
-    <a
-      href="/register"
-      use:isActiveLink={{ className: "custom-class" }}>Inscription</a
-    >
+      <a
+        href="/"
+        use:isActiveLink={{ className: "custom-class" }}
+        onclick={handleLogout}
+        >Déconnexion
+      </a>
+    {/if}
+
+    {#if !authStore.isAuthenticated}
+      <a
+        href="/login"
+        use:isActiveLink={{ className: "custom-class" }}
+        >Connexion
+      </a>
+
+      <a
+        href="/register"
+        use:isActiveLink={{ className: "custom-class" }}
+        >Inscription
+      </a>
+    {/if}
   </nav>
 </main>
 
