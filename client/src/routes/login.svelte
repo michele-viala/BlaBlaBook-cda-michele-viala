@@ -1,36 +1,57 @@
-<script>
-  function handleSubmit() {
-    console.log("form submitted!");
+<script lang="ts">
+  import { authStore } from "../lib/store/auth_store.svelte";
+  import { login } from "../lib/api/requester";
+
+  let email = "";
+  let password = "";
+  let errorMessage = "";
+  let isLoading = $state(false);
+
+  async function handleSubmitLogin(event: SubmitEvent) {
+    event.preventDefault();
+    isLoading = true;
+    errorMessage = "";
+
+    const form = event.currentTarget as HTMLFormElement;
+    const data = new FormData(form);
+
+    const loginUser = {
+      email: data.get("email") as string,
+      password: data.get("password") as string,
+    };
+
+    console.log("🔵 1. Données envoyées:", loginUser);
+    const result = await login(loginUser);
+
+    if (result.success) {
+      console.log("🔵 Données reçues:", result.user);
+      console.log("🔵 Store avant mise à jour:", authStore);
+      authStore.isAuthenticated = true;
+      authStore.user.id = result.user.id;
+      authStore.user.username = result.user.username;
+      authStore.user.email = result.user.email;
+      authStore.user.role = result.user.role;
+      console.log("🔵 Store après mise à jour:", authStore)
+      window.location.href = "/home";
+    } else {
+      errorMessage = result.message || "Identifiants invalides.";
+    }
+    isLoading = false;
   }
 </script>
 
 <main>
-  <form
-    action="/"
-    method="POST"
-    onsubmit={handleSubmit}
-  >
+  <form action="/" method="POST" onsubmit={handleSubmitLogin}>
     <h1 class="form-title">Identifiez vous</h1>
 
     <div class="field-container">
       <div class="form-field">
-        <label
-          class="form-label"
-          for="username">Identifiant</label
-        >
-        <input
-          class="form-input"
-          type="text"
-          name="username"
-          id="username"
-        />
+        <label class="form-label" for="email">Email</label>
+        <input class="form-input" type="email" name="email" id="email" />
       </div>
 
       <div class="form-field">
-        <label
-          class="form-label"
-          for="password">Mot de passe</label
-        >
+        <label class="form-label" for="password">Mot de passe</label>
         <input
           class="form-input"
           type="password"
@@ -40,7 +61,7 @@
       </div>
     </div>
 
-    <button type="submit"> Connexion </button>
+    <button class="form-button" type="submit"> Connexion </button>
   </form>
 </main>
 

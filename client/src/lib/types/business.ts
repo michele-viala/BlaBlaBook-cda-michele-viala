@@ -40,3 +40,8 @@ export type User = {
   password: string,
   confirm?: string,
 }
+
+export type LoginUser = {
+  email: string;
+  password: string;
+}

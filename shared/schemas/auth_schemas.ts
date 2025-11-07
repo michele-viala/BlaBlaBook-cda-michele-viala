@@ -19,8 +19,8 @@ export const registerUserSchema = zod
       )
       .regex(/[0-9]/, "Le mot de passe doit contenir au moins un chiffre")
       .regex(
-        /[!@#$%^&*]/,
-        "Le mot de passe doit contenir au moins un caractère spécial parmi : !@#$%^&*"
+        /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/,
+        "Le mot de passe doit contenir au moins un caractère spécial"
       ),
     confirmPassword: zod.string(),
   })
@@ -30,7 +30,7 @@ export const registerUserSchema = zod
   });
 
 export const loginUserSchema = zod.object({
-  email: zod.email(),
+  email: zod.string().email("Email invalide"),
   password: zod.string(),
 });
 

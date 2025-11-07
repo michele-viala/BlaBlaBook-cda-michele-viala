@@ -83,8 +83,8 @@ export function setTokensInCookies(res: Response, accessToken: Token, refreshTok
     path: "/api/auth/refresh", // Afin que le cookie ne soit transmis du front->back uniquement sur la route /api/auth/refresh
     httpOnly: true, // Le cookie ne sera pas lisible via "document.cookie" côté frontend par sécurité // ==> éviter les XSS
     maxAge: refreshToken.expiresInMS, // 7j de validité du cookie
-    secure: true,
-    sameSite: "none",
+    secure: false,     // ⬅️ FALSE pour localhost sinon "true"
+    sameSite: "lax"    // ⬅️ "lax" pour localhost sinon "none"
   });
 }
 

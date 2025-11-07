@@ -114,6 +114,7 @@ export async function loginUser(req: Request, res: Response) {
   try {
     //Vérifier que le l'utilisateur existe
     if (!user) {
+      console.log("🔴 User not found");
       return res
         .status(401)
         .json({ message: "L'email et le mot de passe ne correspondent pas" });
@@ -122,6 +123,7 @@ export async function loginUser(req: Request, res: Response) {
     //Vérifier que les mots de passe correspondent
     const isMatching = await argon2.verify(user.password, password);
     if (!isMatching) {
+      console.log("🔴 Password doesn't match");
       return res
         .status(401)
         .json({ message: "L'email et le mot de passe ne correspondent pas" });
