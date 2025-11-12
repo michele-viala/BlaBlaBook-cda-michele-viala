@@ -46,7 +46,7 @@ export async function login(loginUser: LoginUser) {
       return {
         success: false,
         status: response.status,
-        message: data?.message || "Erreur de connexion",
+        message: data?.message || data?.error || "Erreur de connexion",
       };
     }
   } catch (error) {

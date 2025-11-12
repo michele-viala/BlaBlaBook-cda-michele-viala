@@ -7,29 +7,12 @@ import {
   saveRefreshToken,
   setTokensInCookies,
 } from "../lib/tokens.ts";
-import { BadRequestError, ConflictError } from "../lib/error.ts";
-
-const passwordZodSchema = z
-  .string()
-  .min(8, "Le mot de passe doit contenir au moins 8 caractères")
-  .regex(/[a-z]/, "Le mot de passe doit contenir au moins une lettre minuscule")
-  .regex(/[A-Z]/, "Le mot de passe doit contenir au moins une lettre majuscule")
-  .regex(/[0-9]/, "Le mot de passe doit contenir au moins un chiffre")
-  .regex(
-    /[!@#$%^&*]/,
-    "Le mot de passe doit contenir au moins un caractère spécial parmi : ! @ # $ % ^ & *"
-  );
+import { BadRequestError, ConflictError, UnauthorizedError } from "../lib/error.ts";
+import { registerUserSchema, loginUserSchema } from "../../../shared/schemas/auth_schemas.ts";
 
 export async function registerUser(req: Request, res: Response) {
   //Valider les input avec le schema zod
-  const registerUserSchema = z.object({
-    username: z.string().min(1),
-    email: z.email(),
-    password: passwordZodSchema,
-    confirmPassword: passwordZodSchema,
-  });
-
-  const { username, email, password, confirmPassword } =
+    const { username, email, password, confirmPassword } =
     await registerUserSchema.parseAsync(req.body);
 
   //Vérification que tous les champs sont renseignés
@@ -43,7 +26,7 @@ export async function registerUser(req: Request, res: Response) {
     );
   }
 
-  try {
+  
     // Vérification que l'utilisateur n'existe pas déjà
     /* SQL :
     SELECT * FROM "User" WHERE email = $1 LIMIT 1, [email] */
@@ -90,43 +73,30 @@ export async function registerUser(req: Request, res: Response) {
         refreshToken,
       },
     });
-  } catch (error) {
-    console.error(error);
-    res
-      .status(500)
-      .json({ message: "Erreur lors de la création de l'utilisateur." });
-  }
+  
 }
 
 export async function loginUser(req: Request, res: Response) {
   //Valider les input avec le schema zod
-  const loginUserSchema = z.object({
-    email: z.email(),
-    password: z.string(),
-  });
-  const { email, password } = await loginUserSchema.parseAsync(req.body);
+  //zod est utile pour éviter les injections malveillantes
+
+  const { email, password } = await loginUserSchema.parseAsync(req.body)
 
   //Récupérer l'utilisateur
   /* SQL :
   SELECT* FROM "User" WHERE "email" = $1 LIMIT 1, [email]*/
   const user = await prisma.user.findFirst({ where: { email } });
 
-  try {
+  
     //Vérifier que le l'utilisateur existe
     if (!user) {
-      console.log("🔴 User not found");
-      return res
-        .status(401)
-        .json({ message: "L'email et le mot de passe ne correspondent pas" });
+      throw new UnauthorizedError("Identifiants incorrects");
     }
 
     //Vérifier que les mots de passe correspondent
     const isMatching = await argon2.verify(user.password, password);
     if (!isMatching) {
-      console.log("🔴 Password doesn't match");
-      return res
-        .status(401)
-        .json({ message: "L'email et le mot de passe ne correspondent pas" });
+      throw new UnauthorizedError("Identifiants incorrects");
     }
 
     //Générer les tokens
@@ -144,12 +114,7 @@ export async function loginUser(req: Request, res: Response) {
     //Envoyer la réponse
     setTokensInCookies(res, accessToken, refreshToken);
     res.json({ accessToken, refreshToken, user: userData });
-  } catch (error) {
-    console.error(error);
-    res
-      .status(500)
-      .json({ message: "Erreur lors de la connexion de l'utilisateur." });
-  }
+  
 }
 
 export async function logoutUser(req: Request, res: Response) {

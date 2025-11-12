@@ -30,7 +30,7 @@ export const registerUserSchema = zod
   });
 
 export const loginUserSchema = zod.object({
-  email: zod.string().email("Email invalide"),
+  email: zod.email("Email invalide"),
   password: zod.string(),
 });
 

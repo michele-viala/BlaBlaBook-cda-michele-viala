@@ -1,41 +1,48 @@
 <script lang="ts">
   import { authStore } from "../lib/store/auth_store.svelte";
   import { login } from "../lib/api/requester";
+  import { loginUserSchema } from "../../../shared/schemas/auth_schemas";
 
   let email = "";
   let password = "";
-  let errorMessage = "";
+  let errorMessage = $state("");
+  let errors = $state({});
   let isLoading = $state(false);
 
   async function handleSubmitLogin(event: SubmitEvent) {
     event.preventDefault();
     isLoading = true;
     errorMessage = "";
+    errors = {};
 
     const form = event.currentTarget as HTMLFormElement;
     const data = new FormData(form);
-
     const loginUser = {
-      email: data.get("email") as string,
-      password: data.get("password") as string,
+      email: data.get("email"),
+      password: data.get("password"),
     };
 
-    console.log("🔵 1. Données envoyées:", loginUser);
-    const result = await login(loginUser);
+    const dataLoginUser = loginUserSchema.safeParse(loginUser);
+
+    if (!dataLoginUser.success) {
+      errors = await dataLoginUser.error.flatten().fieldErrors;
+      isLoading = false;
+      return;
+    }
+
+    const result = await login(dataLoginUser.data);
 
     if (result.success) {
-      console.log("🔵 Données reçues:", result.user);
-      console.log("🔵 Store avant mise à jour:", authStore);
       authStore.isAuthenticated = true;
       authStore.user.id = result.user.id;
       authStore.user.username = result.user.username;
       authStore.user.email = result.user.email;
       authStore.user.role = result.user.role;
-      console.log("🔵 Store après mise à jour:", authStore)
       window.location.href = "/home";
     } else {
       errorMessage = result.message || "Identifiants invalides.";
     }
+
     isLoading = false;
   }
 </script>
@@ -47,7 +54,16 @@
     <div class="field-container">
       <div class="form-field">
         <label class="form-label" for="email">Email</label>
-        <input class="form-input" type="email" name="email" id="email" />
+        <input
+          class="form-input"
+          type="email"
+          name="email"
+          id="email"
+          required
+        />
+        {#if errors.email}
+          <p class="error-field">{errors.email[0]}</p>
+        {/if}
       </div>
 
       <div class="form-field">
@@ -57,11 +73,20 @@
           type="password"
           name="password"
           id="password"
+          required
         />
+        {#if errors.password}
+          <p class="error-field">{errors.password[0]}</p>
+        {/if}
       </div>
+      {#if errorMessage}
+        <p class="error-message">{errorMessage}</p>
+      {/if}
     </div>
 
-    <button class="form-button" type="submit"> Connexion </button>
+    <button class="form-button" type="submit" disabled={isLoading}>
+      {isLoading ? "Connexion..." : "Connexion"}
+    </button>
   </form>
 </main>
 
@@ -88,5 +113,9 @@
     justify-content: center;
     align-items: center;
     gap: 2rem;
+  }
+  p {
+    font-size: 1rem;
+    color: red;
   }
 </style>
