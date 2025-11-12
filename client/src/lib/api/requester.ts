@@ -1,22 +1,35 @@
 import type { User, LoginUser } from "../types/business";
 
 export async function registerUser(newUser: User) {
-  let error = "";
+  try {
+    const response = await fetch("http://localhost:3000/api/auth/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(newUser),
+      credentials: "include",
+    });
 
-  const response = await fetch("http://localhost:3000/api/auth/register", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(newUser),
-    credentials: "include",
-  });
+    const data = await response.json();
 
-  const data = await response.json();
+    if (!response.ok) {
+      return {
+        success: false,
+        message: data.message || data.error || "Erreur lors de l'inscription",
+      };
+    }
 
-  if (!response.ok) {
-    error = data.error;
+    return {
+      success: true,
+      user: data.user, // si ton backend renvoie un user
+      message: data.message || "Inscription réussie !",
+    };
+  } catch (error) {
+    console.error("Erreur dans registerUser:", error);
+    return {
+      success: false,
+      message: "Erreur réseau ou serveur.",
+    };
   }
-
-  return response.status;
 }
 
 export async function logout() {
