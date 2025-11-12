@@ -28,14 +28,12 @@ export async function logout() {
 
 export async function login(loginUser: LoginUser) {
   try {
-    console.log("📤 API Login - données:", loginUser);
     const response = await fetch("http://localhost:3000/api/auth/login", {
       method: "POST",
       headers: {"Content-Type": "application/json"},
       credentials: "include",
       body: JSON.stringify(loginUser)
     });
-    console.log("📤 API Login - status:", response.status);
     const data = await response.json();
 
     if (response.ok) {
@@ -52,7 +50,6 @@ export async function login(loginUser: LoginUser) {
       };
     }
   } catch (error) {
-    console.error("📤 API Login - erreur:", error);
     return {
       success: false,
       status: 0,
