@@ -1,5 +1,4 @@
-import type { User } from "../types/business";
-import { authStore } from "../store/auth_store.svelte";
+import type { User, LoginUser } from "../types/business";
 
 export async function registerUser(newUser: User) {
   let error = "";
@@ -25,4 +24,36 @@ export async function logout() {
     method: "POST",
     credentials: "include",
   });
+}
+
+export async function login(loginUser: LoginUser) {
+  try {
+    const response = await fetch("http://localhost:3000/api/auth/login", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      credentials: "include",
+      body: JSON.stringify(loginUser)
+    });
+    const data = await response.json();
+
+    if (response.ok) {
+      return { 
+        success: true, 
+        status: response.status,
+        user: data.user 
+      };
+    } else {
+      return {
+        success: false,
+        status: response.status,
+        message: data?.message || "Erreur de connexion",
+      };
+    }
+  } catch (error) {
+    return {
+      success: false,
+      status: 0,
+      message: "Impossible de contacter le serveur.",
+    };
+  }
 }

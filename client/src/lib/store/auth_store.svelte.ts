@@ -2,14 +2,20 @@ export const authStore = $state({
   isLoading: false,
   isAuthenticated: false,
   user: {
-    id: null,
-    username: null,
-    email: null,
-    role: null,
+    id: null as number | null,    
+    username: null as string | null,
+    email: null as string | null,
+    role: null as string | null,
   },
 });
 
 export async function initAuth() {
+
+  if (typeof window !== 'undefined' && 
+      (window.location.pathname === '/login' || window.location.pathname === '/register')) {
+    return;
+      }
+
   authStore.isLoading = true;
   try {
     // On envoie la requete API
@@ -42,3 +48,4 @@ export async function initAuth() {
     authStore.isLoading = false;
   }
 }
+

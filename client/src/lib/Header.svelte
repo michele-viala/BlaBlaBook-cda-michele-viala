@@ -5,7 +5,8 @@
   import logo from "../assets/logo.png";
   import { isActiveLink } from "sv-router";
 
-  async function handleLogout() {
+  async function handleLogout(event) {
+    event.preventDefault();
     await logout();
     window.location.href = "/home";
   }
