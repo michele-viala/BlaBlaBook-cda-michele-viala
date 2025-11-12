@@ -12,7 +12,7 @@ import { registerUserSchema, loginUserSchema } from "../../../shared/schemas/aut
 
 export async function registerUser(req: Request, res: Response) {
   //Valider les input avec le schema zod
-    const { username, email, password, confirmPassword } =
+  const { username, email, password, confirmPassword } =
     await registerUserSchema.parseAsync(req.body);
 
   //Vérification que tous les champs sont renseignés
@@ -26,54 +26,61 @@ export async function registerUser(req: Request, res: Response) {
     );
   }
 
-  
-    // Vérification que l'utilisateur n'existe pas déjà
-    /* SQL :
-    SELECT * FROM "User" WHERE email = $1 LIMIT 1, [email] */
-    const existingUser = await prisma.user.findUnique({
-      where: { email },
-    });
 
-    if (existingUser) {
-      throw new ConflictError(
-        "Cet email est déjà enregistré par un utilisateur"
-      );
-    }
+  // Vérification que l'utilisateur n'existe pas déjà
+  /* SQL :
+  SELECT * FROM "User" WHERE email = $1 LIMIT 1, [email] */
+  const existingUser = await prisma.user.findFirst({
+    where: {
+      OR: [
+        { email },
+        { username },
+      ],
+    },
+  });
 
-    const hash = await argon2.hash(password);
+  if (existingUser) {
+    throw new ConflictError(
+      existingUser.email === email
+        ? "Cet email est déjà enregistré par un utilisateur."
+        : "Ce nom d'utilisateur est déjà pris."
+    );
+  }
 
-    // Création d'un nouvel utilisateur
-    /*SQL :
-    INSERT INTO "User" ("username", "email", "password")
-    VALUES ($1, $2, $3)
-    RETURNING *, [username, email, password];*/
+  const hash = await argon2.hash(password);
 
-    const newUser = await prisma.user.create({
-      data: {
-        username,
-        email,
-        password: hash,
-      },
-    });
+  // Création d'un nouvel utilisateur
+  /*SQL :
+  INSERT INTO "User" ("username", "email", "password")
+  VALUES ($1, $2, $3)
+  RETURNING *, [username, email, password];*/
 
-    //Générer les tokens
-    const { accessToken, refreshToken } =
-      generateAuthentificationTokens(newUser);
-    await saveRefreshToken(newUser, refreshToken);
+  const newUser = await prisma.user.create({
+    data: {
+      username,
+      email,
+      password: hash,
+    },
+  });
 
-    // Réponse
-    setTokensInCookies(res, accessToken, refreshToken);
-    res.status(201).json({
-      message: "Utilisateur créé avec succès",
-      user: {
-        id: newUser.id,
-        username: newUser.username,
-        email: newUser.email,
-        accessToken,
-        refreshToken,
-      },
-    });
-  
+  //Générer les tokens
+  const { accessToken, refreshToken } =
+    generateAuthentificationTokens(newUser);
+  await saveRefreshToken(newUser, refreshToken);
+
+  // Réponse
+  setTokensInCookies(res, accessToken, refreshToken);
+  res.status(201).json({
+    message: "Utilisateur créé avec succès",
+    user: {
+      id: newUser.id,
+      username: newUser.username,
+      email: newUser.email,
+      accessToken,
+      refreshToken,
+    },
+  });
+
 }
 
 export async function loginUser(req: Request, res: Response) {
@@ -87,34 +94,34 @@ export async function loginUser(req: Request, res: Response) {
   SELECT* FROM "User" WHERE "email" = $1 LIMIT 1, [email]*/
   const user = await prisma.user.findFirst({ where: { email } });
 
-  
-    //Vérifier que le l'utilisateur existe
-    if (!user) {
-      throw new UnauthorizedError("Identifiants incorrects");
-    }
 
-    //Vérifier que les mots de passe correspondent
-    const isMatching = await argon2.verify(user.password, password);
-    if (!isMatching) {
-      throw new UnauthorizedError("Identifiants incorrects");
-    }
+  //Vérifier que le l'utilisateur existe
+  if (!user) {
+    throw new UnauthorizedError("Identifiants incorrects");
+  }
 
-    //Générer les tokens
-    const { accessToken, refreshToken } = generateAuthentificationTokens(user);
-    await saveRefreshToken(user, refreshToken);
+  //Vérifier que les mots de passe correspondent
+  const isMatching = await argon2.verify(user.password, password);
+  if (!isMatching) {
+    throw new UnauthorizedError("Identifiants incorrects");
+  }
 
-    //Préparer les données utilisateur  à renvoyer
-    const userData = {
-      id: user.id,
-      username: user.username,
-      email: user.email,
-      role: user.role,
-    };
+  //Générer les tokens
+  const { accessToken, refreshToken } = generateAuthentificationTokens(user);
+  await saveRefreshToken(user, refreshToken);
 
-    //Envoyer la réponse
-    setTokensInCookies(res, accessToken, refreshToken);
-    res.json({ accessToken, refreshToken, user: userData });
-  
+  //Préparer les données utilisateur  à renvoyer
+  const userData = {
+    id: user.id,
+    username: user.username,
+    email: user.email,
+    role: user.role,
+  };
+
+  //Envoyer la réponse
+  setTokensInCookies(res, accessToken, refreshToken);
+  res.json({ accessToken, refreshToken, user: userData });
+
 }
 
 export async function logoutUser(req: Request, res: Response) {

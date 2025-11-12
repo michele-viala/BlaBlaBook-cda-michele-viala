@@ -5,11 +5,16 @@
   import { registerUser } from "../lib/api/requester";
   import type { User } from "../types/business";
 
-  let errors = {};
+  let errors = $state({});
+  let errorMessage = $state("");
+  let isLoading = $state(false);
 
   async function submitNewUser(event: SubmitEvent) {
     // On empêche le formulaire de recharger la page
     event.preventDefault();
+    isLoading = true;
+    errorMessage = "";
+    errors = {};
 
     // On récupère les données du formulaire
     const form = event.currentTarget as HTMLFormElement;
@@ -25,41 +30,45 @@
     // On valide le nouvel utilisateur avec zod
     const result = registerUserSchema.safeParse(newUser);
 
+    console.log(result)
+
     // Si les données ne sont pas valides on récupère les erreurs
     if (!result.success) {
-      errors = result.error.flatten().fieldErrors; // Zod: result.error.flatten().fieldErrors retourne les messages d'erreur par champ (Record<string, string[]>).
+      errors = await result.error.flatten().fieldErrors; // Zod: result.error.flatten().fieldErrors retourne les messages d'erreur par champ (Record<string, string[]>).
+      isLoading = false;
       return;
     }
 
-    const status = await registerUser(newUser);
+    const apiResult = await registerUser(result.data);
 
-    if (status === 201) {
+    console.log(apiResult)
+
+    if (apiResult.success) {
+      authStore.isAuthenticated = true;
+      authStore.user.id = apiResult.user.id;
+      authStore.user.username = apiResult.user.username;
+      authStore.user.email = apiResult.user.email;
+      authStore.user.role = apiResult.user.role;
       window.location.href = "/home";
+    } else {
+      errorMessage = apiResult.message || "Erreur lors de l'inscription.";
     }
+
+    isLoading = false;
   }
-
-  onMount(() => {
-    if (authStore.isAuthenticated) {
-      window.location.href = "/home";
-    }
-  });
 </script>
 
 <main>
-  <form
-    action="/home"
-    method="POST"
-    onsubmit={submitNewUser}
-  >
+  <form action="/home" method="POST" onsubmit={submitNewUser}>
     <h1 class="form-title">Inscrivez vous</h1>
+
+    {#if errorMessage}
+        <h2>{errorMessage}</h2>
+    {/if}
 
     <div class="field-container">
       <div class="form-field">
-        <label
-          class="form-label"
-          for="username"
-          >Nom d'utilisateur
-        </label>
+        <label class="form-label" for="username">Nom d'utilisateur </label>
 
         <input
           class="form-input"
@@ -69,18 +78,12 @@
           required
         />
         {#if errors.username}
-          {#each errors.username as message}
-            <p>{message}</p>
-          {/each}
+          <p class="error-field">{errors.username[0]}</p>
         {/if}
       </div>
 
       <div class="form-field">
-        <label
-          class="form-label"
-          for="email"
-          >Email
-        </label>
+        <label class="form-label" for="email">Email </label>
 
         <input
           class="form-input"
@@ -90,18 +93,12 @@
           required
         />
         {#if errors.email}
-          {#each errors.email as message}
-            <p>{message}</p>
-          {/each}
+          <p class="error-field">{errors.email[0]}</p>
         {/if}
       </div>
 
       <div class="form-field">
-        <label
-          class="form-label"
-          for="password"
-          >Mot de passe
-        </label>
+        <label class="form-label" for="password">Mot de passe </label>
 
         <input
           class="form-input"
@@ -119,11 +116,7 @@
       </div>
 
       <div class="form-field">
-        <label
-          class="form-label"
-          for="confirm"
-          >Confirmation
-        </label>
+        <label class="form-label" for="confirm">Confirmation </label>
 
         <input
           class="form-input"
@@ -140,12 +133,7 @@
       {/if}
     </div>
 
-    <button
-      class="form-button"
-      type="submit"
-    >
-      Inscription
-    </button>
+    <button class="form-button" type="submit"> Inscription </button>
   </form>
 </main>
 
