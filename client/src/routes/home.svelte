@@ -6,6 +6,9 @@
   import coverLetranger from "../assets/book_covers/letranger.jpg";
   import coverTintin from "../assets/book_covers/tintin_au_tibet.png";
 
+  import { authStore, initAuth } from "../lib/store/auth_store.svelte.ts";
+  import { onMount } from "svelte";
+
   const covers = [
     cover1984,
     coverCrimeEtChatiment,
@@ -14,11 +17,19 @@
     coverTheShining,
     coverTintin,
   ];
+
+  onMount(async () => {
+    await initAuth();
+  });
 </script>
 
 <main>
   <div class="headings">
-    <h1>Bienvenue sur BlaBlaBook !</h1>
+    {#if authStore.isAuthenticated}
+      <h1>Bienvenue {authStore.user.username} !</h1>
+    {:else}
+      <h1>Bienvenue sur BlaBlaBook</h1>
+    {/if}
     <h4>
       Gérez votre bibliothèque, découvrez des nouveaux livres et partagez vos
       dernières lectures !
@@ -28,11 +39,7 @@
   <div class="gallery">
     {#each covers as cover}
       <div class="cover-container">
-        <img
-          class="cover"
-          src={cover}
-          alt=""
-        />
+        <img class="cover" src={cover} alt="" />
       </div>
     {/each}
   </div>
