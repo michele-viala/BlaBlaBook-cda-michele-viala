@@ -1,0 +1,15 @@
+import zod from "zod";
+
+export const bookDTOSchema = zod.object({
+  googleId: zod.string(),
+  title: zod.string(),
+  authors: zod.array(zod.string()),
+  publisher: zod.string(),
+  description: zod.string(),
+  publishedDate: zod.string(),
+  numberOfPages: zod.number(),
+  language: zod.string(),
+  coverUrl: zod.string(),
+  googleRating: zod.number(),
+  themes: zod.array(zod.string()),
+});

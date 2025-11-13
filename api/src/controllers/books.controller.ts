@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import { prisma } from "../models/index.ts";
 import { addBookToUserLibrary } from "../services/book.service.ts";
+import { bookDTOSchema } from "../../../shared/schemas/bookDTO_schemas.ts";
 
 export async function getAllBooks(req: Request, res: Response) {
   const books = await prisma.book.findMany();
@@ -49,13 +50,9 @@ export async function getUserLibrary(req: Request, res: Response) {
 }
 
 export async function addBookToLibrary(req: Request, res: Response) {
-  // const bookDTO = req.body;
+  const bookDTO = await bookDTOSchema.parseAsync(req.body);
 
-  // if (!bookDTO) {
-  //   throw new
-  // }
-
-  const response = await addBookToUserLibrary(req.userId, req.body);
+  const response = await addBookToUserLibrary(req.userId, bookDTO);
 
   res.json(response);
 }
