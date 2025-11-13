@@ -6,6 +6,13 @@
   import { registerUser } from "../lib/api/requester";
   import type { User } from "../types/business";
 
+  const formData = $state({
+    username: "",
+    email: "",
+    password: "",
+    confirm: "",
+  });
+
   let errors = $state({});
   let errorMessage = $state("");
   let isLoading = $state(false);
@@ -19,14 +26,14 @@
     errors = {};
 
     // On récupère les données du formulaire
-    const form = event.currentTarget as HTMLFormElement;
-    const data = new FormData(form);
+    // const form = event.currentTarget as HTMLFormElement;
+    // const data = new FormData(form);
 
     const newUser: User = {
-      username: data.get("username"),
-      email: data.get("email"),
-      password: data.get("password"),
-      confirmPassword: data.get("confirm"),
+      username: formData.username,
+      email: formData.email,
+      password: formData.password,
+      confirmPassword: formData.confirm,
     };
 
     // On valide le nouvel utilisateur avec zod
@@ -71,10 +78,6 @@
     >
       <h1 class="form-title">Inscrivez vous</h1>
 
-      {#if errorMessage}
-        <h2>{errorMessage}</h2>
-      {/if}
-
       <div class="field-container">
         <div class="form-field">
           <label
@@ -84,6 +87,7 @@
           </label>
 
           <input
+            bind:value={formData.username}
             class="form-input"
             type="text"
             name="username"
@@ -103,6 +107,7 @@
           </label>
 
           <input
+            bind:value={formData.email}
             class="form-input"
             type="email"
             name="email"
@@ -122,6 +127,7 @@
           </label>
 
           <input
+            bind:value={formData.password}
             class="form-input"
             type="password"
             name="password"
@@ -144,6 +150,7 @@
           </label>
 
           <input
+            bind:value={formData.confirm}
             class="form-input"
             type="password"
             name="confirm"
@@ -157,6 +164,10 @@
           {/each}
         {/if}
       </div>
+
+      {#if errorMessage}
+        <p class="error">{errorMessage}</p>
+      {/if}
 
       <button
         class="form-button"
@@ -198,8 +209,8 @@
     gap: 2rem;
   }
 
-  p {
-    font-size: 0.85rem;
+  .error {
+    font-size: 1rem;
     color: red;
   }
 </style>
