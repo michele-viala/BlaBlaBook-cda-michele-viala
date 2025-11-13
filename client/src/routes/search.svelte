@@ -4,7 +4,9 @@
   import type BookSearchResult from "../lib/types/business";
   import placeholderCover from "../assets/book_covers/placeholder.png";
   import { Plus } from "@lucide/svelte";
-  import { searchBook } from "../lib/google_api/requester.ts";
+  import { searchBook, getBook } from "../lib/google_api/requester.ts";
+  import { addBookToLibrary } from "../lib/api/requester";
+  import type { bookDTO } from "../../../shared/types/bookTypes";
 
   let query = $state("");
   let searchSubmitted = $state(false);
@@ -23,10 +25,34 @@
         authors: item.volumeInfo.authors,
         publishedDate: item.volumeInfo.publishedDate?.slice(0, 4),
         thumbnail: item.volumeInfo.imageLinks?.thumbnail,
+        selfLink: item.selfLink,
       };
     });
 
     searchSubmitted = true;
+  }
+
+  async function addBook(link) {
+    // on récupère les infos du livre depuis google api
+    const googleBookData = await getBook(link);
+
+    // on fait un DTO
+    const bookDTO: bookDTO = {
+      googleId: googleBookData.id,
+      title: googleBookData.volumeInfo.title,
+      authors: googleBookData.volumeInfo.authors,
+      publisher: googleBookData.volumeInfo.publisher,
+      description: googleBookData.volumeInfo.description,
+      publishedDate: googleBookData.volumeInfo.publishedDate,
+      numberOfPages: googleBookData.volumeInfo.pageCount,
+      language: googleBookData.volumeInfo.language,
+      coverUrl: googleBookData.volumeInfo.imageLinks.large,
+      googleRating: googleBookData.volumeInfo.averageRating,
+      themes: googleBookData.volumeInfo.categories,
+    };
+
+    // on envoie ca au backend
+    console.log(await addBookToLibrary(bookDTO));
   }
 </script>
 
@@ -91,7 +117,9 @@
               <td>
                 <button
                   class="add-button"
-                  onclick={sendBookToBackend}
+                  onclick={() => {
+                    addBook(result.selfLink);
+                  }}
                 >
                   <Plus />
                 </button>

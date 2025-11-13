@@ -48,4 +48,6 @@ export async function getUserLibrary(req: Request, res: Response) {
   res.json(userBooksDTO);
 }
 
-export async function addBookToLibrary(req: Request, res: Response) {}
+export async function addBookToLibrary(req: Request, res: Response) {
+  res.json("hello");
+}
