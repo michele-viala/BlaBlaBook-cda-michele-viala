@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onMount } from "svelte";
+  import placeholderCover from "../assets/book_covers/placeholder.png";
   import { Book } from "./types/business.ts";
 
   const { book } = $props();
@@ -8,11 +9,19 @@
 <main>
   <a href="/">
     <div class="cover-container">
-      <img
-        class="cover-img"
-        src={book.coverUrl}
-        alt="Couverture du livre"
-      />
+      {#if book.coverUrl}
+        <img
+          class="cover-img"
+          src={book.coverUrl}
+          alt="Couverture du livre"
+        />
+      {:else}
+        <img
+          class="cover-img"
+          src={placeholderCover}
+          alt="Couverture manquante"
+        />
+      {/if}
     </div>
 
     <div class="card-body">

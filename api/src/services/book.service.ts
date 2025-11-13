@@ -93,6 +93,7 @@ export async function addBookToUserLibrary(
         publishDate: bookDTO.publishedDate,
         numberOfPages: bookDTO.numberOfPages || 0,
         language: bookDTO.language,
+        googleRating: bookDTO.googleRating,
         coverUrl: bookDTO.coverUrl || null,
         googleId: bookDTO.googleId,
         publisherId: publisher.id,
