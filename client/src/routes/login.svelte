@@ -4,8 +4,13 @@
   import { loginUserSchema } from "../../../shared/schemas/auth_schemas";
   import Loader from "../lib/Loader.svelte";
 
-  let email = "";
-  let password = "";
+  const formData = $state({
+    email: "",
+    password: "",
+  });
+
+  // let email = "";
+  // let password = "";
   let errorMessage = $state("");
   let errors = $state({});
   let isLoading = $state(false);
@@ -16,11 +21,12 @@
     errorMessage = "";
     errors = {};
 
-    const form = event.currentTarget as HTMLFormElement;
-    const data = new FormData(form);
+    // const form = event.currentTarget as HTMLFormElement;
+    // const data = new FormData(form);
+
     const loginUser = {
-      email: data.get("email"),
-      password: data.get("password"),
+      email: formData.email,
+      password: formData.password,
     };
 
     const dataLoginUser = loginUserSchema.safeParse(loginUser);
@@ -66,6 +72,7 @@
             for="email">Email</label
           >
           <input
+            bind:value={formData.email}
             class="form-input"
             type="email"
             name="email"
@@ -83,6 +90,7 @@
             for="password">Mot de passe</label
           >
           <input
+            bind:value={formData.password}
             class="form-input"
             type="password"
             name="password"
