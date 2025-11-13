@@ -1,35 +1,27 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { Book } from "./types/business.ts";
-  import { getBook } from "./open_lib_api/requester";
 
-  const { OLID } = $props();
-  let book: Book = $state(new Book());
-
-  onMount(async () => {
-    book = await getBook(OLID);
-  });
+  const { book } = $props();
 </script>
 
 <main>
-  {#if !book.coverURL}
-    <div class="loader"></div>
-  {:else}
-    <a href="/">
-      <div class="cover-container">
-        <img
-          class="cover-img"
-          src={book.coverURL}
-          alt="Couverture du livre"
-        />
-      </div>
+  <a href="/">
+    <div class="cover-container">
+      <img
+        class="cover-img"
+        src={book.coverUrl}
+        alt="Couverture du livre"
+      />
+    </div>
 
-      <div class="card-body">
-        <h5 class="card-title">{book.title}</h5>
-        <h6 class="card-info">{book.authors} - {book.publishDate}</h6>
-      </div>
-    </a>
-  {/if}
+    <div class="card-body">
+      <h5 class="card-title">{book.title}</h5>
+      <h6 class="card-info">
+        {book.authors[0].author.name}
+      </h6>
+    </div>
+  </a>
 </main>
 
 <style>
@@ -78,7 +70,7 @@
     font-weight: 500;
   }
 
-  .loader {
+  /* .loader {
     width: 100%;
     height: 100%;
 
@@ -99,7 +91,7 @@
       0 280px,
       0 300px;
     animation: loading 1s infinite;
-  }
+  } */
 
   @keyframes loading {
     to {

@@ -1,10 +1,14 @@
 <script>
+  import { onMount } from "svelte";
+  import { getUserLibrary } from "../lib/api/requester";
   import BookCard from "../lib/BookCard.svelte";
   import SearchBar from "../lib/SearchBar.svelte";
 
-  const fantasticMrFoxID = "OL19246197M";
+  let books = $state([]);
 
-  const OLID = fantasticMrFoxID;
+  onMount(async () => {
+    books = await getUserLibrary();
+  });
 </script>
 
 <main>
@@ -13,8 +17,8 @@
   <SearchBar />
 
   <div class="library-container">
-    {#each { length: 24 } as one}
-      <BookCard {OLID} />
+    {#each books as book}
+      <BookCard {book} />
     {/each}
   </div>
 </main>

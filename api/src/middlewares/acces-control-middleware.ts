@@ -22,7 +22,6 @@ function extractAccessToken(req: Request): string {
   throw new Error("Missing access token");
 }
 
-
 // Si Prisma n'avait pas exporté le type Role, on aurait du le coder à la main de cette manière
 // type Role = "member" | "author" | "admin";
 export function checkRoles(roles: Role[]) {
@@ -52,4 +51,3 @@ export function checkRoles(roles: Role[]) {
     }
   };
 }
-

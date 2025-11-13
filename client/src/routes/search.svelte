@@ -7,13 +7,14 @@
   import { searchBook } from "../lib/google_api/requester.ts";
 
   let query = $state("");
+  let searchSubmitted = $state(false);
   let bookSearchResults = $state([]);
-
-  $inspect(bookSearchResults);
 
   async function submitSearch(event: SubmitEvent) {
     event.preventDefault();
     const results = await searchBook(query);
+
+    console.log(results);
 
     bookSearchResults = results.items.map(item => {
       return {
@@ -24,6 +25,8 @@
         thumbnail: item.volumeInfo.imageLinks?.thumbnail,
       };
     });
+
+    searchSubmitted = true;
   }
 </script>
 
@@ -99,7 +102,9 @@
       </table>
     </div>
   {:else if bookSearchResults.length === 0}
-    <h1>0 résultats pour : "{query}"</h1>
+    {#if searchSubmitted}
+      <h1>0 résultats pour : "{query}"</h1>
+    {/if}
   {/if}
 </main>
 

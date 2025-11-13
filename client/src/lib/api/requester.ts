@@ -43,17 +43,17 @@ export async function login(loginUser: LoginUser) {
   try {
     const response = await fetch("http://localhost:3000/api/auth/login", {
       method: "POST",
-      headers: {"Content-Type": "application/json"},
+      headers: { "Content-Type": "application/json" },
       credentials: "include",
-      body: JSON.stringify(loginUser)
+      body: JSON.stringify(loginUser),
     });
     const data = await response.json();
 
     if (response.ok) {
-      return { 
-        success: true, 
+      return {
+        success: true,
         status: response.status,
-        user: data.user 
+        user: data.user,
       };
     } else {
       return {
@@ -69,4 +69,15 @@ export async function login(loginUser: LoginUser) {
       message: "Impossible de contacter le serveur.",
     };
   }
+}
+
+export async function getUserLibrary() {
+  const response = await fetch("http://localhost:3000/api/library/mine", {
+    method: "GET",
+    credentials: "include",
+  });
+
+  const data = await response.json();
+
+  return data;
 }

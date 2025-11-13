@@ -42,11 +42,12 @@ model Book {
 
   title String
   description String
-  isbn String @unique
-  publishDate DateTime
+  publishDate String
   numberOfPages Int
-  coverId Int @unique
-  openLibraryId String @unique
+  language String
+  coverUrl String?
+  googleId String @unique
+  googleRating Float?
 
   users UsersToBooks[]
   authors BooksToAuthors[]
@@ -58,7 +59,6 @@ model Book {
   updatedAt DateTime @default(now()) @updatedAt
 
   @@map("book")
-
 }
 
 model Publisher {
@@ -77,10 +77,7 @@ model Publisher {
 model Author {
   id Int @id @default(autoincrement())
 
-  firstname String
-  lastname String
-
-  openLibraryId String?  @unique
+  name String
 
   books BooksToAuthors[]
 
