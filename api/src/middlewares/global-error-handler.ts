@@ -5,7 +5,7 @@ import { HttpClientError } from "../lib/error.ts";
 //Ce middleware est appelé si une erreur est levée dans une controleur. Il est importer dans app.ts.
 
 
-export function globalErrorHandler(error: Error, req: Request, res: Response, next: NextFunction) {
+export function globalErrorHandler(error: Error, _req: Request, res: Response, _next: NextFunction) {
   
   // Si ZodError => 422 (Unprocessable Entity) : données invalides ou incompréhensible
   if (error instanceof ZodError) {
