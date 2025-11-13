@@ -2,6 +2,7 @@
   import { authStore } from "../lib/store/auth_store.svelte";
   import { login } from "../lib/api/requester";
   import { loginUserSchema } from "../../../shared/schemas/auth_schemas";
+  import Loader from "../lib/Loader.svelte";
 
   let email = "";
   let password = "";
@@ -48,52 +49,74 @@
 </script>
 
 <main>
-  <form action="/" method="POST" onsubmit={handleSubmitLogin}>
-    <h1 class="form-title">Identifiez vous</h1>
+  {#if isLoading}
+    <Loader />
+  {:else}
+    <form
+      action="/"
+      method="POST"
+      onsubmit={handleSubmitLogin}
+    >
+      <h1 class="form-title">Identifiez vous</h1>
 
-    <div class="field-container">
-      <div class="form-field">
-        <label class="form-label" for="email">Email</label>
-        <input
-          class="form-input"
-          type="email"
-          name="email"
-          id="email"
-          required
-        />
-        {#if errors.email}
-          <p class="error-field">{errors.email[0]}</p>
+      <div class="field-container">
+        <div class="form-field">
+          <label
+            class="form-label"
+            for="email">Email</label
+          >
+          <input
+            class="form-input"
+            type="email"
+            name="email"
+            id="email"
+            required
+          />
+          {#if errors.email}
+            <p class="error-field">{errors.email[0]}</p>
+          {/if}
+        </div>
+
+        <div class="form-field">
+          <label
+            class="form-label"
+            for="password">Mot de passe</label
+          >
+          <input
+            class="form-input"
+            type="password"
+            name="password"
+            id="password"
+            required
+          />
+          {#if errors.password}
+            <p class="error-field">{errors.password[0]}</p>
+          {/if}
+        </div>
+        {#if errorMessage}
+          <p class="error-message">{errorMessage}</p>
         {/if}
       </div>
 
-      <div class="form-field">
-        <label class="form-label" for="password">Mot de passe</label>
-        <input
-          class="form-input"
-          type="password"
-          name="password"
-          id="password"
-          required
-        />
-        {#if errors.password}
-          <p class="error-field">{errors.password[0]}</p>
-        {/if}
-      </div>
-      {#if errorMessage}
-        <p class="error-message">{errorMessage}</p>
-      {/if}
-    </div>
-
-    <button class="form-button" type="submit" disabled={isLoading}>
-      {isLoading ? "Connexion..." : "Connexion"}
-    </button>
-  </form>
+      <button
+        class="form-button"
+        type="submit"
+        disabled={isLoading}
+      >
+        {isLoading ? "Connexion..." : "Connexion"}
+      </button>
+    </form>
+  {/if}
 </main>
 
 <style>
   main {
     height: 100%;
     width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 
   form {
