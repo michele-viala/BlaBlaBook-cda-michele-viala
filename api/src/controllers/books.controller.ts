@@ -49,5 +49,13 @@ export async function getUserLibrary(req: Request, res: Response) {
 }
 
 export async function addBookToLibrary(req: Request, res: Response) {
-  res.json("hello");
+  // const bookDTO = req.body;
+
+  // if (!bookDTO) {
+  //   throw new
+  // }
+
+  const response = await addBookToUserLibrary(req.userId, req.body);
+
+  res.json(response);
 }

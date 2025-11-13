@@ -23,6 +23,6 @@ export interface OpenLibraryBookData {
 export interface AddBookResult {
   success: boolean;
   message: string;
-  book: any;
+  book?: any;
   alreadyInLibrary: boolean;
 }

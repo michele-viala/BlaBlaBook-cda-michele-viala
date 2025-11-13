@@ -77,7 +77,7 @@ model Publisher {
 model Author {
   id Int @id @default(autoincrement())
 
-  name String
+  name String @unique
 
   books BooksToAuthors[]
 
