@@ -2,7 +2,7 @@
   // Ce fichier gère la manière dont le compilateur TSC va compiler le code TS vers du JS
   
   "compilerOptions": {
-    "rootDir": "./",                  // Où se trouve notre code TS
+    "rootDir": "../",                  // Où se trouve notre code TS
     "outDir": "./dist",               // Où sera généré notre code JS
     "baseUrl": "./",                  // Base pour les résolutions de chemin (nécessaire pour "paths")
     "paths": {
@@ -20,5 +20,6 @@
     "strict": true,                   // Règle de syntaxe TS à respecter
     "erasableSyntaxOnly": true,       // Utiliser uniquement la syntaxe supportées par Node.js (pas d'enum, décorateurs...)
     "verbatimModuleSyntax": true,     // Avoir les imports de type via `import type`
-  }
+  },
+  "include": ["./**/*", "../shared/**/*"]
 }
