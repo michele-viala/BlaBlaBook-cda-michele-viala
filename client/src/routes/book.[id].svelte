@@ -8,8 +8,8 @@
   const { id } = route.getParams("/book/:id");
 
   let book = $state({});
-  // $inspect(book);
 
+  // TODO: Déplacer dans un fichier utils.ts
   function getAuthors(book) {
     let authors = [];
 
