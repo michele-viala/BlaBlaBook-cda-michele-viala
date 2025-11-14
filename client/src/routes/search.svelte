@@ -1,7 +1,5 @@
 <script lang="ts">
-  import BookCard from "../lib/BookCard.svelte";
   import SearchBar from "../lib/SearchBar.svelte";
-  import type BookSearchResult from "../lib/types/business";
   import placeholderCover from "../assets/book_covers/placeholder.png";
   import { Plus } from "@lucide/svelte";
   import { searchBook, getBook } from "../lib/google_api/requester.ts";

@@ -1,4 +1,5 @@
-import type { bookDTO } from "../../../../shared/types/bookTypes";
+import type { ApiBookDTO, bookDTO } from "../../../../shared/types/bookTypes";
+import type { ApiBook } from "../types/api";
 import type { GoogleBooksVolume } from "../types/google_api";
 
 export function googleVolumeToDTO(volume: GoogleBooksVolume): bookDTO {
@@ -33,5 +34,23 @@ export function googleVolumeToDTO(volume: GoogleBooksVolume): bookDTO {
       null,
     googleRating: info.averageRating ?? null,
     themes: info.categories ?? null,
+  };
+}
+
+export function apiBookToDTO(book: ApiBook): ApiBookDTO {
+  return {
+    id: book.id,
+    title: book.title,
+    description: book.description,
+    publishDate: book.publishDate,
+    numberOfPages: book.numberOfPages,
+    language: book.language,
+    coverUrl: book.coverUrl,
+    googleId: book.googleId,
+    googleRating: book.googleRating,
+    publisherName: book.publisher.name,
+    authors: book.authors.map(authorEntry => authorEntry.author.name),
+    themes: book.themes.map(themeEntry => themeEntry.theme.name),
+    addedAt: book.addedAt,
   };
 }
