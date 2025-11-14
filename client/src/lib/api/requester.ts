@@ -79,7 +79,7 @@ export async function login(loginUser: LoginUser) {
 }
 
 export async function getUserLibrary() {
-  const response = await fetch("${baseApiURL}library/mine", {
+  const response = await fetch(`${baseApiURL}library/mine`, {
     method: "GET",
     credentials: "include",
   });
