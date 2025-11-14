@@ -1,5 +1,8 @@
 import type { User, LoginUser } from "../types/business";
-import type { bookDTO, bookDeleteDTO } from "../../../../shared/types/bookTypes";
+import type {
+  bookDTO,
+  bookDeleteDTO,
+} from "../../../../shared/types/bookTypes";
 
 const baseApiURL = import.meta.env.VITE_BASE_API_URL;
 

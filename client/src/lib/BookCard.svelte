@@ -18,7 +18,7 @@
   
   async function handleConfirm() {
     const result = await removeBookFromLibrary(book.id);
-    
+
     if (result.success) {
       console.log(result.message);
       onRemove?.(book.id);
@@ -32,14 +32,17 @@
   function handleCancel() {
     showModal = false;
   }
-
 </script>
 
 <main>
   <a href={`/book/${book.id}`}>
     <div class="cover-container">
       {#if book.coverUrl}
-        <img class="cover-img" src={book.coverUrl} alt="Couverture du livre" />
+        <img
+          class="cover-img"
+          src={book.coverUrl}
+          alt="Couverture du livre"
+        />
       {:else}
         <img
           class="cover-img"
