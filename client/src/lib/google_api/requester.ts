@@ -1,10 +1,14 @@
+import type { GoogleBooksSearchResult } from "../types/google_api";
+
 const apiKey = import.meta.env.VITE_GOOGLE_BOOKS_API_KEY;
 
 if (!apiKey) {
   throw new Error("Missing VITE_GOOGLE_BOOKS_API_KEY environment variable");
 }
 
-export async function searchBook(query: string) {
+export async function searchBook(
+  query: string
+): Promise<GoogleBooksSearchResult> {
   const url =
     `https://www.googleapis.com/books/v1/volumes` +
     `?q=${encodeURIComponent(query)}` +

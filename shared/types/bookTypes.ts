@@ -10,6 +10,7 @@ export type bookDTO = {
   coverUrl: string | null;
   googleRating: number | null;
   themes: string[] | null;
+  selfLink: string | null;
 };
 
 export type bookDeleteDTO = {

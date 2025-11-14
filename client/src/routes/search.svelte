@@ -7,6 +7,7 @@
   import { searchBook, getBook } from "../lib/google_api/requester.ts";
   import { addBookToLibrary } from "../lib/api/requester";
   import type { bookDTO } from "../../../shared/types/bookTypes";
+  import { googleVolumeToDTO } from "../lib/mappers/mappers";
 
   let query = $state("");
   let searchSubmitted = $state(false);
@@ -14,19 +15,12 @@
 
   async function submitSearch(event: SubmitEvent) {
     event.preventDefault();
-    const results = await searchBook(query);
+    const result = await searchBook(query);
 
-    console.log(results);
+    console.log(result);
 
-    bookSearchResults = results.items.map(item => {
-      return {
-        googleId: item.id,
-        title: item.volumeInfo.title,
-        authors: item.volumeInfo.authors,
-        publishedDate: item.volumeInfo.publishedDate?.slice(0, 4),
-        thumbnail: item.volumeInfo.imageLinks?.thumbnail,
-        selfLink: item.selfLink,
-      };
+    bookSearchResults = result.items.map(item => {
+      return googleVolumeToDTO(item);
     });
 
     searchSubmitted = true;
@@ -39,7 +33,8 @@
     if (googleBookData.volumeInfo.description) {
       const tempDiv = document.createElement("div");
       tempDiv.innerHTML = googleBookData.volumeInfo.description;
-      googleBookData.volumeInfo.description = tempDiv.textContent || tempDiv.innerText || "";
+      googleBookData.volumeInfo.description =
+        tempDiv.textContent || tempDiv.innerText || "";
     }
 
     // on fait un DTO
@@ -87,9 +82,9 @@
           {#each bookSearchResults as result}
             <tr>
               <td>
-                {#if result.thumbnail}
+                {#if result.coverUrl}
                   <img
-                    src={result.thumbnail}
+                    src={result.coverUrl}
                     width="60"
                     height="90"
                     alt="Couverture : {result.title}"

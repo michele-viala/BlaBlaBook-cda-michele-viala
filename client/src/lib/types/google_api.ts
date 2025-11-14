@@ -1,5 +1,5 @@
 // --- Résultats de recherche ---
-export type GoogleBooksSearchResponse = {
+export type GoogleBooksSearchResult = {
   kind: "books#volumes"; // Identifie une réponse de type "liste de volumes"
   totalItems: number; // Nombre total de livres trouvés par Google
   items?: GoogleBooksVolume[]; // Tableau des livres retournés (10 max par page)
