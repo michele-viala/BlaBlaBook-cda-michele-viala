@@ -1,5 +1,5 @@
 import type { User, LoginUser } from "../types/business";
-import type { bookDTO } from "../../../../shared/types/bookTypes";
+import type { bookDTO, bookDeleteDTO } from "../../../../shared/types/bookTypes";
 
 export async function registerUser(newUser: User) {
   try {
@@ -114,5 +114,25 @@ export async function addBookToLibrary(bookDTO: bookDTO) {
       status: 0,
       message: "Erreur réseau ou serveur.",
     };
+  }
+}
+
+export async function removeBookToLibrary(id: bookDeleteDTO) {
+  try {
+    const response = await fetch("http://localhost:3000/api/library/mine", {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(id),
+      credentials: "include",
+    });
+
+    if (!response.ok) {
+      return { success: false, message: "Erreur lors de la suppression du livre" };
+    }
+
+    return { success: true, message: "Livre retiré de votre bibliothèque" };
+
+  } catch (error) {
+    return { success: false, message: "Erreur réseau" };
   }
 }

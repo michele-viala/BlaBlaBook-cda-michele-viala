@@ -13,3 +13,9 @@ export const bookDTOSchema = zod.object({
   googleRating: zod.number(),
   themes: zod.array(zod.string()),
 });
+
+export const bookDeleteDTOSchema = zod.object({
+  googleId: zod.string(),
+});
+
+
