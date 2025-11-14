@@ -11,49 +11,28 @@
 
   let query = $state("");
   let searchSubmitted = $state(false);
-  let bookSearchResults = $state([]);
+  let bookDTOs = $state([]);
 
-  async function submitSearch(event: SubmitEvent) {
+  async function handleSearch(event: SubmitEvent) {
     event.preventDefault();
-    const result = await searchBook(query);
 
-    console.log(result);
-
-    bookSearchResults = result.items.map(item => {
-      return googleVolumeToDTO(item);
-    });
+    // Récupère les résultats de recherche bruts depuis Google Books
+    const response = await searchBook(query);
+    // Convertit chaque volume Google en DTO interne
+    bookDTOs = response.items.map(googleVolumeToDTO);
 
     searchSubmitted = true;
   }
 
-  async function addBook(link: string) {
-    // On récupère les infos du livre depuis google api
-    const googleBookData = await getBook(link);
-    // On retire toutes les balises HTML de la description
-    if (googleBookData.volumeInfo.description) {
-      const tempDiv = document.createElement("div");
-      tempDiv.innerHTML = googleBookData.volumeInfo.description;
-      googleBookData.volumeInfo.description =
-        tempDiv.textContent || tempDiv.innerText || "";
-    }
+  async function importGoogleBook(volumeLink: string) {
+    // Récupère les données brutes du livre depuis Google Books
+    const volume = await getBook(volumeLink);
+    // Convertit le volume Google en format DTO interne
+    const DTO = googleVolumeToDTO(volume);
+    // Ajoute le livre à la bibliothèque de l'utilisateur
+    const result = await addBookToLibrary(DTO);
 
-    // on fait un DTO
-    const bookDTO: bookDTO = {
-      googleId: googleBookData.id,
-      title: googleBookData.volumeInfo.title,
-      authors: googleBookData.volumeInfo.authors,
-      publisher: googleBookData.volumeInfo.publisher,
-      description: googleBookData.volumeInfo.description,
-      publishedDate: googleBookData.volumeInfo.publishedDate,
-      numberOfPages: googleBookData.volumeInfo.pageCount,
-      language: googleBookData.volumeInfo.language,
-      coverUrl: googleBookData.volumeInfo.imageLinks.large,
-      googleRating: googleBookData.volumeInfo.averageRating,
-      themes: googleBookData.volumeInfo.categories,
-    };
-
-    // on envoie ca au backend
-    console.log(await addBookToLibrary(bookDTO));
+    console.log(result);
   }
 </script>
 
@@ -63,8 +42,8 @@
     {submitSearch}
   />
 
-  {#if bookSearchResults.length > 0}
-    <h1>{bookSearchResults.length} résultats pour : "{query}"</h1>
+  {#if bookDTOs.length > 0}
+    <h1>{bookDTOs.length} résultats pour : "{query}"</h1>
 
     <div class="table-container">
       <table class="table table-striped table-hover">
@@ -79,7 +58,7 @@
         </thead>
 
         <tbody>
-          {#each bookSearchResults as result}
+          {#each bookDTOs as result}
             <tr>
               <td>
                 {#if result.coverUrl}
@@ -119,7 +98,7 @@
                 <button
                   class="add-button"
                   onclick={() => {
-                    addBook(result.selfLink);
+                    importGoogleBook(result.selfLink);
                   }}
                 >
                   <Plus />
@@ -130,7 +109,7 @@
         </tbody>
       </table>
     </div>
-  {:else if bookSearchResults.length === 0}
+  {:else if bookDTOs.length === 0}
     {#if searchSubmitted}
       <h1>0 résultats pour : "{query}"</h1>
     {/if}
