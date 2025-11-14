@@ -2,19 +2,34 @@
   import { onMount } from "svelte";
   import placeholderCover from "../assets/book_covers/placeholder.png";
   import { Book } from "./types/business.ts";
+  import { Trash } from "@lucide/svelte";
+  import { removeBookToLibrary } from "../lib//api/requester.ts";
 
   const { book } = $props();
+
+  async function handleRemove(event: MouseEvent) {
+    event.preventDefault(); // Empêche la navigation du lien parent
+    event.stopPropagation(); // Empêche la propagation au lien <a>
+    
+    const result = await removeBookFromLibrary(book.id);
+    
+    if (result.success) {
+      // Tu peux ajouter un toast/notification de succès ici
+      console.log(result.message);
+      // Optionnel : recharger la liste des livres ou dispatch un event
+    } else {
+      // Gérer l'erreur
+      console.error(result.message);
+    }
+  }
+
 </script>
 
 <main>
   <a href={`/book/${book.id}`}>
     <div class="cover-container">
       {#if book.coverUrl}
-        <img
-          class="cover-img"
-          src={book.coverUrl}
-          alt="Couverture du livre"
-        />
+        <img class="cover-img" src={book.coverUrl} alt="Couverture du livre" />
       {:else}
         <img
           class="cover-img"
@@ -29,6 +44,9 @@
       <h6 class="card-info">
         {book.authors[0].author.name}
       </h6>
+      <button onclick={handleRemove}>
+        <Trash />
+      </button>
     </div>
   </a>
 </main>

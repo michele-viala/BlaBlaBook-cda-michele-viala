@@ -1,5 +1,5 @@
 import type { User, LoginUser } from "../types/business";
-import type { bookDTO } from "../../../../shared/types/bookTypes";
+import type { bookDTO, bookDeleteDTO } from "../../../../shared/types/bookTypes";
 
 const baseApiURL = import.meta.env.VITE_BASE_API_URL;
 
@@ -124,6 +124,36 @@ export async function addBookToLibrary(bookDTO: bookDTO) {
   }
 }
 
+<<<<<<< HEAD
+export async function removeBookFromLibrary(bookId: string) {
+=======
+export async function removeBookToLibrary(googleId: string) {
+>>>>>>> 9de581cfdb504b31cba95345d0c0e22582afc676
+  try {
+    const response = await fetch(`${baseApiURL}library/mine`, {
+      method: "DELETE",
+      headers: { "Content-Type": "application/json" },
+<<<<<<< HEAD
+      body: JSON.stringify({ bookId }),
+=======
+      body: JSON.stringify(googleId),
+>>>>>>> 9de581cfdb504b31cba95345d0c0e22582afc676
+      credentials: "include",
+    });
+
+    if (!response.ok) {
+      return {
+        success: false,
+        message: "Erreur lors de la suppression du livre",
+      };
+    }
+
+    return { success: true, message: "Livre retiré de votre bibliothèque" };
+  } catch (error) {
+    return { success: false, message: "Erreur réseau" };
+  }
+}
+
 export async function getBook(id: string) {
   try {
     const response = await fetch(`${baseApiURL}books/${id}`, {
@@ -137,7 +167,10 @@ export async function getBook(id: string) {
       return {
         success: false,
         status: response.status,
-        message: data?.message || data?.error || "Erreur lors de la récupération du livre",
+        message:
+          data?.message ||
+          data?.error ||
+          "Erreur lors de la récupération du livre",
       };
     }
 

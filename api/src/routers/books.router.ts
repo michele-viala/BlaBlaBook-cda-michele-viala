@@ -8,13 +8,6 @@ booksRouter.get("/books", booksController.getAllBooks);
 booksRouter.get("/books/:bookId", booksController.getBookById);
 
 //routes protégées par middleware d'access control
-booksRouter.get(
-  "/library/mine",
-  checkRoles(["member", "admin"]),
-  booksController.getUserLibrary
-);
-booksRouter.post(
-  "/library/mine/",
-  checkRoles(["member", "admin"]),
-  booksController.addBookToLibrary
-);
+booksRouter.get("/library/mine", checkRoles(["member", "admin"]), booksController.getUserLibrary);
+booksRouter.post("/library/mine/", checkRoles(["member", "admin"]), booksController.addBookToLibrary);
+booksRouter.delete("/library/mine/", checkRoles(["member", "admin"]), booksController.removeBookToLibrary)

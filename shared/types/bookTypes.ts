@@ -11,3 +11,7 @@ export type bookDTO = {
   googleRating: number;
   themes: string[];
 };
+
+export type bookDeleteDTO = {
+  googleId: string;
+};

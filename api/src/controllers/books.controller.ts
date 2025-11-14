@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import { prisma } from "../models/index.ts";
 import { addBookToUserLibrary } from "../services/book.service.ts";
-import { bookDTOSchema } from "../../../shared/schemas/bookDTO_schemas.ts";
+import { bookDTOSchema, bookDeleteDTOSchema } from "../../../shared/schemas/bookDTO_schemas.ts";
 
 export async function getAllBooks(req: Request, res: Response) {
   const books = await prisma.book.findMany();
@@ -62,4 +62,27 @@ export async function addBookToLibrary(req: Request, res: Response) {
   const response = await addBookToUserLibrary(req.userId, bookDTO);
 
   res.json(response);
+}
+
+export async function removeBookToLibrary(req: Request, res: Response) {
+  // const { id } = await bookDeleteDTOSchema.parseAsync(req.body);
+  const userId = req.userId;
+  const { bookId } = req.body;
+  console.log(bookId);
+
+  const bookToRemove = await prisma.book.findUnique({ where: { id: bookId } });
+  if (!bookToRemove)
+    return res.status(404).json({ error: "Livre non trouvé" });
+
+  await prisma.usersToBooks.delete({
+    where: {
+      //on peut concaténer les 2 champs car il y a @@id([bookId, userId]) dans schéma prisma
+      bookId_userId: {
+        bookId: bookToRemove.id,
+        userId: userId,
+      },
+    },
+  });
+
+  res.status(204).end();
 }
