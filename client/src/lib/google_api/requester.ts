@@ -35,6 +35,6 @@ export async function getBook(link: string) {
     return data;
   } catch (err) {
     console.error("Erreur API :\n", err);
-    throw new Error("Impossible de récupérer les livres");
+    throw new Error("Impossible de récupérer le livre");
   }
 }
