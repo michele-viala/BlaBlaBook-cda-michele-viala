@@ -1,6 +1,7 @@
 import { prisma } from "../models/index.ts";
 import type { AddBookResult } from "../types/book.types.ts";
 import type { bookDTO } from "../../../shared/types/bookTypes.ts";
+import { BadRequestError, NotFoundError } from "../lib/error.ts";
 
 /**
  * Fonction qui ajoute un livre à la bibliothèque d'un utilisateur
@@ -17,6 +18,14 @@ export async function addBookToUserLibrary(
       book: { googleId: bookDTO.googleId },
     },
   });
+
+  if (!userId) {
+    throw new NotFoundError ("L'utilisateur n'existe pas");
+  }
+
+  if (!bookDTO.googleId || !bookDTO.title) {
+    throw new BadRequestError("Le googleId et le titre sont obligatoires")
+  }
 
   // Si le user a déjà ce livre → STOP
   if (existingUserBook) {
@@ -36,7 +45,7 @@ export async function addBookToUserLibrary(
       themes: { include: { theme: true } },
     },
   });
-
+  
   // 3. Si le livre n'existe pas, le créer avec ses relations
   if (!book) {
     // 3a. Gérer le Publisher
@@ -47,6 +56,9 @@ export async function addBookToUserLibrary(
         name: bookDTO.publisher,
       },
     });
+    if (!publisher) {
+      throw new BadRequestError("Impossible de créer/retrouver l'éditeur..")
+    }
 
     // 3b. Gérer les Authors
     const authorIds: number[] = [];
@@ -60,6 +72,9 @@ export async function addBookToUserLibrary(
 
       authorIds.push(author.id);
     }
+    if (!bookDTO.authors || bookDTO.authors.length===0) {
+      throw new BadRequestError("L'auteur est obligatoire.")
+    }
 
     // 3c. Gérer les Themes
     const themeIds: number[] = [];
@@ -71,11 +86,17 @@ export async function addBookToUserLibrary(
           update: {},
           create: { name: themeData },
         });
-
+        if (!theme) {
+          throw new NotFoundError("Impossible de créer/retrouver le thème.")
+        };
         themeIds.push(theme.id);
       }
     }
-
+    
+    if (!bookDTO.publishedDate || !bookDTO.language) {
+      throw new BadRequestError("La date de publication et la langue sont obligatoires.");
+    }
+  
     // 3d. Créer le livre avec ses relations
     book = await prisma.book.create({
       data: {
@@ -105,6 +126,10 @@ export async function addBookToUserLibrary(
         themes: { include: { theme: true } },
       },
     });
+    if (!book) {
+      throw new NotFoundError("Impossible de créer le livre.")
+    };
+
   }
 
   // 4. Ajouter à la bibliothèque
@@ -114,6 +139,7 @@ export async function addBookToUserLibrary(
       bookId: book.id,
     },
   });
+
 
   return {
     success: true,
