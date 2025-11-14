@@ -37,7 +37,7 @@
 <main>
   <SearchBar
     bind:value={query}
-    {submitSearch}
+    {handleSearch}
   />
 
   {#if bookDTOs.length > 0}
