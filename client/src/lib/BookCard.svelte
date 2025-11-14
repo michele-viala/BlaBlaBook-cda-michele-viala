@@ -11,7 +11,7 @@
     event.preventDefault(); // Empêche la navigation du lien parent
     event.stopPropagation(); // Empêche la propagation au lien <a>
     
-    const result = await removeBookToLibrary({ googleId: book.googleId });
+    const result = await removeBookFromLibrary(book.id);
     
     if (result.success) {
       // Tu peux ajouter un toast/notification de succès ici

@@ -58,10 +58,12 @@ export async function addBookToLibrary(req: Request, res: Response) {
 }
 
 export async function removeBookToLibrary(req: Request, res: Response) {
-  const { googleId } = await bookDeleteDTOSchema.parseAsync(req.body);
+  // const { id } = await bookDeleteDTOSchema.parseAsync(req.body);
   const userId = req.userId;
+  const { bookId } = req.body;
+  console.log(bookId);
 
-  const bookToRemove = await prisma.book.findUnique({ where: { googleId } });
+  const bookToRemove = await prisma.book.findUnique({ where: { id: bookId } });
   if (!bookToRemove)
     return res.status(404).json({ error: "Livre non trouvé" });
 
