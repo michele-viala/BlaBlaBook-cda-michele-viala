@@ -40,7 +40,7 @@ export async function registerUser(newUser: User) {
 }
 
 export async function logout() {
-  await fetch("${}auth/logout", {
+  await fetch(`${baseApiURL}auth/logout`, {
     method: "POST",
     credentials: "include",
   });
