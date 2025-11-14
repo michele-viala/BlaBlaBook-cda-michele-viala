@@ -1,9 +1,15 @@
 import type { User, LoginUser } from "../types/business";
 import type { bookDTO, bookDeleteDTO } from "../../../../shared/types/bookTypes";
 
+const baseApiURL = import.meta.env.VITE_BASE_API_URL;
+
+if (!baseApiURL) {
+  throw new Error("Missing VITE_BASE_API_URL environment variable");
+}
+
 export async function registerUser(newUser: User) {
   try {
-    const response = await fetch("http://localhost:3000/api/auth/register", {
+    const response = await fetch(`${baseApiURL}auth/register`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(newUser),
@@ -34,7 +40,7 @@ export async function registerUser(newUser: User) {
 }
 
 export async function logout() {
-  await fetch("http://localhost:3000/api/auth/logout", {
+  await fetch(`${baseApiURL}auth/logout`, {
     method: "POST",
     credentials: "include",
   });
@@ -42,7 +48,7 @@ export async function logout() {
 
 export async function login(loginUser: LoginUser) {
   try {
-    const response = await fetch("http://localhost:3000/api/auth/login", {
+    const response = await fetch(`${baseApiURL}auth/login`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       credentials: "include",
@@ -73,7 +79,7 @@ export async function login(loginUser: LoginUser) {
 }
 
 export async function getUserLibrary() {
-  const response = await fetch("http://localhost:3000/api/library/mine", {
+  const response = await fetch(`${baseApiURL}library/mine`, {
     method: "GET",
     credentials: "include",
   });
@@ -85,7 +91,7 @@ export async function getUserLibrary() {
 
 export async function addBookToLibrary(bookDTO: bookDTO) {
   try {
-    const response = await fetch("http://localhost:3000/api/library/mine", {
+    const response = await fetch(`${baseApiURL}library/mine`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(bookDTO),
@@ -98,7 +104,8 @@ export async function addBookToLibrary(bookDTO: bookDTO) {
       return {
         success: false,
         status: response.status,
-        message: data?.message || data?.error || "Erreur lors de l'ajout du livre",
+        message:
+          data?.message || data?.error || "Erreur lors de l'ajout du livre",
       };
     }
 
@@ -117,22 +124,59 @@ export async function addBookToLibrary(bookDTO: bookDTO) {
   }
 }
 
-export async function removeBookToLibrary(id: bookDeleteDTO) {
+export async function removeBookToLibrary(googleId: string) {
   try {
-    const response = await fetch("http://localhost:3000/api/library/mine", {
+    const response = await fetch(`${baseApiURL}library/mine`, {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(id),
+      body: JSON.stringify(googleId),
       credentials: "include",
     });
 
     if (!response.ok) {
-      return { success: false, message: "Erreur lors de la suppression du livre" };
+      return {
+        success: false,
+        message: "Erreur lors de la suppression du livre",
+      };
     }
 
     return { success: true, message: "Livre retiré de votre bibliothèque" };
-
   } catch (error) {
     return { success: false, message: "Erreur réseau" };
+  }
+}
+
+export async function getBook(id: string) {
+  try {
+    const response = await fetch(`${baseApiURL}books/${id}`, {
+      method: "GET",
+      credentials: "include",
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      return {
+        success: false,
+        status: response.status,
+        message:
+          data?.message ||
+          data?.error ||
+          "Erreur lors de la récupération du livre",
+      };
+    }
+
+    return {
+      success: true,
+      status: response.status,
+      data,
+    };
+  } catch (error) {
+    console.error("Erreur dans getBook:", error);
+    return {
+      success: false,
+      status: 0,
+      message: "Erreur réseau ou serveur.",
+    };
   }
 }
