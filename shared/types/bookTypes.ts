@@ -1,15 +1,15 @@
 export type bookDTO = {
   googleId: string;
-  title: string;
-  authors: string[];
-  publisher: string;
-  description: string;
-  publishedDate: string;
-  numberOfPages: number;
-  language: string;
-  coverUrl: string;
-  googleRating: number;
-  themes: string[];
+  title: string | null;
+  authors: string[] | null;
+  publisher: string | null;
+  description: string | null;
+  publishedDate: string | null;
+  numberOfPages: number | null;
+  language: string | null;
+  coverUrl: string | null;
+  googleRating: number | null;
+  themes: string[] | null;
 };
 
 export type bookDeleteDTO = {

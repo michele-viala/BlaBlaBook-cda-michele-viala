@@ -18,8 +18,8 @@ export async function searchBook(query: string) {
     const data = await response.json();
 
     return data;
-  } catch (err) {
-    console.error("Erreur API :\n", err);
+  } catch (error) {
+    console.error("Erreur Google Books API :\n", error);
     throw new Error("Impossible de récupérer les livres");
   }
 }
@@ -33,8 +33,28 @@ export async function getBook(link: string) {
     const data = await response.json();
 
     return data;
-  } catch (err) {
-    console.error("Erreur API :\n", err);
+  } catch (error) {
+    console.error("Erreur Google Books API :\n", error);
     throw new Error("Impossible de récupérer le livre");
+  }
+}
+
+export async function getHomepageBooks(nbOfBooks: number) {
+  const url =
+    `https://www.googleapis.com/books/v1/volumes` +
+    `?q=subject:fiction` +
+    `&orderBy=newest` +
+    `&maxResults=${nbOfBooks}`;
+
+  try {
+    const response = await fetch(url);
+
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Erreur Google Books API :\n", error);
+    throw new Error("Impossible de récupérer les livres");
   }
 }
