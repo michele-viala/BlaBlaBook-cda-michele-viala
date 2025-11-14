@@ -16,15 +16,6 @@ export async function addBookToUserLibrary(
       userId: userId,
       book: { googleId: bookDTO.googleId },
     },
-    // include: {
-    //   book: {
-    //     include: {
-    //       authors: { include: { author: true } },
-    //       publisher: true,
-    //       themes: { include: { theme: true } },
-    //     },
-    //   },
-    // },
   });
 
   // Si le user a déjà ce livre → STOP
