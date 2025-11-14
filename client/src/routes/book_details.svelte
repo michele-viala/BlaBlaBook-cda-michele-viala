@@ -2,16 +2,13 @@
   import { onMount } from "svelte";
   import { MoveLeft } from "@lucide/svelte";
 
-  import { getBook } from "../lib/open_lib_api/requester.ts";
-  import coverCrimeEtChatiment from "../assets/book_covers/crime_et_chatiment.jpg";
+  import { getBook } from "../lib/api/requester.ts";
 
-  const params = new URLSearchParams(window.location.search);
-  const query = params.get("q");
+  let book = $state({});
+  $inspect(book);
 
-
-  let book;
   onMount(async () => {
-    book = await getBook(query);
+    book = await getBook(14);
   });
 </script>
 
@@ -29,24 +26,20 @@
   <div class="cover-container">
     <img
       class="cover"
-      src={coverCrimeEtChatiment}
+      src={book.coverUrl}
       alt=""
     />
   </div>
 
   <div class="infos-container">
     <div class="infos-headings">
-      <h1>Crime et châtiment</h1>
-      <h2>Dostoïevsky</h2>
-      <h3>1867</h3>
+      <h1>{book.title}</h1>
+      <h2>{book.authors}</h2>
+      <h3>{book.publishDate}</h3>
     </div>
 
     <p>
-      Le roman dépeint l'assassinat d’une vieille prêteuse sur gage et de sa
-      sœur par Rodion Raskolnikov, ancien étudiant de Saint-Pétersbourg tombé
-      dans la pauvreté et l'exclusion sociale avec une analyse minutieuse de
-      l'évolution de l'état émotionnel, mental, physique et socio-économique du
-      meurtrier ainsi que des causes et des conséquences du crime.
+      {book.description}
     </p>
   </div>
 </main>

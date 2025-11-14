@@ -123,3 +123,14 @@ export async function addBookToLibrary(bookDTO: bookDTO) {
     };
   }
 }
+
+export async function getBook(id: string) {
+  const response = await fetch(`${baseApiURL}books/${id}`, {
+    method: "GET",
+    credentials: "include",
+  });
+
+  const data = await response.json();
+
+  return data;
+}
