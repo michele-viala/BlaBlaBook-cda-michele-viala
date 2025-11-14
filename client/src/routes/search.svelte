@@ -32,7 +32,7 @@
     searchSubmitted = true;
   }
 
-  async function addBook(link) {
+  async function addBook(link: string) {
     // on récupère les infos du livre depuis google api
     const googleBookData = await getBook(link);
 
