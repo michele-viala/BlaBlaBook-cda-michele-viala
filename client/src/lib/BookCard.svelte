@@ -3,7 +3,7 @@
   import placeholderCover from "../assets/book_covers/placeholder.png";
   import { Book } from "./types/business.ts";
   import { Trash } from "@lucide/svelte";
-  import { removeBookToLibrary } from "../lib//api/requester.ts";
+  import { removeBookFromLibrary } from "../lib/api/requester.ts";
 
   const { book } = $props();
 

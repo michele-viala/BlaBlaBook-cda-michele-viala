@@ -124,20 +124,12 @@ export async function addBookToLibrary(bookDTO: bookDTO) {
   }
 }
 
-<<<<<<< HEAD
 export async function removeBookFromLibrary(bookId: string) {
-=======
-export async function removeBookToLibrary(googleId: string) {
->>>>>>> 9de581cfdb504b31cba95345d0c0e22582afc676
   try {
     const response = await fetch(`${baseApiURL}library/mine`, {
       method: "DELETE",
       headers: { "Content-Type": "application/json" },
-<<<<<<< HEAD
       body: JSON.stringify({ bookId }),
-=======
-      body: JSON.stringify(googleId),
->>>>>>> 9de581cfdb504b31cba95345d0c0e22582afc676
       credentials: "include",
     });
 
