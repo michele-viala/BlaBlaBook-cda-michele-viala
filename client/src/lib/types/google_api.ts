@@ -1,3 +1,10 @@
+// --- Résultats de recherche ---
+export type GoogleBooksSearchResult = {
+  kind: "books#volumes"; // Identifie une réponse de type "liste de volumes"
+  totalItems: number; // Nombre total de livres trouvés par Google
+  items?: GoogleBooksVolume[]; // Tableau des livres retournés (10 max par page)
+};
+
 // --- Volume principal renvoyé par l'API Google Books ---
 export type GoogleBooksVolume = {
   kind: string; // Type de ressource, ex: "books#volume"

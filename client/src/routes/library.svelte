@@ -3,11 +3,13 @@
   import { getUserLibrary } from "../lib/api/requester";
   import BookCard from "../lib/BookCard.svelte";
   import SearchBar from "../lib/SearchBar.svelte";
+  import { apiBookToDTO } from "../lib/mappers/mappers";
 
   let books = $state([]);
 
   onMount(async () => {
-    books = await getUserLibrary();
+    const apiBooks = await getUserLibrary();
+    books = apiBooks.map(apiBookToDTO);
   });
 
   function removeBookLocally(bookId) {

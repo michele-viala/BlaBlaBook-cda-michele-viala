@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { onMount } from "svelte";
+
   import cover1984 from "../assets/book_covers/1984.jpg";
   import coverMonteCristo from "../assets/book_covers/monte_cristo.jpg";
   import coverTheShining from "../assets/book_covers/the_shining.jpg";
@@ -7,7 +9,7 @@
   import coverTintin from "../assets/book_covers/tintin_au_tibet.png";
 
   import { authStore, initAuth } from "../lib/store/auth_store.svelte.ts";
-  import { onMount } from "svelte";
+  import { getHomepageBooks } from "../lib/google_api/requester.ts";
 
   const covers = [
     cover1984,
@@ -18,8 +20,11 @@
     coverTintin,
   ];
 
+  let homepageBooks = $state([]);
+
   onMount(async () => {
     await initAuth();
+    homepageBooks = await getHomepageBooks(6);
   });
 </script>
 
@@ -39,7 +44,11 @@
   <div class="gallery">
     {#each covers as cover}
       <div class="cover-container">
-        <img class="cover" src={cover} alt="" />
+        <img
+          class="cover"
+          src={cover}
+          alt=""
+        />
       </div>
     {/each}
   </div>

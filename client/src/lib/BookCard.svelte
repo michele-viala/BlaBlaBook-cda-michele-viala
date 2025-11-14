@@ -55,7 +55,7 @@
     <div class="card-body">
       <h5 class="card-title">{book.title}</h5>
       <h6 class="card-info">
-        {book.authors[0].author.name}
+        {book.authors.join(", ")}
       </h6>
       <button onclick={openModal} aria-label="Supprimer le livre">
         <Trash />
