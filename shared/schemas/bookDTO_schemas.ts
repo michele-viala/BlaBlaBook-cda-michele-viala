@@ -10,7 +10,7 @@ export const bookDTOSchema = zod.object({
   numberOfPages: zod.number(),
   language: zod.string(),
   coverUrl: zod.string(),
-  googleRating: zod.number(),
+  googleRating: zod.number().optional(),
   themes: zod.array(zod.string()),
 });
 

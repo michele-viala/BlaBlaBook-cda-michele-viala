@@ -11,6 +11,10 @@
     const apiBooks = await getUserLibrary();
     books = apiBooks.map(apiBookToDTO);
   });
+
+  function removeBookLocally(bookId) {
+    books = books.filter(book => book.id !== bookId);
+  }
 </script>
 
 <main>
@@ -20,7 +24,7 @@
 
   <div class="library-container">
     {#each books as book}
-      <BookCard {book} />
+      <BookCard {book} onRemove={removeBookLocally} />
     {/each}
   </div>
 </main>
