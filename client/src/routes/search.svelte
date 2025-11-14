@@ -35,12 +35,12 @@
   async function addBook(link: string) {
     // On récupère les infos du livre depuis google api
     const googleBookData = await getBook(link);
-    // On retire les balises <p>..</p> de la description
-    googleBookData.volumeInfo.description =
-      googleBookData.volumeInfo.description.substring(
-        3,
-        googleBookData.volumeInfo.description.length - 4
-      );
+    // On retire toutes les balises HTML de la description
+    if (googleBookData.volumeInfo.description) {
+      const tempDiv = document.createElement("div");
+      tempDiv.innerHTML = googleBookData.volumeInfo.description;
+      googleBookData.volumeInfo.description = tempDiv.textContent || tempDiv.innerText || "";
+    }
 
     // on fait un DTO
     const bookDTO: bookDTO = {
