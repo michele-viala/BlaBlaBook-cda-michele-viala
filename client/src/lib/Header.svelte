@@ -1,14 +1,27 @@
-<script>
+<script lang="ts">
   import { authStore } from "./store/auth_store.svelte";
   import { logout } from "./api/requester";
   import { Search } from "@lucide/svelte";
   import logo from "../assets/logo.png";
   import { isActiveLink } from "sv-router";
+  import ConfirmModal from "./ConfirmModal.svelte";
+
+  let showModal = $state(false);
+
+  function openModal(event: MouseEvent) {
+    event.preventDefault();
+    event.stopPropagation();
+    showModal = true;
+  }
 
   async function handleLogout(event) {
-    event.preventDefault();
     await logout();
+    showModal = false;
     window.location.href = "/home";
+  }
+
+  function handleCancel() {
+    showModal = false;
   }
 </script>
 
@@ -43,7 +56,7 @@
       <a
         href="/"
         use:isActiveLink={{ className: "custom-class" }}
-        onclick={handleLogout}
+        onclick={openModal}
         >Déconnexion
       </a>
     {/if}
@@ -63,6 +76,14 @@
     {/if}
   </nav>
 </main>
+{#if showModal}
+  <ConfirmModal
+    title="Êtes-vous sûr ?"
+    message="Etes-vous sûr de vouloir vous déconnecter ?"
+    onConfirm={handleLogout}
+    onCancel={handleCancel}
+  />
+{/if}
 
 <style>
   main {
