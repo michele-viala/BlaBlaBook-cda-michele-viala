@@ -57,7 +57,7 @@ export async function addBookToUserLibrary(
       },
     });
     if (!publisher) {
-      throw new BadRequestError("Impossible de créer/retrouver l'éditeur..")
+      throw new BadRequestError("Impossible de créer/retrouver l'éditeur.")
     }
 
     // 3b. Gérer les Authors

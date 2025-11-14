@@ -11,12 +11,15 @@
   let query = $state("");
   let searchSubmitted = $state(false);
   let bookSearchResults = $state([]);
+// Avec $state comme tes autres variables
+  let addMessages = $state({});
 
   async function submitSearch(event: SubmitEvent) {
     event.preventDefault();
     const results = await searchBook(query);
 
-    console.log(results);
+    console.log("Résultat brut de l'API:", results);
+    console.log("Liste des items:", results.items);
 
     bookSearchResults = results.items.map(item => {
       return {
@@ -32,7 +35,7 @@
     searchSubmitted = true;
   }
 
-  async function addBook(link: string) {
+  async function addBook(link: string, googleId: string) {
     // on récupère les infos du livre depuis google api
     const googleBookData = await getBook(link);
 
@@ -51,9 +54,14 @@
       themes: googleBookData.volumeInfo.categories,
     };
 
-    // on envoie ca au backend
-    console.log(await addBookToLibrary(bookDTO));
-  }
+    const response = await addBookToLibrary(bookDTO);
+
+    console.log("Réponse API:", response); // <-- pour vérifier
+    $addMessages = { ...$addMessages, [googleId]: response.data.message };
+    console.log("addMessages après update :", addMessages);
+
+}
+
 </script>
 
 <main>
@@ -118,11 +126,15 @@
                 <button
                   class="add-button"
                   onclick={() => {
-                    addBook(result.selfLink);
+                    addBook(result.selfLink, result.googleId);
                   }}
                 >
                   <Plus />
                 </button>
+
+                {#if $addMessages[result.googleId]}
+                  <p class="add-message">{$addMessages[result.googleId]}</p>
+                {/if}
               </td>
             </tr>
           {/each}
@@ -231,5 +243,10 @@
   .add-button:hover {
     background-color: var(--dark-green);
     color: var(--yellow);
+  }
+
+  .add-message {
+    font-size: 1rem;
+    color: red;
   }
 </style>

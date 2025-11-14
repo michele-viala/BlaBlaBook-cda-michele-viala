@@ -7,7 +7,7 @@ export type bookDTO = {
   publishedDate: string;
   numberOfPages: number;
   language: string;
-  coverUrl: string;
+  coverUrl: string | undefined;
   googleRating?: number;
   themes: string[];
 };
