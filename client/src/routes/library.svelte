@@ -3,6 +3,7 @@
   import { getUserLibrary } from "../lib/api/requester";
   import BookCard from "../lib/BookCard.svelte";
   import SearchBar from "../lib/SearchBar.svelte";
+  import {authStore} from "../lib/store/auth_store.svelte.ts"
 
   let books = $state([]);
 
@@ -12,7 +13,7 @@
 </script>
 
 <main>
-  <h1>Bonjour Thomas !</h1>
+  <h1>Bonjour {authStore.user.username} !</h1>
 
   <SearchBar />
 

@@ -8,6 +8,6 @@ export type bookDTO = {
   numberOfPages: number;
   language: string;
   coverUrl: string;
-  googleRating: number;
+  googleRating?: number;
   themes: string[];
 };
