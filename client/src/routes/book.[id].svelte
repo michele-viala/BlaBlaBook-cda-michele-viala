@@ -2,22 +2,33 @@
   import { onMount } from "svelte";
   import { MoveLeft } from "@lucide/svelte";
   import { route } from "sv-router/generated";
-
   import { getBook } from "../lib/api/requester.ts";
 
   // On récupère les paramètres de l'URL
   const { id } = route.getParams("/book/:id");
 
   let book = $state({});
+  // $inspect(book);
+
+  function getAuthors(book) {
+    let authors = [];
+
+    for (const entry of book.authors) {
+      authors.push(entry.author.name);
+    }
+
+    return authors;
+  }
 
   onMount(async () => {
     book = await getBook(id);
+    book.authors = getAuthors(book);
   });
 </script>
 
 <main>
   <a
-    href="/"
+    href="/library"
     class="return-button"
   >
     <MoveLeft
@@ -37,8 +48,8 @@
   <div class="infos-container">
     <div class="infos-headings">
       <h1>{book.title}</h1>
-      <h2>{book.authors}</h2>
-      <h3>{book.publishDate}</h3>
+      <h2>{book.authors?.join(", ")}</h2>
+      <h3>{book.publishDate?.slice(0, 4)}</h3>
     </div>
 
     <p>
@@ -51,7 +62,6 @@
   main {
     position: relative;
     flex-grow: 1;
-    padding: 0 16rem;
 
     display: flex;
     justify-content: center;
