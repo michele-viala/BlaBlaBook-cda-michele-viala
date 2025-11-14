@@ -17,7 +17,7 @@
     // Récupère les résultats de recherche bruts depuis Google Books
     const response = await searchBook(query);
     // Convertit chaque volume Google en DTO interne
-    bookDTOs = response.items.map(googleVolumeToDTO);
+    bookDTOs = response.items?.map(googleVolumeToDTO) ?? [];
 
     searchSubmitted = true;
   }
