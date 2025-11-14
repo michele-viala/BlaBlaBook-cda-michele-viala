@@ -17,5 +17,3 @@ export const bookDTOSchema = zod.object({
 export const bookDeleteDTOSchema = zod.object({
   googleId: zod.string(),
 });
-
-
