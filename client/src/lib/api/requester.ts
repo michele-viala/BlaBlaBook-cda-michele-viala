@@ -123,3 +123,35 @@ export async function addBookToLibrary(bookDTO: bookDTO) {
     };
   }
 }
+
+export async function getBook(id: string) {
+  try {
+    const response = await fetch(`${baseApiURL}books/${id}`, {
+      method: "GET",
+      credentials: "include",
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      return {
+        success: false,
+        status: response.status,
+        message: data?.message || data?.error || "Erreur lors de la récupération du livre",
+      };
+    }
+
+    return {
+      success: true,
+      status: response.status,
+      data,
+    };
+  } catch (error) {
+    console.error("Erreur dans getBook:", error);
+    return {
+      success: false,
+      status: 0,
+      message: "Erreur réseau ou serveur.",
+    };
+  }
+}

@@ -7,7 +7,7 @@
 </script>
 
 <main>
-  <a href="/">
+  <a href={`/book/${book.id}`}>
     <div class="cover-container">
       {#if book.coverUrl}
         <img
