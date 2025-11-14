@@ -26,7 +26,7 @@
 </script>
 
 <main>
-  <a href="/">
+  <a href={`/book/${book.id}`}>
     <div class="cover-container">
       {#if book.coverUrl}
         <img class="cover-img" src={book.coverUrl} alt="Couverture du livre" />
