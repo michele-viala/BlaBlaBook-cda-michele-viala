@@ -9,6 +9,10 @@
   onMount(async () => {
     books = await getUserLibrary();
   });
+
+  function removeBookLocally(bookId) {
+    books = books.filter(book => book.id !== bookId);
+  }
 </script>
 
 <main>
@@ -18,7 +22,7 @@
 
   <div class="library-container">
     {#each books as book}
-      <BookCard {book} />
+      <BookCard {book} onRemove={removeBookLocally} />
     {/each}
   </div>
 </main>

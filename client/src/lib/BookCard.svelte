@@ -3,24 +3,34 @@
   import placeholderCover from "../assets/book_covers/placeholder.png";
   import { Book } from "./types/business.ts";
   import { Trash } from "@lucide/svelte";
-  import { removeBookFromLibrary } from "../lib//api/requester.ts";
+  import { removeBookFromLibrary } from "../lib/api/requester.ts";
+  import ConfirmModal from "./ConfirmModal.svelte";
 
-  const { book } = $props();
 
-  async function handleRemove(event: MouseEvent) {
-    event.preventDefault(); // Empêche la navigation du lien parent
-    event.stopPropagation(); // Empêche la propagation au lien <a>
-
+  const { book, onRemove } = $props();
+  let showModal = $state(false);
+ 
+  function openModal(event: MouseEvent) {
+    event.preventDefault();
+    event.stopPropagation();
+    showModal = true;
+  }
+  
+  async function handleConfirm() {
     const result = await removeBookFromLibrary(book.id);
 
     if (result.success) {
-      // Tu peux ajouter un toast/notification de succès ici
       console.log(result.message);
-      // Optionnel : recharger la liste des livres ou dispatch un event
+      onRemove?.(book.id);
     } else {
-      // Gérer l'erreur
       console.error(result.message);
     }
+    
+    showModal = false;
+  }
+  
+  function handleCancel() {
+    showModal = false;
   }
 </script>
 
@@ -47,12 +57,21 @@
       <h6 class="card-info">
         {book.authors[0].author.name}
       </h6>
-      <button onclick={handleRemove}>
+      <button onclick={openModal} aria-label="Supprimer le livre">
         <Trash />
       </button>
     </div>
   </a>
 </main>
+
+{#if showModal}
+  <ConfirmModal
+    title="Êtes-vous sûr ?"
+    message="Voulez-vous retirer ce livre de votre bibliothèque ?"
+    onConfirm={handleConfirm}
+    onCancel={handleCancel}
+  />
+{/if}
 
 <style>
   main {
