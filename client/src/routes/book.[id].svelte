@@ -1,14 +1,17 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { MoveLeft } from "@lucide/svelte";
+  import { route } from "sv-router/generated";
 
   import { getBook } from "../lib/api/requester.ts";
 
+  // On récupère les paramètres de l'URL
+  const { id } = route.getParams("/book/:id");
+
   let book = $state({});
-  $inspect(book);
 
   onMount(async () => {
-    book = await getBook(14);
+    book = await getBook(id);
   });
 </script>
 
