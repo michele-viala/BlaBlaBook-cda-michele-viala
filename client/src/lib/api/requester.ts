@@ -1,4 +1,5 @@
 import type { User, LoginUser } from "../types/business";
+import type { bookDTO } from "../../../../shared/types/bookTypes";
 
 export async function registerUser(newUser: User) {
   try {
@@ -80,4 +81,38 @@ export async function getUserLibrary() {
   const data = await response.json();
 
   return data;
+}
+
+export async function addBookToLibrary(bookDTO: bookDTO) {
+  try {
+    const response = await fetch("http://localhost:3000/api/library/mine", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(bookDTO),
+      credentials: "include",
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      return {
+        success: false,
+        status: response.status,
+        message: data?.message || data?.error || "Erreur lors de l'ajout du livre",
+      };
+    }
+
+    return {
+      success: true,
+      status: response.status,
+      data,
+    };
+  } catch (error) {
+    console.error("Erreur dans addBookToLibrary:", error);
+    return {
+      success: false,
+      status: 0,
+      message: "Erreur réseau ou serveur.",
+    };
+  }
 }

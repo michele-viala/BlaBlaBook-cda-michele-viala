@@ -23,3 +23,18 @@ export async function searchBook(query: string) {
     throw new Error("Impossible de récupérer les livres");
   }
 }
+
+export async function getBook(link: string) {
+  try {
+    const response = await fetch(link);
+
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+    const data = await response.json();
+
+    return data;
+  } catch (err) {
+    console.error("Erreur API :\n", err);
+    throw new Error("Impossible de récupérer le livre");
+  }
+}

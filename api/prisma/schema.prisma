@@ -77,7 +77,7 @@ model Publisher {
 model Author {
   id Int @id @default(autoincrement())
 
-  name String
+  name String @unique
 
   books BooksToAuthors[]
 
@@ -124,7 +124,7 @@ model UsersToBooks {
 
   note Int? 
   comment String?
-  status Status?
+  status Status @default(toRead)
 
   assignedAt DateTime @default(now())
   assignedBy String @default("system")
