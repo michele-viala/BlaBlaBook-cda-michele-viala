@@ -47,3 +47,19 @@ export type ApiBook = {
 
   addedAt: string;
 };
+
+export type ApiBookDTO = {
+  id: number;
+  title: string;
+  description: string;
+  publishDate: string;
+  numberOfPages: number;
+  language: string;
+  coverUrl: string | null;
+  googleId: string;
+  googleRating: number | null;
+  publisherName: string;
+  authors: string[];
+  themes: string[];
+  addedAt: string;
+};

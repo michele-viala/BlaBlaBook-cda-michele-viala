@@ -2,60 +2,66 @@
   import { onMount } from "svelte";
   import { MoveLeft } from "@lucide/svelte";
   import { route } from "sv-router/generated";
-  import { getBook } from "../lib/api/requester.ts";
+  import { getBook } from "../lib/api/requester";
+  import { apiBookToDTO } from "../lib/mappers/mappers";
+  import type { ApiBookDTO } from "../../../shared/types/bookTypes";
+  import Loader from "../lib/Loader.svelte";
 
-  // On récupère les paramètres de l'URL
+  // Récupère les paramètres de l'URL
   const { id } = route.getParams("/book/:id");
 
-  let book = $state({});
-
-  // TODO: Déplacer dans un fichier utils.ts
-  function getAuthors(book) {
-    let authors = [];
-
-    for (const entry of book.authors) {
-      authors.push(entry.author.name);
-    }
-
-    return authors;
-  }
+  let error = $state("");
+  let loading = $state(true);
+  let book: ApiBookDTO = $state(null);
 
   onMount(async () => {
-    book = await getBook(id);
-    book.authors = getAuthors(book);
+    const result = await getBook(id);
+    loading = false;
+
+    if (!result.ok) {
+      error = result.message;
+    } else {
+      book = apiBookToDTO(result.data);
+    }
   });
 </script>
 
 <main>
-  <a
-    href="/library"
-    class="return-button"
-  >
-    <MoveLeft
-      size={32}
-      color="#185250"
-    />
-  </a>
+  {#if loading}
+    <Loader />
+  {:else if error}
+    <h2>Erreur : {error}</h2>
+  {:else}
+    <a
+      href="/library"
+      class="return-button"
+    >
+      <MoveLeft
+        size={32}
+        color="#185250"
+      />
+    </a>
 
-  <div class="cover-container">
-    <img
-      class="cover"
-      src={book.coverUrl}
-      alt=""
-    />
-  </div>
-
-  <div class="infos-container">
-    <div class="infos-headings">
-      <h1>{book.title}</h1>
-      <h2>{book.authors?.join(", ")}</h2>
-      <h3>{book.publishDate?.slice(0, 4)}</h3>
+    <div class="cover-container">
+      <img
+        class="cover"
+        src={book.coverUrl}
+        alt=""
+      />
     </div>
 
-    <p>
-      {book.description}
-    </p>
-  </div>
+    <div class="infos-container">
+      <div class="infos-headings">
+        <h1>{book.title}</h1>
+        <h2>{book.authors?.join(", ")}</h2>
+        <h3>{book.publishDate.slice(0, 4)}</h3>
+      </div>
+
+      <p>
+        {book.description}
+      </p>
+    </div>
+  {/if}
 </main>
 
 <style>

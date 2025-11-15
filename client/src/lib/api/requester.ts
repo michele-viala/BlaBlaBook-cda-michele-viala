@@ -141,36 +141,37 @@ export async function removeBookFromLibrary(bookId: string) {
 }
 
 export async function getBook(bookId: string) {
-  try {
-    const response = await fetch(`${baseApiURL}books/${bookId}`, {
-      method: "GET",
-      credentials: "include",
-    });
+  return await apiFetch(`books/${bookId}`, { method: "GET" });
+  // try {
+  //   const response = await fetch(`${baseApiURL}books/${bookId}`, {
+  //     method: "GET",
+  //     credentials: "include",
+  //   });
 
-    const data = await response.json();
+  //   const data = await response.json();
 
-    if (!response.ok) {
-      return {
-        success: false,
-        status: response.status,
-        message:
-          data?.message ||
-          data?.error ||
-          "Erreur lors de la récupération du livre",
-      };
-    }
+  //   if (!response.ok) {
+  //     return {
+  //       success: false,
+  //       status: response.status,
+  //       message:
+  //         data?.message ||
+  //         data?.error ||
+  //         "Erreur lors de la récupération du livre",
+  //     };
+  //   }
 
-    return {
-      success: true,
-      status: response.status,
-      data,
-    };
-  } catch (error) {
-    console.error("Erreur dans getBook:", error);
-    return {
-      success: false,
-      status: 0,
-      message: "Erreur réseau ou serveur.",
-    };
-  }
+  //   return {
+  //     success: true,
+  //     status: response.status,
+  //     data,
+  //   };
+  // } catch (error) {
+  //   console.error("Erreur dans getBook:", error);
+  //   return {
+  //     success: false,
+  //     status: 0,
+  //     message: "Erreur réseau ou serveur.",
+  //   };
+  // }
 }
