@@ -6,10 +6,16 @@
   import { apiBookToDTO } from "../lib/mappers/mappers";
 
   let books = $state([]);
+  let error = $state("");
 
   onMount(async () => {
-    const apiBooks = await getUserLibrary();
-    books = apiBooks.map(apiBookToDTO);
+    const result = await getUserLibrary();
+
+    if (!result.ok) {
+      error = result.message;
+    } else {
+      books = result.data.map(apiBookToDTO);
+    }
   });
 
   function removeBookLocally(bookId) {
@@ -18,15 +24,22 @@
 </script>
 
 <main>
-  <h1>Bonjour Thomas !</h1>
+  {#if error}
+    <h2>Erreur : {error}</h2>
+  {:else}
+    <h1>Bonjour Thomas !</h1>
 
-  <SearchBar />
+    <SearchBar />
 
-  <div class="library-container">
-    {#each books as book}
-      <BookCard {book} onRemove={removeBookLocally} />
-    {/each}
-  </div>
+    <div class="library-container">
+      {#each books as book}
+        <BookCard
+          {book}
+          onRemove={removeBookLocally}
+        />
+      {/each}
+    </div>
+  {/if}
 </main>
 
 <style>

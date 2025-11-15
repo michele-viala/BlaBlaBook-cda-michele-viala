@@ -1,4 +1,4 @@
-import type { GoogleBooksSearchResult } from "../types/google_api";
+import type { GoogleBooksSearchResult } from "../../types/google_api";
 
 const apiKey = import.meta.env.VITE_GOOGLE_BOOKS_API_KEY;
 

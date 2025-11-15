@@ -1,5 +1,5 @@
-import type { ApiBook } from "../types/api";
-import type { GoogleBooksVolume } from "../types/google_api";
+import type { ApiBook } from "../../types/api";
+import type { GoogleBooksVolume } from "../../types/google_api";
 import type { ApiBookDTO, bookDTO } from "../../../../shared/types/bookTypes";
 
 export function googleVolumeToDTO(volume: GoogleBooksVolume): bookDTO {

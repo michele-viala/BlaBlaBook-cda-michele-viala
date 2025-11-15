@@ -2,7 +2,7 @@
   import SearchBar from "../lib/SearchBar.svelte";
   import placeholderCover from "../assets/book_covers/placeholder.png";
   import { Plus } from "@lucide/svelte";
-  import { searchBook, getBook } from "../lib/google_api/requester.ts";
+  import { searchBook, getBook } from "../lib/google_api/requester";
   import { addBookToLibrary } from "../lib/api/requester";
   import type { bookDTO } from "../../../shared/types/bookTypes";
   import { googleVolumeToDTO } from "../lib/mappers/mappers";
