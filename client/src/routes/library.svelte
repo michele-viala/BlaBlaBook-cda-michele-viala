@@ -4,12 +4,16 @@
   import BookCard from "../lib/BookCard.svelte";
   import SearchBar from "../lib/SearchBar.svelte";
   import { apiBookToDTO } from "../lib/mappers/mappers";
+  import Loader from "../lib/Loader.svelte";
+  import { authStore } from "../lib/store/auth_store.svelte";
 
-  let books = $state([]);
   let error = $state("");
+  let loading = $state(true);
+  let books = $state([]);
 
   onMount(async () => {
     const result = await getUserLibrary();
+    loading = false;
 
     if (!result.ok) {
       error = result.message;
@@ -24,10 +28,12 @@
 </script>
 
 <main>
-  {#if error}
+  {#if loading}
+    <Loader />
+  {:else if error}
     <h2>Erreur : {error}</h2>
   {:else}
-    <h1>Bonjour Thomas !</h1>
+    <h1>Bonjour {authStore.user.username} !</h1>
 
     <SearchBar />
 

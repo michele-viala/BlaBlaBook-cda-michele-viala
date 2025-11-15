@@ -1,8 +1,6 @@
 import type { User, LoginUser } from "../../types/business";
 import type { bookDTO } from "../../../../shared/types/bookTypes";
 import { apiFetch } from "./fetch";
-import { ApiBook } from "src/types/api";
-import { apiBookToDTO } from "../mappers/mappers";
 
 const baseApiURL = import.meta.env.VITE_BASE_API_URL;
 
