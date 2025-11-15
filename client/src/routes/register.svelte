@@ -1,5 +1,4 @@
 <script lang="ts">
-  import { onMount } from "svelte";
   import Loader from "../lib/Loader.svelte";
   import { authStore } from "../lib/store/auth_store.svelte";
   import { registerUserSchema } from "../../../shared/schemas/auth_schemas";

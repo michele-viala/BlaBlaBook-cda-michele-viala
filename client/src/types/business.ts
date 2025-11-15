@@ -35,13 +35,13 @@ export class Book {
 }
 
 export type User = {
-  username: string,
-  email: string,
-  password: string,
-  confirm?: string,
-}
+  username: string;
+  email: string;
+  password: string;
+  confirmPassword?: string;
+};
 
 export type LoginUser = {
   email: string;
   password: string;
-}
+};

@@ -28,7 +28,7 @@ export async function searchBook(
   }
 }
 
-export async function getBook(link: string) {
+export async function getGoogleVolume(link: string) {
   try {
     const response = await fetch(link);
 

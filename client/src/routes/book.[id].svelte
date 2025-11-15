@@ -1,10 +1,10 @@
 <script lang="ts">
+  import type { ApiBookDTO } from "../../../shared/types/bookTypes";
   import { onMount } from "svelte";
   import { MoveLeft } from "@lucide/svelte";
   import { route } from "sv-router/generated";
   import { getBook } from "../lib/api/requester";
   import { apiBookToDTO } from "../lib/mappers/mappers";
-  import type { ApiBookDTO } from "../../../shared/types/bookTypes";
   import Loader from "../lib/Loader.svelte";
 
   // Récupère les paramètres de l'URL

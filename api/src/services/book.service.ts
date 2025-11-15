@@ -1,6 +1,6 @@
 import { prisma } from "../models/index.ts";
 import type { AddBookResult } from "../types/book.types.ts";
-import type { bookDTO } from "../../../shared/types/bookTypes.ts";
+import type { GoogleBookDTO } from "../../../shared/types/bookTypes.ts";
 
 /**
  * Fonction qui ajoute un livre à la bibliothèque d'un utilisateur
@@ -8,13 +8,13 @@ import type { bookDTO } from "../../../shared/types/bookTypes.ts";
  */
 export async function addBookToUserLibrary(
   userId: number,
-  bookDTO: bookDTO
+  GoogleBookDTO: GoogleBookDTO
 ): Promise<AddBookResult> {
   // 1. Vérifier si le livre existe déjà dans la bibliothèque du user
   const existingUserBook = await prisma.usersToBooks.findFirst({
     where: {
       userId: userId,
-      book: { googleId: bookDTO.googleId },
+      book: { googleId: GoogleBookDTO.googleId },
     },
   });
 
@@ -29,7 +29,7 @@ export async function addBookToUserLibrary(
 
   // 2. Vérifier si le livre existe en BDD mais n'est pas rattaché au user
   let book = await prisma.book.findUnique({
-    where: { googleId: bookDTO.googleId },
+    where: { googleId: GoogleBookDTO.googleId },
     include: {
       authors: { include: { author: true } },
       publisher: true,
@@ -41,17 +41,17 @@ export async function addBookToUserLibrary(
   if (!book) {
     // 3a. Gérer le Publisher
     const publisher = await prisma.publisher.upsert({
-      where: { name: bookDTO.publisher },
+      where: { name: GoogleBookDTO.publisher },
       update: {},
       create: {
-        name: bookDTO.publisher,
+        name: GoogleBookDTO.publisher,
       },
     });
 
     // 3b. Gérer les Authors
     const authorIds: number[] = [];
 
-    for (const authorData of bookDTO.authors) {
+    for (const authorData of GoogleBookDTO.authors) {
       const author = await prisma.author.upsert({
         where: { name: authorData },
         update: {},
@@ -64,8 +64,8 @@ export async function addBookToUserLibrary(
     // 3c. Gérer les Themes
     const themeIds: number[] = [];
 
-    if (bookDTO.themes && bookDTO.themes.length > 0) {
-      for (const themeData of bookDTO.themes) {
+    if (GoogleBookDTO.themes && GoogleBookDTO.themes.length > 0) {
+      for (const themeData of GoogleBookDTO.themes) {
         const theme = await prisma.theme.upsert({
           where: { name: themeData },
           update: {},
@@ -79,14 +79,14 @@ export async function addBookToUserLibrary(
     // 3d. Créer le livre avec ses relations
     book = await prisma.book.create({
       data: {
-        title: bookDTO.title,
-        description: bookDTO.description || "",
-        publishDate: bookDTO.publishedDate,
-        numberOfPages: bookDTO.numberOfPages || 0,
-        language: bookDTO.language,
-        googleRating: bookDTO.googleRating,
-        coverUrl: bookDTO.coverUrl || null,
-        googleId: bookDTO.googleId,
+        title: GoogleBookDTO.title,
+        description: GoogleBookDTO.description || "",
+        publishDate: GoogleBookDTO.publishedDate,
+        numberOfPages: GoogleBookDTO.numberOfPages || 0,
+        language: GoogleBookDTO.language,
+        googleRating: GoogleBookDTO.googleRating,
+        coverUrl: GoogleBookDTO.coverUrl || null,
+        googleId: GoogleBookDTO.googleId,
         publisherId: publisher.id,
         authors: {
           create: authorIds.map(authorId => ({

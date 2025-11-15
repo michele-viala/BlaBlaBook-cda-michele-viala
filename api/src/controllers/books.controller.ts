@@ -1,7 +1,8 @@
 import type { Request, Response } from "express";
 import { prisma } from "../models/index.ts";
 import { addBookToUserLibrary } from "../services/book.service.ts";
-import { bookDTOSchema, bookDeleteDTOSchema } from "../../../shared/schemas/bookDTO_schemas.ts";
+import { GoogleBookDTOSchema } from "../../../shared/schemas/google_book_DTO.ts";
+import type { GoogleBookDTO } from "../../../shared/types/bookTypes.ts";
 
 export async function getAllBooks(req: Request, res: Response) {
   const books = await prisma.book.findMany();
@@ -57,9 +58,11 @@ export async function getUserLibrary(req: Request, res: Response) {
 }
 
 export async function addBookToLibrary(req: Request, res: Response) {
-  const bookDTO = await bookDTOSchema.parseAsync(req.body);
+  const GoogleBookDTO: GoogleBookDTO = await GoogleBookDTOSchema.parseAsync(
+    req.body
+  );
 
-  const response = await addBookToUserLibrary(req.userId, bookDTO);
+  const response = await addBookToUserLibrary(req.userId, GoogleBookDTO);
 
   res.json(response);
 }
@@ -71,8 +74,7 @@ export async function removeBookToLibrary(req: Request, res: Response) {
   console.log(bookId);
 
   const bookToRemove = await prisma.book.findUnique({ where: { id: bookId } });
-  if (!bookToRemove)
-    return res.status(404).json({ error: "Livre non trouvé" });
+  if (!bookToRemove) return res.status(404).json({ error: "Livre non trouvé" });
 
   await prisma.usersToBooks.delete({
     where: {
