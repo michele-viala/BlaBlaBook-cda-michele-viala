@@ -1,79 +1,49 @@
 <script lang="ts">
-  import BookCard from "../lib/BookCard.svelte";
   import SearchBar from "../lib/SearchBar.svelte";
-  import type BookSearchResult from "../lib/types/business";
   import placeholderCover from "../assets/book_covers/placeholder.png";
   import { Plus } from "@lucide/svelte";
   import { searchBook, getBook } from "../lib/google_api/requester.ts";
   import { addBookToLibrary } from "../lib/api/requester";
   import type { bookDTO } from "../../../shared/types/bookTypes";
+  import { googleVolumeToDTO } from "../lib/mappers/mappers";
 
   let query = $state("");
   let searchSubmitted = $state(false);
-  let bookSearchResults = $state([]);
-// Avec $state comme tes autres variables
-  let addMessages = $state({});
+  let bookDTOs = $state([]);
 
-  async function submitSearch(event: SubmitEvent) {
+  async function handleSearch(event: SubmitEvent) {
     event.preventDefault();
-    const results = await searchBook(query);
 
-    console.log("Résultat brut de l'API:", results);
-    console.log("Liste des items:", results.items);
-
-    bookSearchResults = results.items.map(item => {
-      return {
-        googleId: item.id,
-        title: item.volumeInfo.title,
-        authors: item.volumeInfo.authors,
-        publishedDate: item.volumeInfo.publishedDate?.slice(0, 4),
-        thumbnail: item.volumeInfo.imageLinks?.thumbnail,
-        selfLink: item.selfLink,
-      };
-    });
+    // Récupère les résultats de recherche bruts depuis Google Books
+    const response = await searchBook(query);
+    // Convertit chaque volume Google en DTO interne
+    bookDTOs = response.items?.map(googleVolumeToDTO) ?? [];
 
 
     searchSubmitted = true;
   }
   console.log("bookSearchResults après map:", bookSearchResults);
 
-  async function addBook(link: string, googleId: string) {
-    // on récupère les infos du livre depuis google api
-    const googleBookData = await getBook(link);
+  async function importGoogleBook(volumeLink: string) {
+    // Récupère les données brutes du livre depuis Google Books
+    const volume = await getBook(volumeLink);
+    // Convertit le volume Google en format DTO interne
+    const DTO = googleVolumeToDTO(volume);
+    // Ajoute le livre à la bibliothèque de l'utilisateur
+    const result = await addBookToLibrary(DTO);
 
-    // on fait un DTO
-    const bookDTO: bookDTO = {
-      googleId: googleBookData.id,
-      title: googleBookData.volumeInfo.title,
-      authors: googleBookData.volumeInfo.authors,
-      publisher: googleBookData.volumeInfo.publisher,
-      description: googleBookData.volumeInfo.description,
-      publishedDate: googleBookData.volumeInfo.publishedDate,
-      numberOfPages: googleBookData.volumeInfo.pageCount,
-      language: googleBookData.volumeInfo.language,
-      coverUrl: googleBookData.volumeInfo.imageLinks.large,
-      googleRating: googleBookData.volumeInfo.averageRating,
-      themes: googleBookData.volumeInfo.categories,
-    };
-
-    const response = await addBookToLibrary(bookDTO);
-
-    console.log("Réponse API:", response); // <-- pour vérifier
-    addMessages = { ...addMessages, [googleId]: response.data.message };
-    console.log("addMessages après update :", addMessages);
-
-}
-
+    console.log(result);
+  }
 </script>
 
 <main>
   <SearchBar
     bind:value={query}
-    {submitSearch}
+    {handleSearch}
   />
 
-  {#if bookSearchResults.length > 0}
-    <h1>{bookSearchResults.length} résultats pour : "{query}"</h1>
+  {#if bookDTOs.length > 0}
+    <h1>{bookDTOs.length} résultats pour : "{query}"</h1>
 
     <div class="table-container">
       <table class="table table-striped table-hover">
@@ -88,12 +58,12 @@
         </thead>
 
         <tbody>
-          {#each bookSearchResults as result}
+          {#each bookDTOs as result}
             <tr>
               <td>
-                {#if result.thumbnail}
+                {#if result.coverUrl}
                   <img
-                    src={result.thumbnail}
+                    src={result.coverUrl}
                     width="60"
                     height="90"
                     alt="Couverture : {result.title}"
@@ -128,7 +98,7 @@
                 <button
                   class="add-button"
                   onclick={() => {
-                    addBook(result.selfLink, result.googleId);
+                    importGoogleBook(result.selfLink);
                   }}
                 >
                   <Plus />
@@ -143,7 +113,7 @@
         </tbody>
       </table>
     </div>
-  {:else if bookSearchResults.length === 0}
+  {:else if bookDTOs.length === 0}
     {#if searchSubmitted}
       <h1>0 résultats pour : "{query}"</h1>
     {/if}
