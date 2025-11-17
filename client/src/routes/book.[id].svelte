@@ -5,6 +5,7 @@
   import { route } from "sv-router/generated";
   import { getBook } from "../lib/api/requester";
   import { apiBookToDTO } from "../lib/mappers/mappers";
+  import { authStore } from "../lib/store/auth_store.svelte";
   import Loader from "../lib/Loader.svelte";
 
   // Récupère les paramètres de l'URL
@@ -14,7 +15,20 @@
   let loading = $state(true);
   let book: ApiBookDTO = $state(null);
 
-  $inspect(book);
+  // $inspect(book);
+
+  function getCurrentUserRating(): number {
+    return book.ratings.find(rating => rating.userId === authStore.user.id)
+      .rating;
+  }
+
+  function getAverageRating(): number {
+    let total = 0;
+
+    book.ratings.forEach(entry => (total += entry.rating));
+
+    return total / book.ratings.length;
+  }
 
   onMount(async () => {
     const result = await getBook(id);
@@ -68,12 +82,11 @@
       </p>
 
       <div class="ratings-container">
-        <!-- TODO: Récupérer la moyenne des notes sur la table de relation UsersToBooks -->
-        <span> BlaBlaBook : {book.ratings}/5 </span>
+        <span> Vous : {getCurrentUserRating()}/5 </span>
 
-        <span>
-          Google : {book.googleRating}/5
-        </span>
+        <span> BlaBlaBook : {getAverageRating()}/5 </span>
+
+        <span> Google : {book.googleRating}/5 </span>
       </div>
     </div>
   {/if}

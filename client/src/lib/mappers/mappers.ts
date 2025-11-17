@@ -1,8 +1,11 @@
 import type { ApiBook } from "../../types/api";
 import type { GoogleBooksVolume } from "../../types/google_api";
-import type { ApiBookDTO, bookDTO } from "../../../../shared/types/bookTypes";
+import type {
+  ApiBookDTO,
+  GoogleBookDTO,
+} from "../../../../shared/types/bookTypes";
 
-export function googleVolumeToDTO(volume: GoogleBooksVolume): bookDTO {
+export function googleVolumeToDTO(volume: GoogleBooksVolume): GoogleBookDTO {
   const info = volume.volumeInfo;
 
   // Description brute renvoyée par Google

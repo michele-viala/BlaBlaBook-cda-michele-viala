@@ -38,6 +38,7 @@ export async function getUserLibrary(req: Request, res: Response) {
     include: {
       book: {
         include: {
+          users: true,
           authors: { include: { author: true } },
           publisher: true,
           themes: { include: { theme: true } },
