@@ -76,7 +76,9 @@
           {book.authors?.join(", ")} - {book.publishDate.slice(0, 4)} - {book.publisherName}
         </h2>
         <!-- TODO: Traduire les themes en français -->
-        <h4>{book.themes[0]}</h4>
+        {#if book.themes.length > 0}
+          <h4>{book.themes[0]}</h4>
+        {/if}
       </div>
 
       <select
