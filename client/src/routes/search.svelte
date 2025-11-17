@@ -2,10 +2,10 @@
   import SearchBar from "../lib/SearchBar.svelte";
   import placeholderCover from "../assets/book_covers/placeholder.png";
   import { Plus } from "@lucide/svelte";
-  import { searchBook, getBook } from "../lib/google_api/requester.ts";
+  import { searchBook, getGoogleVolume } from "../lib/google_api/requester";
   import { addBookToLibrary } from "../lib/api/requester";
-  import type { bookDTO } from "../../../shared/types/bookTypes";
   import { googleVolumeToDTO } from "../lib/mappers/mappers";
+  import { Toaster, toast } from "svelte-sonner";
 
   let query = $state("");
   let searchSubmitted = $state(false);
@@ -26,17 +26,22 @@
 
   async function importGoogleBook(volumeLink: string) {
     // Récupère les données brutes du livre depuis Google Books
-    const volume = await getBook(volumeLink);
+    const volume = await getGoogleVolume(volumeLink);
     // Convertit le volume Google en format DTO interne
     const DTO = googleVolumeToDTO(volume);
     // Ajoute le livre à la bibliothèque de l'utilisateur
     const result = await addBookToLibrary(DTO);
 
-    console.log(result);
+    if (!result.ok) {
+      toast.error(result.data.message);
+    } else {
+      toast.success(result.data.message);
+    }
   }
 </script>
 
 <main>
+  <Toaster />
   <SearchBar
     bind:value={query}
     {handleSearch}

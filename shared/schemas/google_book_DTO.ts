@@ -1,6 +1,6 @@
 import zod from "zod";
 
-export const bookDTOSchema = zod.object({
+export const GoogleBookDTOSchema = zod.object({
   googleId: zod.string(),
   title: zod.string(),
   authors: zod.array(zod.string()),
@@ -10,7 +10,8 @@ export const bookDTOSchema = zod.object({
   numberOfPages: zod.number(),
   language: zod.string(),
   coverUrl: zod.string(),
-  googleRating: zod.number().optional(),
+  selfLink: zod.string(),
+  googleRating: zod.number().nullable(),
   themes: zod.array(zod.string()),
 });
 

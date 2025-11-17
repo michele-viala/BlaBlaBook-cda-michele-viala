@@ -8,8 +8,8 @@
   import coverLetranger from "../assets/book_covers/letranger.jpg";
   import coverTintin from "../assets/book_covers/tintin_au_tibet.png";
 
-  import { authStore, initAuth } from "../lib/store/auth_store.svelte.ts";
-  import { getHomepageBooks } from "../lib/google_api/requester.ts";
+  import { authStore, initAuth } from "../lib/store/auth_store.svelte";
+  import { getHomepageBooks } from "../lib/google_api/requester";
 
   const covers = [
     cover1984,

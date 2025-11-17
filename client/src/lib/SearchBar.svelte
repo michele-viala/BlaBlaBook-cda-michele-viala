@@ -1,13 +1,13 @@
 <script lang="ts">
   import { Search } from "@lucide/svelte";
-  let { value = $bindable(), submitSearch } = $props();
+  let { value = $bindable(), handleSearch } = $props();
 </script>
 
 <main>
   <form
     action=""
     method="GET"
-    onsubmit={submitSearch}
+    onsubmit={handleSearch}
   >
     <input
       bind:value

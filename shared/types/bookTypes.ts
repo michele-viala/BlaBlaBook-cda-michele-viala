@@ -1,4 +1,4 @@
-export type bookDTO = {
+export type GoogleBookDTO = {
   googleId: string;
   title: string | null;
   authors: string[] | null;
