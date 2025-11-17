@@ -23,6 +23,8 @@ export type ApiBookDTO = {
   coverUrl: string | null;
   googleId: string;
   googleRating: number | null;
+  ratings: { rating: number; userId: number }[] | null;
+  comments: { comment: string; userId: number }[] | null;
   publisherName: string;
   authors: string[];
   themes: string[];

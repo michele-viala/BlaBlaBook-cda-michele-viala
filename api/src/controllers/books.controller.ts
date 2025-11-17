@@ -16,6 +16,7 @@ export async function getBookById(req: Request, res: Response) {
   const book = await prisma.book.findUnique({
     where: { id: parseInt(bookId) },
     include: {
+      users: true,
       authors: { include: { author: true } },
       publisher: true,
       themes: { include: { theme: true } },
