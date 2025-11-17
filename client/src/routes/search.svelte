@@ -32,8 +32,10 @@
       };
     });
 
+
     searchSubmitted = true;
   }
+  console.log("bookSearchResults après map:", bookSearchResults);
 
   async function addBook(link: string, googleId: string) {
     // on récupère les infos du livre depuis google api
@@ -57,7 +59,7 @@
     const response = await addBookToLibrary(bookDTO);
 
     console.log("Réponse API:", response); // <-- pour vérifier
-    $addMessages = { ...$addMessages, [googleId]: response.data.message };
+    addMessages = { ...addMessages, [googleId]: response.data.message };
     console.log("addMessages après update :", addMessages);
 
 }
@@ -132,8 +134,8 @@
                   <Plus />
                 </button>
 
-                {#if $addMessages[result.googleId]}
-                  <p class="add-message">{$addMessages[result.googleId]}</p>
+                {#if addMessages[result.googleId]}
+                  <p class="add-message">{addMessages[result.googleId]}</p>
                 {/if}
               </td>
             </tr>
