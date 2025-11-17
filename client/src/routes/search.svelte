@@ -6,10 +6,15 @@
   import { addBookToLibrary } from "../lib/api/requester";
   import { googleVolumeToDTO } from "../lib/mappers/mappers";
   import { Toaster, toast } from "svelte-sonner";
+  import arrowUp from "../assets/fleche-vers-le-haut.png"
+  import arrowDown from "../assets/fleche-vers-le-bas.png"
 
   let query = $state("");
   let searchSubmitted = $state(false);
   let bookDTOs = $state([]);
+  // key = title | author |publishedDate
+  let sortKey = $state(null); 
+  let sortOrder = $state("asc");
 
   async function handleSearch(event: SubmitEvent) {
     event.preventDefault();
@@ -40,6 +45,38 @@
       toast.success(String(message));
     }
   }
+
+  function sortResults(key: string, order : "asc" | "desc") {
+  // → On inverse l'ordre du tri en cliquant sur la même colonne(asc <-> desc)
+  if (sortKey === key) {
+    sortOrder = sortOrder === "asc" ? "desc" : "asc";
+  } else {
+    sortKey = key;
+    sortOrder = "asc";
+  }
+
+  // On crée une copie du tableau avant de trier(important pour déclencher la réactivité de Svelte)
+  bookDTOs = [...bookDTOs].sort((a, b) => {
+    // Récupère les deux valeurs à comparer
+    let v1 = a[key] ?? "";
+    let v2 = b[key] ?? "";
+
+    // Si la valeur est un tableau (ex : auteurs), on le convertit en string
+    // pour pouvoir comparer facilement (ex: ["A", "B"] → "A, B")
+    if (Array.isArray(v1)) v1 = v1.join(", ");
+    if (Array.isArray(v2)) v2 = v2.join(", ");
+
+    // L'ordre dépend du sortOrder :
+    // - asc : v1 < v2 → -1
+    // - desc : v1 < v2 → +1 (inverse)
+    if (v1 < v2) return sortOrder === "asc" ? -1 : 1;
+    if (v1 > v2) return sortOrder === "asc" ? 1 : -1;
+
+    // Les deux valeurs sont identiques → ordre égal
+    return 0;
+  });
+}
+
 </script>
 
 <main>
@@ -57,9 +94,47 @@
         <thead>
           <tr>
             <th>Couverture</th>
-            <th>Titre</th>
-            <th>Auteur(s)</th>
-            <th>Parution</th>
+            <th>
+              <div class="th-content">
+                <span class="th-text">Titre</span>
+                <div class="sort-buttons">
+                  <button class="sort-button" onclick={() => sortResults("title", "asc")}>
+                    <img src={arrowUp} alt="Trier ascendant" class="sort-icon" />
+                  </button>
+                  <button class="sort-button" onclick={() => sortResults("title", "desc")}>
+                    <img src={arrowDown} alt="Trier descendant" class="sort-icon" />
+                  </button>
+                </div>
+              </div>
+            </th>
+
+            <th>
+              <div class="th-content">
+                <span class="th-text">Auteurs</span>
+                <div class="sort-buttons">
+                  <button class="sort-button" onclick={() => sortResults("authors", "asc")}>
+                    <img src={arrowUp} alt="Trier ascendant" class="sort-icon" />
+                  </button>
+                  <button class="sort-button" onclick={() => sortResults("authors", "desc")}>
+                    <img src={arrowDown} alt="Trier descendant" class="sort-icon" />
+                  </button>
+                </div>
+              </div>
+            </th>
+
+            <th>
+              <div class="th-content">
+                <span class="th-text">Parution</span>
+                <div class="sort-buttons">
+                  <button class="sort-button" onclick={() => sortResults("publishedDate", "asc")}>
+                    <img src={arrowUp} alt="Trier ascendant" class="sort-icon" />
+                  </button>
+                  <button class="sort-button" onclick={() => sortResults("publishedDate", "desc")}>
+                    <img src={arrowDown} alt="Trier descendant" class="sort-icon" />
+                  </button>
+                </div>
+              </div>
+            </th>
             <th>Ajouter</th>
           </tr>
         </thead>
@@ -223,5 +298,43 @@
   .add-message {
     font-size: 1rem;
     color: red;
+  }
+  .th-content {
+  display: flex;
+  align-items: center; /* centre verticalement le texte et les boutons */
+  gap: 0.2rem; /* petit espace entre texte et boutons */
+  }
+
+  .th-text {
+    white-space: nowrap; /* empêche le texte de sauter à la ligne */
+  }
+
+  .sort-buttons {
+    display: flex;
+    flex-direction: column; /* boutons empilés verticalement */
+    gap: 0; /* aucun espace entre les flèches */
+    margin-left: 0.2rem;
+  }
+
+  .sort-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0; 
+    width: 18px; /* taille compacte */
+    height: 16px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .sort-button:hover {
+    filter: brightness(0.7);
+  }
+
+  .sort-icon {
+    width: 12px; /* plus petit que le bouton */
+    height: 12px;
+    display: block;
   }
 </style>
