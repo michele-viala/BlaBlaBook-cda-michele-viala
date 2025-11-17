@@ -25,6 +25,7 @@ export type ApiBookDTO = {
   googleRating: number | null;
   ratings: { rating: number; userId: number }[] | null;
   comments: { comment: string; userId: number }[] | null;
+  statuses: { status: string; userId: number }[] | null;
   publisherName: string;
   authors: string[];
   themes: string[];

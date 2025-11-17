@@ -60,6 +60,10 @@ export function apiBookToDTO(book: ApiBook): ApiBookDTO {
       comment: userEntry.comment,
       userId: userEntry.userId,
     })),
+    statuses: book.users.map(userEntry => ({
+      status: userEntry.status,
+      userId: userEntry.userId,
+    })),
     authors: book.authors.map(authorEntry => authorEntry.author.name),
     themes: book.themes.map(themeEntry => themeEntry.theme.name),
     addedAt: book.addedAt,

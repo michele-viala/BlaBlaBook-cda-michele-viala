@@ -15,11 +15,14 @@
   let loading = $state(true);
   let book: ApiBookDTO = $state(null);
 
-  // $inspect(book);
-
   function getCurrentUserRating(): number {
     return book.ratings.find(rating => rating.userId === authStore.user.id)
       .rating;
+  }
+
+  function getCurrentUserStatus(): string {
+    return book.statuses.find(entry => entry.userId === authStore.user.id)
+      .status;
   }
 
   function getAverageRating(): number {
@@ -32,7 +35,6 @@
 
   onMount(async () => {
     const result = await getBook(id);
-    console.log(result);
     loading = false;
 
     if (!result.ok) {
@@ -77,16 +79,23 @@
         <h4>{book.themes[0]}</h4>
       </div>
 
-      <p>
-        {book.description}
-      </p>
+      <select
+        name="status"
+        id="status"
+      >
+        <option value="toRead">À lire</option>
+        <option value="inProgress">En cours</option>
+        <option value="finished">Lu</option>
+      </select>
+
+      <p>{book.description}</p>
 
       <div class="ratings-container">
-        <span> Vous : {getCurrentUserRating()}/5 </span>
+        <span>Vous : {getCurrentUserRating()}/5</span>
 
-        <span> BlaBlaBook : {getAverageRating()}/5 </span>
+        <span>BlaBlaBook : {getAverageRating()}/5</span>
 
-        <span> Google : {book.googleRating}/5 </span>
+        <span>Google : {book.googleRating}/5</span>
       </div>
     </div>
   {/if}
@@ -141,6 +150,60 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+  }
+
+  select,
+  ::picker(select) {
+    appearance: base-select;
+  }
+
+  select {
+    border: none;
+    border-radius: 40px;
+    padding: 0.5rem 1rem;
+    background-color: var(--dark-green);
+    color: var(--yellow);
+    font-weight: 600;
+  }
+
+  select::picker-icon {
+    color: var(--yellow);
+    font-size: 0.75rem;
+    rotate: -90deg;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  select:open::picker-icon {
+    rotate: 0deg;
+  }
+
+  ::picker(select) {
+    border: none;
+    border-radius: 10px;
+    background-color: var(--dark-green);
+    color: var(--yellow);
+    font-weight: 600;
+  }
+
+  option {
+    background: var(--dark-green);
+    padding: 0.5rem 1rem;
+    display: flex;
+    justify-content: flex-start;
+  }
+
+  option:hover {
+    cursor: pointer;
+    background-color: var(--green);
+  }
+
+  option::checkmark {
+    order: 1;
+    margin-left: auto;
+    content: "";
   }
 
   .return-button {
