@@ -19,10 +19,9 @@
     // Convertit chaque volume Google en DTO interne
     bookDTOs = response.items?.map(googleVolumeToDTO) ?? [];
 
-
     searchSubmitted = true;
   }
-  console.log("bookSearchResults après map:", bookSearchResults);
+
 
   async function importGoogleBook(volumeLink: string) {
     // Récupère les données brutes du livre depuis Google Books
@@ -32,10 +31,13 @@
     // Ajoute le livre à la bibliothèque de l'utilisateur
     const result = await addBookToLibrary(DTO);
 
-    if (!result.ok) {
-      toast.error(result.data.message);
+    // L'API renvoie soit { success, status, message } soit { success, status, data }
+    const message = result.message ?? result.data?.message ?? "Opération terminée";
+
+    if (!result.success) {
+      toast.error(String(message));
     } else {
-      toast.success(result.data.message);
+      toast.success(String(message));
     }
   }
 </script>
@@ -108,10 +110,6 @@
                 >
                   <Plus />
                 </button>
-
-                {#if addMessages[result.googleId]}
-                  <p class="add-message">{addMessages[result.googleId]}</p>
-                {/if}
               </td>
             </tr>
           {/each}

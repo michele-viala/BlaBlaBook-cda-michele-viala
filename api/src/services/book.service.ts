@@ -23,7 +23,7 @@ export async function addBookToUserLibrary(
     throw new NotFoundError ("L'utilisateur n'existe pas");
   }
 
-  if (!bookDTO.googleId || !bookDTO.title) {
+  if (!GoogleBookDTO.googleId || !GoogleBookDTO.title) {
     throw new BadRequestError("Le googleId et le titre sont obligatoires")
   }
 
@@ -72,7 +72,7 @@ export async function addBookToUserLibrary(
 
       authorIds.push(author.id);
     }
-    if (!bookDTO.authors || bookDTO.authors.length===0) {
+    if (!GoogleBookDTO.authors || GoogleBookDTO.authors.length===0) {
       throw new BadRequestError("L'auteur est obligatoire.")
     }
 
@@ -93,7 +93,7 @@ export async function addBookToUserLibrary(
       }
     }
     
-    if (!bookDTO.publishedDate || !bookDTO.language) {
+    if (!GoogleBookDTO.publishedDate || !GoogleBookDTO.language) {
       throw new BadRequestError("La date de publication et la langue sont obligatoires.");
     }
   
