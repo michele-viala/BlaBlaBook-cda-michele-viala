@@ -14,8 +14,11 @@
   let loading = $state(true);
   let book: ApiBookDTO = $state(null);
 
+  $inspect(book);
+
   onMount(async () => {
     const result = await getBook(id);
+    console.log(result);
     loading = false;
 
     if (!result.ok) {
@@ -52,14 +55,26 @@
 
     <div class="infos-container">
       <div class="infos-headings">
-        <h1>{book.title}</h1>
-        <h2>{book.authors?.join(", ")}</h2>
-        <h3>{book.publishDate.slice(0, 4)}</h3>
+        <h1 class="title">{book.title}</h1>
+        <h2>
+          {book.authors?.join(", ")} - {book.publishDate.slice(0, 4)} - {book.publisherName}
+        </h2>
+        <!-- TODO: Traduire les themes en français -->
+        <h4>{book.themes[0]}</h4>
       </div>
 
       <p>
         {book.description}
       </p>
+
+      <div class="ratings-container">
+        <!-- TODO: Récupérer la moyenne des notes sur la table de relation UsersToBooks -->
+        <span> BlaBlaBook : {book.ratings}/5 </span>
+
+        <span>
+          Google : {book.googleRating}/5
+        </span>
+      </div>
     </div>
   {/if}
 </main>
@@ -105,6 +120,14 @@
     max-width: 100%;
     object-fit: contain;
     box-shadow: 0px 10px 20px hsla(0, 0%, 0%, 0.25);
+  }
+
+  .ratings-container {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
 
   .return-button {

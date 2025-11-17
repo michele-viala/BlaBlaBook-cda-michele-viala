@@ -12,6 +12,16 @@ export type ApiBook = {
   createdAt: string;
   updatedAt: string;
 
+  users: {
+    bookId: number;
+    userId: number;
+    assignedAt: string;
+    assignedBy: string;
+    status: string;
+    note: number | null;
+    comment: string | null;
+  }[];
+
   authors: {
     bookId: number;
     authorId: number;

@@ -49,6 +49,14 @@ export function apiBookToDTO(book: ApiBook): ApiBookDTO {
     googleId: book.googleId,
     googleRating: book.googleRating,
     publisherName: book.publisher.name,
+    ratings: book.users.map(userEntry => ({
+      rating: userEntry.note,
+      userId: userEntry.userId,
+    })),
+    comments: book.users.map(userEntry => ({
+      comment: userEntry.comment,
+      userId: userEntry.userId,
+    })),
     authors: book.authors.map(authorEntry => authorEntry.author.name),
     themes: book.themes.map(themeEntry => themeEntry.theme.name),
     addedAt: book.addedAt,
