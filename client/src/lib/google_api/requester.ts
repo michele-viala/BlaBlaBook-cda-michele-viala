@@ -35,7 +35,6 @@ export async function getGoogleVolume(link: string) {
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
     const data = await response.json();
-    console.log(data);
 
     return data;
   } catch (error) {
