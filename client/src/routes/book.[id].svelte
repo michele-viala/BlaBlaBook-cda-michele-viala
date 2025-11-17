@@ -26,11 +26,10 @@
       .status;
   }
 
-  function getAverageRating(): number {
+  function getAverageRating(): number | null {
+    if (!book || !book.ratings || book.ratings.length === 0) return null;
     let total = 0;
-
     book.ratings.forEach(entry => (total += entry.rating));
-
     return total / book.ratings.length;
   }
 
