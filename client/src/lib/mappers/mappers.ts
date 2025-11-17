@@ -52,10 +52,12 @@ export function apiBookToDTO(book: ApiBook): ApiBookDTO {
     googleId: book.googleId,
     googleRating: book.googleRating,
     publisherName: book.publisher.name,
-    ratings: book.users.map(userEntry => ({
-      rating: userEntry.note,
-      userId: userEntry.userId,
-    })),
+    ratings: book.users
+      .filter(userEntry => userEntry.note !== null)
+      .map(userEntry => ({
+        rating: userEntry.note,
+        userId: userEntry.userId,
+      })),
     comments: book.users.map(userEntry => ({
       comment: userEntry.comment,
       userId: userEntry.userId,
