@@ -21,9 +21,10 @@
     return userRating?.rating ?? null;
   }
 
-  function getCurrentUserStatus(): string {
-    return book.statuses.find(entry => entry.userId === authStore.user.id)
-      .status;
+  function getCurrentUserStatus(): string | null {
+    if (!book.statuses) return null;
+    const userStatus = book.statuses.find(entry => entry.userId === authStore.user.id);
+    return userStatus?.status ?? null;
   }
 
   function getAverageRating(): number | null {
