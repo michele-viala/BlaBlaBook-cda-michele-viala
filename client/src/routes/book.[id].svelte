@@ -15,9 +15,10 @@
   let loading = $state(true);
   let book: ApiBookDTO = $state(null);
 
-  function getCurrentUserRating(): number {
-    return book.ratings.find(rating => rating.userId === authStore.user.id)
-      .rating;
+  function getCurrentUserRating(): number | null {
+    if (!book?.ratings) return null;
+    const userRating = book.ratings.find(rating => rating.userId === authStore.user.id);
+    return userRating?.rating ?? null;
   }
 
   function getCurrentUserStatus(): string {
