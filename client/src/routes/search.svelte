@@ -19,8 +19,10 @@
     // Convertit chaque volume Google en DTO interne
     bookDTOs = response.items?.map(googleVolumeToDTO) ?? [];
 
+
     searchSubmitted = true;
   }
+  console.log("bookSearchResults après map:", bookSearchResults);
 
   async function importGoogleBook(volumeLink: string) {
     // Récupère les données brutes du livre depuis Google Books
@@ -106,6 +108,10 @@
                 >
                   <Plus />
                 </button>
+
+                {#if addMessages[result.googleId]}
+                  <p class="add-message">{addMessages[result.googleId]}</p>
+                {/if}
               </td>
             </tr>
           {/each}
@@ -214,5 +220,10 @@
   .add-button:hover {
     background-color: var(--dark-green);
     color: var(--yellow);
+  }
+
+  .add-message {
+    font-size: 1rem;
+    color: red;
   }
 </style>
