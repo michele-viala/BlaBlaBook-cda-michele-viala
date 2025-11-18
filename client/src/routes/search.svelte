@@ -103,13 +103,13 @@
                 <div class="sort-buttons">
                   {#if sortKey === "title"}
                     {#if sortOrder === "asc"}
-                      <ChevronUp class="sort-icon active" onclick={() => sortResults("title")}/>
+                      <ChevronUp color="#185250" class="sort-icon active" onclick={() => sortResults("title")}/>
                     {:else}
-                      <ChevronDown class="sort-icon active" onclick={() => sortResults("title")}/>
+                      <ChevronDown color="#185250" class="sort-icon active" onclick={() => sortResults("title")}/>
                     {/if}
                     {:else}
                     <div class="sort-buttons">
-                      <ChevronsUpDown class="sort-icon" onclick={() => sortResults("title")} />
+                      <ChevronsUpDown color="#185250" class="sort-icon" onclick={() => sortResults("title")} />
                     </div>
                   {/if}
                 </div>
@@ -122,13 +122,13 @@
                 <div class="sort-buttons">
                   {#if sortKey === "authors"}
                     {#if sortOrder === "asc"}
-                      <ChevronUp class="sort-icon active" onclick={() => sortResults("authors")}/>
+                      <ChevronUp color="#185250" class="sort-icon active"  onclick={() => sortResults("authors")}/>
                     {:else}
-                      <ChevronDown class="sort-icon active" onclick={() => sortResults("authors")}/>
+                      <ChevronDown color="#185250" class="sort-icon active" onclick={() => sortResults("authors")}/>
                     {/if}
                     {:else}
                     <div class="sort-buttons">
-                      <ChevronsUpDown class="sort-icon" onclick={() => sortResults("authors")} />
+                      <ChevronsUpDown color="#185250" class="sort-icon" onclick={() => sortResults("authors")} />
                     </div>
                   {/if}
                 </div>
@@ -141,13 +141,13 @@
                 <div class="sort-buttons">
                   {#if sortKey === "publishedDate"}
                     {#if sortOrder === "asc"}
-                      <ChevronUp class="sort-icon active" onclick={() => sortResults("publishedDate")}/>
+                      <ChevronUp color="#185250" class="sort-icon active" onclick={() => sortResults("publishedDate")}/>
                     {:else}
-                      <ChevronDown class="sort-icon active" onclick={() => sortResults("publishedDate")}/>
+                      <ChevronDown color="#185250" class="sort-icon active" onclick={() => sortResults("publishedDate")}/>
                     {/if}
                     {:else}
                     <div class="sort-buttons">
-                      <ChevronsUpDown class="sort-icon" onclick={() => sortResults("publishedDate")} />
+                      <ChevronsUpDown color="#185250" class="sort-icon" onclick={() => sortResults("publishedDate")} />
                     </div>
                   {/if}
                 </div>
