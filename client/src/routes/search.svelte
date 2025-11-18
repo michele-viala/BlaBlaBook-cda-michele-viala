@@ -29,7 +29,6 @@
     searchSubmitted = true;
   }
 
-
   async function importGoogleBook(volumeLink: string) {
     // Récupère les données brutes du livre depuis Google Books
     const volume = await getGoogleVolume(volumeLink);
@@ -39,9 +38,10 @@
     const result = await addBookToLibrary(DTO);
 
     // L'API renvoie soit { success, status, message } soit { success, status, data }
-    const message = result.message ?? result.data?.message ?? "Opération terminée";
+    const message =
+      result.message ?? result.data?.message ?? "Opération terminée";
 
-    if (!result.success) {
+    if (!result.ok) {
       toast.error(String(message));
     } else {
       toast.success(String(message));
@@ -83,10 +83,7 @@
 
 <main>
   <Toaster />
-  <SearchBar
-    bind:value={query}
-    {handleSearch}
-  />
+  <SearchBar bind:value={query} {handleSearch} />
 
   {#if bookDTOs.length > 0}
     <h1>{bookDTOs.length} résultats pour : "{query}"</h1>
@@ -179,9 +176,13 @@
               </td>
 
               <td>
-                <!-- <a href={`/book_details?q=${doc.key}`}> -->
-                {result.title}
-                <!-- </a> -->
+                <a
+                  class="clickable"
+                  href="/toto/{result.selfLink.split('/').pop()}"
+                  style="cursor: pointer;"
+                >
+                  {result.title}
+                </a>
               </td>
 
               <td>
@@ -335,4 +336,12 @@
   height: 14px;
   cursor: pointer;
 }
+  .clickable {
+    cursor: pointer;
+    transition: font-size 0.2s ease;
+  }
+
+  .clickable:hover {
+    font-size: 1.1em;
+  }
 </style>

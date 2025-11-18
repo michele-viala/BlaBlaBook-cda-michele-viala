@@ -1,8 +1,11 @@
 import type { ApiBook } from "../../types/api";
 import type { GoogleBooksVolume } from "../../types/google_api";
-import type { ApiBookDTO, bookDTO } from "../../../../shared/types/bookTypes";
+import type {
+  ApiBookDTO,
+  GoogleBookDTO,
+} from "../../../../shared/types/bookTypes";
 
-export function googleVolumeToDTO(volume: GoogleBooksVolume): bookDTO {
+export function googleVolumeToDTO(volume: GoogleBooksVolume): GoogleBookDTO {
   const info = volume.volumeInfo;
 
   // Description brute renvoyée par Google
@@ -12,7 +15,10 @@ export function googleVolumeToDTO(volume: GoogleBooksVolume): bookDTO {
   const cleanDescription =
     rawDescription !== null ?
       rawDescription.replace(/<\/?[^>]+(>|$)/g, "").trim()
-    : null;
+      : null;
+
+  const publishedDate = info.publishedDate ?? null;
+  const formattedDate = publishedDate ? publishedDate.slice(0, 10) : null;
 
   return {
     googleId: volume.id,
@@ -49,6 +55,20 @@ export function apiBookToDTO(book: ApiBook): ApiBookDTO {
     googleId: book.googleId,
     googleRating: book.googleRating,
     publisherName: book.publisher.name,
+    ratings: book.users
+      .filter(userEntry => userEntry.note !== null)
+      .map(userEntry => ({
+        rating: userEntry.note,
+        userId: userEntry.userId,
+      })),
+    comments: book.users.map(userEntry => ({
+      comment: userEntry.comment,
+      userId: userEntry.userId,
+    })),
+    statuses: book.users.map(userEntry => ({
+      status: userEntry.status,
+      userId: userEntry.userId,
+    })),
     authors: book.authors.map(authorEntry => authorEntry.author.name),
     themes: book.themes.map(themeEntry => themeEntry.theme.name),
     addedAt: book.addedAt,
