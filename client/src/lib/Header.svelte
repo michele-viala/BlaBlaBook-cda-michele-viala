@@ -183,17 +183,23 @@
 
   /* Desktop */
   @media (min-width: 768px) {
+    nav {
+      height: fit-content;
+      width: fit-content;
+      position: static;
+
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0;
+    }
+
     .btn-burger {
       display: none;
     }
 
-    nav {
-      position: static;
-      display: flex;
-      flex-direction: column;
-      border: none;
-      padding: 0;
-      background: transparent;
+    .btn-close-sidebar {
+      display: none;
     }
   }
 </style>
