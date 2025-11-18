@@ -76,6 +76,12 @@
     align-items: center;
 
     color: var(--dark-green);
+
+    h1,
+    h4 {
+      width: 100%;
+      text-align: center;
+    }
   }
 
   .gallery {
