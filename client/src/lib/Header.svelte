@@ -1,7 +1,6 @@
 <script lang="ts">
   import { authStore } from "./store/auth_store.svelte";
   import { logout } from "./api/requester";
-  import { Search } from "@lucide/svelte";
   import logo from "../assets/logo.png";
   import { isActiveLink } from "sv-router";
   import ConfirmModal from "./ConfirmModal.svelte";

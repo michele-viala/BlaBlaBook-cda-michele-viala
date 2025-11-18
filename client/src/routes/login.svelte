@@ -45,7 +45,7 @@
       authStore.user.username = result.user.username;
       authStore.user.email = result.user.email;
       authStore.user.role = result.user.role;
-      window.location.href = "/home";
+      window.location.href = "/";
     } else {
       errorMessage = result.message || "Identifiants invalides.";
     }
