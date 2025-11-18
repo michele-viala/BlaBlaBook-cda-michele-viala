@@ -19,12 +19,12 @@
       throw new Error("ID manquant dans l'URL");
     }
 
-    const encodedId = encodeURIComponent(id);
-
     const selfLink = `https://www.googleapis.com/books/v1/volumes/${id}`;
 
     const raw = await getGoogleVolume(selfLink);
     const DTO = googleVolumeToDTO(raw);
+
+    console.log(DTO)
 
     return DTO;
   }
