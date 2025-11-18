@@ -25,7 +25,7 @@
 
     const raw = await getGoogleVolume(selfLink);
     const DTO = googleVolumeToDTO(raw);
-
+    console.log(DTO)
     return DTO;
   }
 
