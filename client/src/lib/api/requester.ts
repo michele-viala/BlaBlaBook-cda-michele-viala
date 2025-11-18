@@ -1,6 +1,7 @@
 import type { User, LoginUser } from "../../types/business";
 import type { GoogleBookDTO } from "../../../../shared/types/bookTypes";
 import { apiFetch } from "./fetch";
+import { ApiBookDTO } from "src/types/api";
 
 const baseApiURL = import.meta.env.VITE_BASE_API_URL;
 
@@ -79,6 +80,10 @@ export async function logout() {
   });
 }
 
+export async function getUserInfo(userId: number) {
+  return await apiFetch(`users/${userId}`, { method: "GET" });
+}
+
 export async function getUserLibrary() {
   return await apiFetch("library/mine", { method: "GET" });
 }
@@ -115,4 +120,12 @@ export async function removeBookFromLibrary(bookId: string) {
 
 export async function getBook(bookId: string) {
   return await apiFetch(`books/${bookId}`, { method: "GET" });
+}
+
+export async function updateBook(updatedBook: ApiBookDTO) {
+  return await apiFetch(`books/${updatedBook.id}`, {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(updatedBook),
+  });
 }

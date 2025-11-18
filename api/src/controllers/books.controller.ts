@@ -90,3 +90,24 @@ export async function removeBookToLibrary(req: Request, res: Response) {
 
   res.status(204).end();
 }
+
+export async function updateBook(req: Request, res: Response) {
+  const userId = req.userId;
+  const updatedBook = req.body;
+
+  console.log(userId, updatedBook.statuses[0].status);
+
+  const result = await prisma.usersToBooks.update({
+    where: {
+      bookId_userId: {
+        bookId: updatedBook.id,
+        userId: userId,
+      },
+    },
+    data: {
+      status: updatedBook.statuses[0].status,
+    },
+  });
+
+  res.json(result);
+}

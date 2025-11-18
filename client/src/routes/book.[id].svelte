@@ -3,7 +3,7 @@
   import { onMount } from "svelte";
   import { MoveLeft } from "@lucide/svelte";
   import { route } from "sv-router/generated";
-  import { getBook } from "../lib/api/requester";
+  import { getBook, getUserInfo, updateBook } from "../lib/api/requester";
   import { apiBookToDTO } from "../lib/mappers/mappers";
   import { authStore } from "../lib/store/auth_store.svelte";
   import Loader from "../lib/Loader.svelte";
@@ -14,6 +14,8 @@
   let error = $state("");
   let loading = $state(true);
   let book: ApiBookDTO = $state(null);
+  let comments = $state([]);
+  let bookStatus = $state(null);
   // $inspect(book);
 
   function getCurrentUserRating(): number | null {
@@ -24,12 +26,26 @@
     return userRating?.rating ?? null;
   }
 
-  function getCurrentUserStatus(): string | null {
+  function getBookStatus(): string | null {
     if (!book.statuses) return null;
-    const userStatus = book.statuses.find(
+    const currentUserStatus = book.statuses.find(
       entry => entry.userId === authStore.user.id
     );
-    return userStatus?.status ?? null;
+    return currentUserStatus?.status ?? null;
+  }
+
+  async function updateBookStatus() {
+    // Mets à jour le DTO avec le nouveau statut
+    book.statuses.find(entry => entry.userId === authStore.user.id).status =
+      bookStatus;
+
+    // Mets à jour le livre coté BDD
+    const result = await updateBook(book);
+
+    if (!result.ok) {
+      error = result.message;
+      return;
+    }
   }
 
   function getAverageRating(): number | null {
@@ -47,70 +63,96 @@
       error = result.message;
     } else {
       book = apiBookToDTO(result.data);
+      bookStatus = getBookStatus();
+
+      // Récupère les commentaires et leurs auteurs
+      for (const entry of book.comments) {
+        const userInfo = await getUserInfo(entry.userId);
+
+        comments.push({
+          content: entry.comment,
+          author: userInfo.data.username,
+        });
+      }
     }
   });
 </script>
 
 <main>
+  <a
+    href="/library"
+    class="return-button"
+  >
+    <MoveLeft
+      size={32}
+      color="#185250"
+    />
+  </a>
   {#if loading}
     <Loader />
   {:else if error}
     <h2>Erreur : {error}</h2>
   {:else}
-    <a
-      href="/library"
-      class="return-button"
-    >
-      <MoveLeft
-        size={32}
-        color="#185250"
-      />
-    </a>
-
-    <div class="cover-container">
-      <img
-        class="cover"
-        src={book.coverUrl}
-        alt=""
-      />
-    </div>
-
-    <div class="infos-container">
-      <div class="infos-headings">
-        <h1 class="title">{book.title}</h1>
-        <h2>
-          {book.authors?.join(", ")} - {book.publishDate.slice(0, 4)} - {book.publisherName}
-        </h2>
-        <!-- TODO: Traduire les themes en français -->
-        {#if book.themes.length > 0}
-          <h4>{book.themes[0]}</h4>
-        {/if}
+    <section class="book-info">
+      <div class="cover-container">
+        <img
+          class="cover"
+          src={book.coverUrl}
+          alt=""
+        />
       </div>
+      <div class="infos-container">
+        <div class="infos-headings">
+          <h1 class="title">{book.title}</h1>
+          <h2>
+            {book.authors?.join(", ")} - {book.publishDate.slice(0, 4)} - {book.publisherName}
+          </h2>
+          <!-- TODO: Traduire les themes en français -->
+          {#if book.themes.length > 0}
+            <h4>{book.themes[0]}</h4>
+          {/if}
+        </div>
 
-      <select
-        name="status"
-        id="status"
-      >
-        <option value="toRead">À lire</option>
-        <option value="inProgress">En cours</option>
-        <option value="finished">Lu</option>
-      </select>
+        <select
+          name="status"
+          bind:value={bookStatus}
+          onchange={updateBookStatus}
+        >
+          <option value="toRead">À lire</option>
+          <option value="inProgress">En cours</option>
+          <option value="finished">Lu</option>
+        </select>
 
-      <p>{book.description}</p>
+        <p>{book.description}</p>
 
-      <div class="ratings-container">
-        <span>Vous : {getCurrentUserRating()}/5</span>
+        <div class="ratings-container">
+          <span>Vous : {getCurrentUserRating()}/5</span>
+          <span>BlaBlaBook : {getAverageRating()}/5</span>
+          <span>Google : {book.googleRating}/5</span>
+        </div>
 
-        <span>BlaBlaBook : {getAverageRating()}/5</span>
-
-        <span>Google : {book.googleRating}/5</span>
+        <div class="comments">
+          {#each comments as comment}
+            {comment.author} - {comment.content}
+          {/each}
+        </div>
       </div>
-    </div>
+    </section>
   {/if}
 </main>
 
 <style>
   main {
+    position: relative;
+    flex-grow: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .book-info {
     position: relative;
     flex-grow: 1;
 
