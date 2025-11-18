@@ -6,18 +6,19 @@
   import { addBookToLibrary } from "../lib/api/requester";
   import { googleVolumeToDTO } from "../lib/mappers/mappers";
   import { Toaster, toast } from "svelte-sonner";
+  import { searchData } from "../lib/store/search_data.svelte"
+
 
   let query = $state("");
   let searchSubmitted = $state(false);
-  let bookDTOs = $state([]);
-
+  
   async function handleSearch(event: SubmitEvent) {
     event.preventDefault();
 
     // Récupère les résultats de recherche bruts depuis Google Books
     const response = await searchBook(query);
     // Convertit chaque volume Google en DTO interne
-    bookDTOs = response.items?.map(googleVolumeToDTO) ?? [];
+    searchData.bookDTOs = response.items?.map(googleVolumeToDTO) ?? [];
 
     searchSubmitted = true;
   }
@@ -40,14 +41,15 @@
       toast.success(String(message));
     }
   }
+
 </script>
 
 <main>
   <Toaster />
   <SearchBar bind:value={query} {handleSearch} />
 
-  {#if bookDTOs.length > 0}
-    <h1>{bookDTOs.length} résultats pour : "{query}"</h1>
+  {#if searchData.bookDTOs.length > 0}
+    <h1>{searchData.bookDTOs.length} résultats pour : "{query}"</h1>
 
     <div class="table-container">
       <table class="table table-striped table-hover">
@@ -62,7 +64,7 @@
         </thead>
 
         <tbody>
-          {#each bookDTOs as result}
+          {#each searchData.bookDTOs as result}
             <tr>
               <td>
                 {#if result.coverUrl}
@@ -117,7 +119,7 @@
         </tbody>
       </table>
     </div>
-  {:else if bookDTOs.length === 0}
+  {:else if searchData.bookDTOs.length === 0}
     {#if searchSubmitted}
       <h1>0 résultats pour : "{query}"</h1>
     {/if}

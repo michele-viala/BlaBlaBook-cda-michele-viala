@@ -35,11 +35,7 @@
   <a href={`/book/${book.id}`}>
     <div class="cover-container">
       {#if book.coverUrl}
-        <img
-          class="cover-img"
-          src={book.coverUrl}
-          alt="Couverture du livre"
-        />
+        <img class="cover-img" src={book.coverUrl} alt="Couverture du livre" />
       {:else}
         <img
           class="cover-img"
@@ -54,10 +50,7 @@
       <h6 class="card-info">
         {book.authors.join(", ")}
       </h6>
-      <button
-        onclick={openModal}
-        aria-label="Supprimer le livre"
-      >
+      <button onclick={openModal} aria-label="Supprimer le livre">
         <Trash />
       </button>
     </div>
@@ -74,50 +67,54 @@
 {/if}
 
 <style>
-  main {
-    height: 333px;
-    width: 200px;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: 100ms;
-    padding: 0.75rem;
-    box-shadow: 0 0 10px hsla(0, 0%, 0%, 0.06);
-  }
+main {
+  width: 300px;
+  height: 460px;          /* hauteur identique pour toutes les cartes */
+  border-radius: 4px;
+  cursor: pointer;
+  transition: 100ms;
+  padding: 0.75rem;
+  box-shadow: 0 0 10px hsla(0, 0%, 0%, 0.06);
 
-  main:hover {
-    scale: 1.0125;
-    box-shadow: 0 15px 30px hsla(0, 0%, 0%, 0.125);
-  }
+  display: flex;
+  flex-direction: column;
+}
 
-  .cover-container {
-    border-radius: 2px;
-    overflow: hidden;
-  }
+main:hover {
+  scale: 1.0125;
+  box-shadow: 0 15px 30px hsla(0, 0%, 0%, 0.125);
+}
 
-  .cover-img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
+.cover-container {
+  width: 100%;
+  height: 350px;      /* Hauteur FIXE pour l’image */
+  border-radius: 2px;
+  overflow: hidden;   /* Empêche tout dépassement */
+  background: #fcf6d3;
+}
 
-  .card-body {
-    font-family: "Quicksand", Arial;
-    color: var(--dark-green);
-    margin-top: 0.5rem;
+.cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;  /* Remplit sans déformer, mais CROP si nécessaire */
+}
 
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: start;
-  }
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex-shrink: 0;     /* Ne se fait jamais pousser hors de la carte */
+}
 
-  .card-title {
-    font-weight: 700;
-  }
+.card-title {
+  font-weight: 700;
+  padding: 0.2rem;
+}
 
-  .card-info {
-    font-weight: 500;
-  }
+.card-info {
+  font-weight: 500;
+}
+
 
   /* .loader {
     width: 100%;
