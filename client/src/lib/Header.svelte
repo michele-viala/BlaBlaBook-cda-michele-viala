@@ -17,7 +17,7 @@
   async function handleLogout(event) {
     await logout();
     showModal = false;
-    window.location.href = "/home";
+    window.location.href = "/";
   }
 
   function handleCancel() {
