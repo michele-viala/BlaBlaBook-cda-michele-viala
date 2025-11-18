@@ -15,7 +15,10 @@ export function googleVolumeToDTO(volume: GoogleBooksVolume): GoogleBookDTO {
   const cleanDescription =
     rawDescription !== null ?
       rawDescription.replace(/<\/?[^>]+(>|$)/g, "").trim()
-    : null;
+      : null;
+
+  const publishedDate = info.publishedDate ?? null;
+  const formattedDate = publishedDate ? publishedDate.slice(0, 10) : null;
 
   return {
     googleId: volume.id,
