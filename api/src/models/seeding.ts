@@ -48,6 +48,7 @@ await prisma.book.createMany({
         "http://books.google.com/books/content?id=nvijsUyJYR4C&printsec=frontcover&img=1&zoom=4&edge=curl&imgtk=AFLRE73KZwZsiwDcEwELvSEAhguOgXlbWsIdq53FCR-5_QtDnM8iToRyky9DU64FxyLJsWKslKWmss86iiHBwL9rSDNeRACxhwyidEO_JfkZCXSeqxaJt8wSjqu8pxGJ-487QGrbI2PX&source=gbs_api",
       publisherId: 1,
       googleId: "nvijsUyJYR4C",
+      googleRating: 4.6,
       language: "fr",
     },
 
@@ -61,6 +62,7 @@ await prisma.book.createMany({
         "http://books.google.com/books/publisher/content?id=mtnMEAAAQBAJ&printsec=frontcover&img=1&zoom=3&edge=curl&imgtk=AFLRE71VjzaJtpY0Vs3lL-lI81rxfRTXZWkh9o01dbMnFGxtZCAd_N9VmIMMm69npbSAGoQbmqPaOf7mKkmvVYQ_WeWA-0wx0q1yV8UumV3WMD4OFCzN2ZlQVtb4MH9s8qpURB_3MYSD&source=gbs_api",
       publisherId: 2,
       googleId: "mtnMEAAAQBAJ",
+      googleRating: 3.6,
       language: "fr",
     },
 
@@ -75,6 +77,7 @@ await prisma.book.createMany({
         "http://books.google.com/books/content?id=OYNOgPTtXF4C&printsec=frontcover&img=1&zoom=4&edge=curl&imgtk=AFLRE73qGGpqt-4h73cwnf62vdH331uydsl4NxaN8YXOCwIiKdsaLUW-gMR4nAqT8cwYQQf6r2Hm0Ddt9CENV9NFbnWcfLFGw9cMywjheMk2kpGlyB4WBeZk_8I0Utmrw32EPAZO05DA&source=gbs_api",
       publisherId: 3,
       googleId: "OYNOgPTtXF4C",
+      googleRating: 4.8,
       language: "fr",
     },
 
@@ -89,6 +92,7 @@ await prisma.book.createMany({
         "http://books.google.com/books/content?id=ox9BiuVKM1cC&printsec=frontcover&img=1&zoom=4&edge=curl&imgtk=AFLRE73Lf_8LpxOk5aHw-WY6BkHRHi3Pe5CAHMHBfxQP6Xv5Jie17jIyGbuSEtJMbkoOTnAm333-Q4NxBrFBmaeraZZYA1M2C7c-kIJygj0n25-ztnqUFusHdNzwBKKw86Pbi4rpVIMs&source=gbs_api",
       publisherId: 1,
       googleId: "ox9BiuVKM1cC",
+      googleRating: 2.3,
       language: "fr",
     },
 
@@ -102,6 +106,7 @@ await prisma.book.createMany({
         "http://books.google.com/books/content?id=8tAn3HYf898C&printsec=frontcover&img=1&zoom=2&edge=curl&imgtk=AFLRE73Yo6s2Z8iFzPMQrvkOyyaHAOrAGnFigScQI95PDmAnt1CV0ymNtyKy-aBXlXJGVjlgo4Mi0OYJ13qnwnwELTVEaHlZJEnDpDpi45_uJGW2yQH_d7V9XaB5Gl8tbEzvxUS-oVd8&source=gbs_api",
       publisherId: 4,
       googleId: "8tAn3HYf898C",
+      googleRating: 3.7,
       language: "en",
     },
   ],

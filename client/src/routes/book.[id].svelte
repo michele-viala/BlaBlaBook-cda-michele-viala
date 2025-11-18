@@ -14,16 +14,21 @@
   let error = $state("");
   let loading = $state(true);
   let book: ApiBookDTO = $state(null);
+  // $inspect(book);
 
   function getCurrentUserRating(): number | null {
     if (!book?.ratings) return null;
-    const userRating = book.ratings.find(rating => rating.userId === authStore.user.id);
+    const userRating = book.ratings.find(
+      rating => rating.userId === authStore.user.id
+    );
     return userRating?.rating ?? null;
   }
 
   function getCurrentUserStatus(): string | null {
     if (!book.statuses) return null;
-    const userStatus = book.statuses.find(entry => entry.userId === authStore.user.id);
+    const userStatus = book.statuses.find(
+      entry => entry.userId === authStore.user.id
+    );
     return userStatus?.status ?? null;
   }
 
