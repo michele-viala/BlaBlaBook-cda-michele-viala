@@ -1,24 +1,8 @@
 <script lang="ts">
   import { onMount } from "svelte";
-
-  import cover1984 from "../assets/book_covers/1984.jpg";
-  import coverMonteCristo from "../assets/book_covers/monte_cristo.jpg";
-  import coverTheShining from "../assets/book_covers/the_shining.jpg";
-  import coverCrimeEtChatiment from "../assets/book_covers/crime_et_chatiment.jpg";
-  import coverLetranger from "../assets/book_covers/letranger.jpg";
-  import coverTintin from "../assets/book_covers/tintin_au_tibet.png";
-
   import { authStore, initAuth } from "../lib/store/auth_store.svelte";
   import { getHomepageBooks } from "../lib/google_api/requester";
-
-  const covers = [
-    cover1984,
-    coverCrimeEtChatiment,
-    coverLetranger,
-    coverMonteCristo,
-    coverTheShining,
-    coverTintin,
-  ];
+  import Carousel from "../lib/Carousel.svelte";
 
   let homepageBooks = $state([]);
 
@@ -41,24 +25,14 @@
     </h4>
   </div>
 
-  <div class="gallery">
-    {#each covers as cover}
-      <div class="cover-container">
-        <img
-          class="cover"
-          src={cover}
-          alt=""
-        />
-      </div>
-    {/each}
-  </div>
+  <Carousel />
 </main>
 
 <style>
   main {
     height: 100%;
     width: 100%;
-    padding: 8rem 0;
+    padding: 3rem;
 
     overflow: hidden;
 
@@ -74,29 +48,10 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-
     color: var(--dark-green);
   }
-
-  .gallery {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 4rem;
-  }
-
-  .cover-container {
-    height: 400px;
-    width: 250px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .cover {
-    object-fit: contain;
-
-    box-shadow: 0px 10px 20px hsla(0, 0%, 0%, 0.25);
+  .headings h4 {
+    padding: 3rem;
+    font-size: large;
   }
 </style>
