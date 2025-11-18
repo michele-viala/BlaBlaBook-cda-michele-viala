@@ -6,6 +6,8 @@
   import { addBookToLibrary } from "../lib/api/requester";
   import { googleVolumeToDTO } from "../lib/mappers/mappers";
   import { Toaster, toast } from "svelte-sonner";
+  import { searchData } from "../lib/store/search_data.svelte"
+
 
   import {ChevronUp, ChevronDown, ChevronsUpDown} from "@lucide/svelte";
   import arrowUp from "../assets/fleche-vers-le-haut.png"
@@ -13,7 +15,6 @@
 
   let query = $state("");
   let searchSubmitted = $state(false);
-  let bookDTOs = $state([]);
   // key = title | author |publishedDate
   let sortKey = $state(null); 
   let sortOrder = $state("asc");
@@ -24,7 +25,7 @@
     // Récupère les résultats de recherche bruts depuis Google Books
     const response = await searchBook(query);
     // Convertit chaque volume Google en DTO interne
-    bookDTOs = response.items?.map(googleVolumeToDTO) ?? [];
+    searchData.bookDTOs = response.items?.map(googleVolumeToDTO) ?? [];
 
     searchSubmitted = true;
   }
@@ -58,7 +59,7 @@
   }
 
   // On crée une copie du tableau avant de trier(important pour déclencher la réactivité de Svelte)
-  bookDTOs = [...bookDTOs].sort((a, b) => {
+  searchData.bookDTOs = [...searchData.bookDTOs].sort((a, b) => {
     // Récupère les deux valeurs à comparer
     let v1 = a[key] ?? "";
     let v2 = b[key] ?? "";
@@ -85,8 +86,8 @@
   <Toaster />
   <SearchBar bind:value={query} {handleSearch} />
 
-  {#if bookDTOs.length > 0}
-    <h1>{bookDTOs.length} résultats pour : "{query}"</h1>
+  {#if searchData.bookDTOs.length > 0}
+    <h1>{searchData.bookDTOs.length} résultats pour : "{query}"</h1>
 
     <div class="table-container">
       <table class="table table-striped table-hover">
@@ -155,7 +156,7 @@
         </thead>
 
         <tbody>
-          {#each bookDTOs as result}
+          {#each searchData.bookDTOs as result}
             <tr>
               <td>
                 {#if result.coverUrl}
@@ -210,7 +211,7 @@
         </tbody>
       </table>
     </div>
-  {:else if bookDTOs.length === 0}
+  {:else if searchData.bookDTOs.length === 0}
     {#if searchSubmitted}
       <h1>0 résultats pour : "{query}"</h1>
     {/if}
