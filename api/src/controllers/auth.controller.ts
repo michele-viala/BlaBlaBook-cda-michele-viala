@@ -7,8 +7,15 @@ import {
   saveRefreshToken,
   setTokensInCookies,
 } from "../lib/tokens.ts";
-import { BadRequestError, ConflictError, UnauthorizedError } from "../lib/error.ts";
-import { registerUserSchema, loginUserSchema } from "../../../shared/schemas/auth_schemas.ts";
+import {
+  BadRequestError,
+  ConflictError,
+  UnauthorizedError,
+} from "../lib/error.ts";
+import {
+  registerUserSchema,
+  loginUserSchema,
+} from "../../../shared/schemas/auth_schemas.ts";
 
 export async function registerUser(req: Request, res: Response) {
   //Valider les input avec le schema zod
@@ -26,16 +33,12 @@ export async function registerUser(req: Request, res: Response) {
     );
   }
 
-
   // Vérification que l'utilisateur n'existe pas déjà
   /* SQL :
   SELECT * FROM "User" WHERE email = $1 LIMIT 1, [email] */
   const existingUser = await prisma.user.findFirst({
     where: {
-      OR: [
-        { email },
-        { username },
-      ],
+      OR: [{ email }, { username }],
     },
   });
 
@@ -64,8 +67,7 @@ export async function registerUser(req: Request, res: Response) {
   });
 
   //Générer les tokens
-  const { accessToken, refreshToken } =
-    generateAuthentificationTokens(newUser);
+  const { accessToken, refreshToken } = generateAuthentificationTokens(newUser);
   await saveRefreshToken(newUser, refreshToken);
 
   // Réponse
@@ -80,20 +82,18 @@ export async function registerUser(req: Request, res: Response) {
       refreshToken,
     },
   });
-
 }
 
 export async function loginUser(req: Request, res: Response) {
   //Valider les input avec le schema zod
   //zod est utile pour éviter les injections malveillantes
 
-  const { email, password } = await loginUserSchema.parseAsync(req.body)
+  const { email, password } = await loginUserSchema.parseAsync(req.body);
 
   //Récupérer l'utilisateur
   /* SQL :
   SELECT* FROM "User" WHERE "email" = $1 LIMIT 1, [email]*/
   const user = await prisma.user.findFirst({ where: { email } });
-
 
   //Vérifier que le l'utilisateur existe
   if (!user) {
@@ -121,7 +121,6 @@ export async function loginUser(req: Request, res: Response) {
   //Envoyer la réponse
   setTokensInCookies(res, accessToken, refreshToken);
   res.json({ accessToken, refreshToken, user: userData });
-
 }
 
 export async function logoutUser(req: Request, res: Response) {

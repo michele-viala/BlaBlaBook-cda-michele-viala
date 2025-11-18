@@ -16,6 +16,7 @@ export async function getBookById(req: Request, res: Response) {
   const book = await prisma.book.findUnique({
     where: { id: parseInt(bookId) },
     include: {
+      users: true,
       authors: { include: { author: true } },
       publisher: true,
       themes: { include: { theme: true } },
@@ -37,6 +38,7 @@ export async function getUserLibrary(req: Request, res: Response) {
     include: {
       book: {
         include: {
+          users: true,
           authors: { include: { author: true } },
           publisher: true,
           themes: { include: { theme: true } },
@@ -87,4 +89,25 @@ export async function removeBookToLibrary(req: Request, res: Response) {
   });
 
   res.status(204).end();
+}
+
+export async function updateBook(req: Request, res: Response) {
+  const userId = req.userId;
+  const updatedBook = req.body;
+
+  console.log(userId, updatedBook.statuses[0].status);
+
+  const result = await prisma.usersToBooks.update({
+    where: {
+      bookId_userId: {
+        bookId: updatedBook.id,
+        userId: userId,
+      },
+    },
+    data: {
+      status: updatedBook.statuses[0].status,
+    },
+  });
+
+  res.json(result);
 }

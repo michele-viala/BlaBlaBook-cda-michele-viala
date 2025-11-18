@@ -9,9 +9,16 @@
   import { searchData } from "../lib/store/search_data.svelte"
 
 
+  import {ChevronUp, ChevronDown, ChevronsUpDown} from "@lucide/svelte";
+  import arrowUp from "../assets/fleche-vers-le-haut.png"
+  import arrowDown from "../assets/fleche-vers-le-bas.png"
+
   let query = $state("");
   let searchSubmitted = $state(false);
-  
+  // key = title | author |publishedDate
+  let sortKey = $state(null); 
+  let sortOrder = $state("asc");
+
   async function handleSearch(event: SubmitEvent) {
     event.preventDefault();
 
@@ -42,6 +49,37 @@
     }
   }
 
+  function sortResults(key: string) {
+  // → On inverse l'ordre du tri en cliquant sur la même colonne(asc <-> desc)
+  if (sortKey === key) {
+    sortOrder = sortOrder === "asc" ? "desc" : "asc";
+  } else {
+    sortKey = key;
+    sortOrder = "asc";
+  }
+
+  // On crée une copie du tableau avant de trier(important pour déclencher la réactivité de Svelte)
+  searchData.bookDTOs = [...searchData.bookDTOs].sort((a, b) => {
+    // Récupère les deux valeurs à comparer
+    let v1 = a[key] ?? "";
+    let v2 = b[key] ?? "";
+
+    // Si la valeur est un tableau (ex : auteurs), on le convertit en string
+    // pour pouvoir comparer facilement (ex: ["A", "B"] → "A, B")
+    if (Array.isArray(v1)) v1 = v1.join(", ");
+    if (Array.isArray(v2)) v2 = v2.join(", ");
+
+    // L'ordre dépend du sortOrder :
+    // - asc : v1 < v2 → -1
+    // - desc : v1 < v2 → +1 (inverse)
+    if (v1 < v2) return sortOrder === "asc" ? -1 : 1;
+    if (v1 > v2) return sortOrder === "asc" ? 1 : -1;
+
+    // Les deux valeurs sont identiques → ordre égal
+    return 0;
+  });
+}
+
 </script>
 
 <main>
@@ -56,9 +94,63 @@
         <thead>
           <tr>
             <th>Couverture</th>
-            <th>Titre</th>
-            <th>Auteur(s)</th>
-            <th>Parution</th>
+
+            <th>
+              <div class="th-content">
+                <span class="th-text">Titre</span>
+                <div class="sort-buttons">
+                  {#if sortKey === "title"}
+                    {#if sortOrder === "asc"}
+                      <ChevronUp color="#185250" class="sort-icon active" onclick={() => sortResults("title")}/>
+                    {:else}
+                      <ChevronDown color="#185250" class="sort-icon active" onclick={() => sortResults("title")}/>
+                    {/if}
+                    {:else}
+                    <div class="sort-buttons">
+                      <ChevronsUpDown color="#185250" class="sort-icon" onclick={() => sortResults("title")} />
+                    </div>
+                  {/if}
+                </div>
+              </div>
+            </th>
+
+            <th>
+              <div class="th-content">
+                <span class="th-text">Auteurs</span>
+                <div class="sort-buttons">
+                  {#if sortKey === "authors"}
+                    {#if sortOrder === "asc"}
+                      <ChevronUp color="#185250" class="sort-icon active"  onclick={() => sortResults("authors")}/>
+                    {:else}
+                      <ChevronDown color="#185250" class="sort-icon active" onclick={() => sortResults("authors")}/>
+                    {/if}
+                    {:else}
+                    <div class="sort-buttons">
+                      <ChevronsUpDown color="#185250" class="sort-icon" onclick={() => sortResults("authors")} />
+                    </div>
+                  {/if}
+                </div>
+              </div>
+            </th>
+
+            <th>
+              <div class="th-content">
+                <span class="th-text">Parution</span>
+                <div class="sort-buttons">
+                  {#if sortKey === "publishedDate"}
+                    {#if sortOrder === "asc"}
+                      <ChevronUp color="#185250" class="sort-icon active" onclick={() => sortResults("publishedDate")}/>
+                    {:else}
+                      <ChevronDown color="#185250" class="sort-icon active" onclick={() => sortResults("publishedDate")}/>
+                    {/if}
+                    {:else}
+                    <div class="sort-buttons">
+                      <ChevronsUpDown color="#185250" class="sort-icon" onclick={() => sortResults("publishedDate")} />
+                    </div>
+                  {/if}
+                </div>
+              </div>
+            </th>
             <th>Ajouter</th>
           </tr>
         </thead>
@@ -228,6 +320,23 @@
     color: red;
   }
 
+  .th-content {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.sort-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.sort-icon {
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
   .clickable {
     cursor: pointer;
     transition: font-size 0.2s ease;
