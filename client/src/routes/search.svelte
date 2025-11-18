@@ -6,6 +6,8 @@
   import { addBookToLibrary } from "../lib/api/requester";
   import { googleVolumeToDTO } from "../lib/mappers/mappers";
   import { Toaster, toast } from "svelte-sonner";
+
+  import {ChevronUp, ChevronDown, ChevronsUpDown} from "@lucide/svelte";
   import arrowUp from "../assets/fleche-vers-le-haut.png"
   import arrowDown from "../assets/fleche-vers-le-bas.png"
 
@@ -46,7 +48,7 @@
     }
   }
 
-  function sortResults(key: string, order : "asc" | "desc") {
+  function sortResults(key: string) {
   // → On inverse l'ordre du tri en cliquant sur la même colonne(asc <-> desc)
   if (sortKey === key) {
     sortOrder = sortOrder === "asc" ? "desc" : "asc";
@@ -94,16 +96,22 @@
         <thead>
           <tr>
             <th>Couverture</th>
+
             <th>
               <div class="th-content">
                 <span class="th-text">Titre</span>
                 <div class="sort-buttons">
-                  <button class="sort-button" onclick={() => sortResults("title", "asc")}>
-                    <img src={arrowUp} alt="Trier ascendant" class="sort-icon" />
-                  </button>
-                  <button class="sort-button" onclick={() => sortResults("title", "desc")}>
-                    <img src={arrowDown} alt="Trier descendant" class="sort-icon" />
-                  </button>
+                  {#if sortKey === "title"}
+                    {#if sortOrder === "asc"}
+                      <ChevronUp class="sort-icon active" onclick={() => sortResults("title")}/>
+                    {:else}
+                      <ChevronDown class="sort-icon active" onclick={() => sortResults("title")}/>
+                    {/if}
+                    {:else}
+                    <div class="sort-buttons">
+                      <ChevronsUpDown class="sort-icon" onclick={() => sortResults("title")} />
+                    </div>
+                  {/if}
                 </div>
               </div>
             </th>
@@ -112,12 +120,17 @@
               <div class="th-content">
                 <span class="th-text">Auteurs</span>
                 <div class="sort-buttons">
-                  <button class="sort-button" onclick={() => sortResults("authors", "asc")}>
-                    <img src={arrowUp} alt="Trier ascendant" class="sort-icon" />
-                  </button>
-                  <button class="sort-button" onclick={() => sortResults("authors", "desc")}>
-                    <img src={arrowDown} alt="Trier descendant" class="sort-icon" />
-                  </button>
+                  {#if sortKey === "authors"}
+                    {#if sortOrder === "asc"}
+                      <ChevronUp class="sort-icon active" onclick={() => sortResults("authors")}/>
+                    {:else}
+                      <ChevronDown class="sort-icon active" onclick={() => sortResults("authors")}/>
+                    {/if}
+                    {:else}
+                    <div class="sort-buttons">
+                      <ChevronsUpDown class="sort-icon" onclick={() => sortResults("authors")} />
+                    </div>
+                  {/if}
                 </div>
               </div>
             </th>
@@ -126,12 +139,17 @@
               <div class="th-content">
                 <span class="th-text">Parution</span>
                 <div class="sort-buttons">
-                  <button class="sort-button" onclick={() => sortResults("publishedDate", "asc")}>
-                    <img src={arrowUp} alt="Trier ascendant" class="sort-icon" />
-                  </button>
-                  <button class="sort-button" onclick={() => sortResults("publishedDate", "desc")}>
-                    <img src={arrowDown} alt="Trier descendant" class="sort-icon" />
-                  </button>
+                  {#if sortKey === "publishedDate"}
+                    {#if sortOrder === "asc"}
+                      <ChevronUp class="sort-icon active" onclick={() => sortResults("publishedDate")}/>
+                    {:else}
+                      <ChevronDown class="sort-icon active" onclick={() => sortResults("publishedDate")}/>
+                    {/if}
+                    {:else}
+                    <div class="sort-buttons">
+                      <ChevronsUpDown class="sort-icon" onclick={() => sortResults("publishedDate")} />
+                    </div>
+                  {/if}
                 </div>
               </div>
             </th>
@@ -299,42 +317,22 @@
     font-size: 1rem;
     color: red;
   }
+
   .th-content {
   display: flex;
-  align-items: center; /* centre verticalement le texte et les boutons */
-  gap: 0.2rem; /* petit espace entre texte et boutons */
-  }
+  align-items: center;
+  gap: 0.3rem;
+}
 
-  .th-text {
-    white-space: nowrap; /* empêche le texte de sauter à la ligne */
-  }
+.sort-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
 
-  .sort-buttons {
-    display: flex;
-    flex-direction: column; /* boutons empilés verticalement */
-    gap: 0; /* aucun espace entre les flèches */
-    margin-left: 0.2rem;
-  }
-
-  .sort-button {
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 0; 
-    width: 18px; /* taille compacte */
-    height: 16px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .sort-button:hover {
-    filter: brightness(0.7);
-  }
-
-  .sort-icon {
-    width: 12px; /* plus petit que le bouton */
-    height: 12px;
-    display: block;
-  }
+.sort-icon {
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
 </style>
