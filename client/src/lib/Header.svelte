@@ -26,7 +26,7 @@
 </script>
 
 <main>
-  <a href="/home">
+  <a href="/">
     <div class="left-container">
       <div class="logo-container">
         <img
