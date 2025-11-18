@@ -260,5 +260,6 @@
     position: absolute;
     top: 20px;
     left: 25px;
+    z-index: 1;
   }
 </style>
