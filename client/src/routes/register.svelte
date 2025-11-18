@@ -57,7 +57,7 @@
       authStore.user.username = apiResult.user.username;
       authStore.user.email = apiResult.user.email;
       authStore.user.role = apiResult.user.role;
-      window.location.href = "/home";
+      window.location.href = "/";
     } else {
       errorMessage = apiResult.message || "Erreur lors de l'inscription.";
     }
@@ -71,7 +71,7 @@
     <Loader />
   {:else}
     <form
-      action="/home"
+      action="/"
       method="POST"
       onsubmit={submitNewUser}
     >
