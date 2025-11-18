@@ -58,6 +58,7 @@
     <a
       href="/search"
       use:isActiveLink={{ className: "custom-class" }}
+      onclick={() => (isSidebarOpen = !isSidebarOpen)}
       >Recherche
     </a>
 
@@ -65,6 +66,7 @@
       <a
         href="/library"
         use:isActiveLink={{ className: "custom-class" }}
+        onclick={() => (isSidebarOpen = !isSidebarOpen)}
         >Bibliothèque
       </a>
 
