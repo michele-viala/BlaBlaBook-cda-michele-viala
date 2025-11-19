@@ -194,6 +194,8 @@
       justify-content: space-between;
       align-items: center;
       padding: 0;
+      box-shadow: none;
+      background-color: transparent;
     }
 
     .btn-burger {
