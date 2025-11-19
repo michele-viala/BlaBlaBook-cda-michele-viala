@@ -30,20 +30,13 @@
   <a href="/">
     <div class="left-container">
       <div class="logo-container">
-        <img
-          src={logo}
-          alt=""
-          class="logo"
-        />
+        <img src={logo} alt="" class="logo" />
       </div>
       <h1>BlaBlaBook</h1>
     </div>
   </a>
 
-  <button
-    class="btn-burger"
-    onclick={() => (isSidebarOpen = !isSidebarOpen)}
-  >
+  <button class="btn-burger" onclick={() => (isSidebarOpen = !isSidebarOpen)}>
     <Menu />
   </button>
 
@@ -79,15 +72,11 @@
     {/if}
 
     {#if !authStore.isAuthenticated}
-      <a
-        href="/login"
-        use:isActiveLink={{ className: "custom-class" }}
+      <a href="/login" use:isActiveLink={{ className: "custom-class" }}
         >Connexion
       </a>
 
-      <a
-        href="/register"
-        use:isActiveLink={{ className: "custom-class" }}
+      <a href="/register" use:isActiveLink={{ className: "custom-class" }}
         >Inscription
       </a>
     {/if}
@@ -185,6 +174,11 @@
 
   /* Desktop */
   @media (min-width: 768px) {
+    .hidden {
+      visibility: visible;
+      right: 0;
+      pointer-events: auto;
+    }
     nav {
       height: fit-content;
       width: fit-content;
