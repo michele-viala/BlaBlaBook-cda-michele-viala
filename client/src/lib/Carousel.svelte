@@ -30,7 +30,7 @@
       pauseOnFocus: true,
       speed: 3000, // vitesse d’animation
       gap: "5rem",
-      heightRatio: 0.6,
+      heightRatio: 0.4,
 
       breakpoints: {
     1024: {
@@ -39,7 +39,7 @@
     },
     768: {
       perPage: 1,
-      heightRatio: 0.8,
+      heightRatio: 1,
     }
   }
     }}
