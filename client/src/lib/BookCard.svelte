@@ -31,7 +31,7 @@
   }
 </script>
 
-<main>
+<div class="book-card">
   <a href={`/book/${book.id}`}>
     <div class="cover-container">
       {#if book.coverUrl}
@@ -55,7 +55,7 @@
       </button>
     </div>
   </a>
-</main>
+</div>
 
 {#if showModal}
   <ConfirmModal
@@ -67,8 +67,9 @@
 {/if}
 
 <style>
-main {
-  width: 300px;
+.book-card {
+  width: 100%;
+  max-width: 300px;
   height: 460px;          /* hauteur identique pour toutes les cartes */
   border-radius: 4px;
   cursor: pointer;
@@ -80,7 +81,7 @@ main {
   flex-direction: column;
 }
 
-main:hover {
+.book-card:hover {
   scale: 1.0125;
   box-shadow: 0 15px 30px hsla(0, 0%, 0%, 0.125);
 }
