@@ -1,19 +1,19 @@
 <script lang="ts">
   import SearchBar from "../lib/SearchBar.svelte";
   import placeholderCover from "../assets/book_covers/placeholder.png";
-  import { Plus } from "@lucide/svelte";
   import { searchBook, getGoogleVolume } from "../lib/google_api/requester";
   import { addBookToLibrary } from "../lib/api/requester";
   import { googleVolumeToDTO } from "../lib/mappers/mappers";
   import { Toaster, toast } from "svelte-sonner";
   import { searchData } from "../lib/store/search_data.svelte";
 
-  import { ChevronUp, ChevronDown, ChevronsUpDown } from "@lucide/svelte";
+  import { ChevronUp, ChevronDown } from "@lucide/svelte";
 
   let query = $state("");
   let searchSubmitted = $state(false);
-  // key = title | author |publishedDate
-  let sortKey = $state(null);
+  // key = title | author | publishedDate
+  // let sortKey = $state(null);
+  let sortKey = $state("title");
   let sortOrder = $state("asc");
 
   async function handleSearch(event: SubmitEvent) {
@@ -47,14 +47,6 @@
   }
 
   function sortResults(key: string) {
-    // → On inverse l'ordre du tri en cliquant sur la même colonne(asc <-> desc)
-    if (sortKey === key) {
-      sortOrder = sortOrder === "asc" ? "desc" : "asc";
-    } else {
-      sortKey = key;
-      sortOrder = "asc";
-    }
-
     // On crée une copie du tableau avant de trier(important pour déclencher la réactivité de Svelte)
     searchData.bookDTOs = [...searchData.bookDTOs].sort((a, b) => {
       // Récupère les deux valeurs à comparer
@@ -80,294 +72,237 @@
 
 <main>
   <Toaster />
-  <SearchBar
-    bind:value={query}
-    {handleSearch}
-  />
+
+  <div class="search-container">
+    <SearchBar
+      bind:value={query}
+      {handleSearch}
+    />
+
+    {#if searchSubmitted}
+      <div class="sort-container">
+        <select
+          name="sort"
+          bind:value={sortKey}
+          onchange={() => sortResults(sortKey)}
+        >
+          <option
+            value="title"
+            selected>Titre</option
+          >
+          <option value="authors">Auteur</option>
+          <option value="pusblishedDate">Publié en</option>
+        </select>
+
+        <button
+          onclick={() => {
+            sortOrder === "asc" ? (sortOrder = "desc") : (sortOrder = "asc");
+            sortResults(sortKey);
+          }}
+        >
+          {#if sortOrder === "asc"}
+            <ChevronDown color="var(--orange)" />
+          {:else}
+            <ChevronUp color="var(--orange)" />
+          {/if}
+        </button>
+      </div>
+    {/if}
+  </div>
 
   {#if searchData.bookDTOs.length > 0}
-    <h1>{searchData.bookDTOs.length} résultats pour : "{query}"</h1>
+    <h2 class="results-number">
+      {searchData.bookDTOs.length} résultats pour : "{query}"
+    </h2>
 
-    <div class="table-container">
-      <table class="table table-striped table-hover">
-        <thead>
-          <tr>
-            <th>Couverture</th>
+    {#each searchData.bookDTOs as result}
+      <div class="search-result">
+        <div class="img-container">
+          {#if result.coverUrl}
+            <img
+              src={result.coverUrl}
+              alt=""
+            />
+          {:else}
+            <img
+              src={placeholderCover}
+              alt="Couverture manquante"
+            />
+          {/if}
+        </div>
 
-            <th>
-              <div class="th-content">
-                <span class="th-text">Titre</span>
-                <div class="sort-buttons">
-                  {#if sortKey === "title"}
-                    {#if sortOrder === "asc"}
-                      <ChevronUp
-                        color="#185250"
-                        class="sort-icon active"
-                        onclick={() => sortResults("title")}
-                      />
-                    {:else}
-                      <ChevronDown
-                        color="#185250"
-                        class="sort-icon active"
-                        onclick={() => sortResults("title")}
-                      />
-                    {/if}
-                  {:else}
-                    <div class="sort-buttons">
-                      <ChevronsUpDown
-                        color="#185250"
-                        class="sort-icon"
-                        onclick={() => sortResults("title")}
-                      />
-                    </div>
-                  {/if}
-                </div>
-              </div>
-            </th>
+        <div class="result-body">
+          <div class="info-container">
+            <h3>{result.title}</h3>
 
-            <th>
-              <div class="th-content">
-                <span class="th-text">Auteurs</span>
-                <div class="sort-buttons">
-                  {#if sortKey === "authors"}
-                    {#if sortOrder === "asc"}
-                      <ChevronUp
-                        color="#185250"
-                        class="sort-icon active"
-                        onclick={() => sortResults("authors")}
-                      />
-                    {:else}
-                      <ChevronDown
-                        color="#185250"
-                        class="sort-icon active"
-                        onclick={() => sortResults("authors")}
-                      />
-                    {/if}
-                  {:else}
-                    <div class="sort-buttons">
-                      <ChevronsUpDown
-                        color="#185250"
-                        class="sort-icon"
-                        onclick={() => sortResults("authors")}
-                      />
-                    </div>
-                  {/if}
-                </div>
-              </div>
-            </th>
+            <h5>
+              <span class="light">de</span>
+              {result.authors.join(", ")}
+            </h5>
 
-            <th>
-              <div class="th-content">
-                <span class="th-text">Parution</span>
-                <div class="sort-buttons">
-                  {#if sortKey === "publishedDate"}
-                    {#if sortOrder === "asc"}
-                      <ChevronUp
-                        color="#185250"
-                        class="sort-icon active"
-                        onclick={() => sortResults("publishedDate")}
-                      />
-                    {:else}
-                      <ChevronDown
-                        color="#185250"
-                        class="sort-icon active"
-                        onclick={() => sortResults("publishedDate")}
-                      />
-                    {/if}
-                  {:else}
-                    <div class="sort-buttons">
-                      <ChevronsUpDown
-                        color="#185250"
-                        class="sort-icon"
-                        onclick={() => sortResults("publishedDate")}
-                      />
-                    </div>
-                  {/if}
-                </div>
-              </div>
-            </th>
-            <th>Ajouter</th>
-          </tr>
-        </thead>
+            <h5>
+              <span class="light">publié en</span>
+              {new Date(result.publishedDate).getFullYear()}
+            </h5>
+          </div>
 
-        <tbody>
-          {#each searchData.bookDTOs as result}
-            <tr>
-              <td>
-                {#if result.coverUrl}
-                  <img
-                    src={result.coverUrl}
-                    width="60"
-                    height="90"
-                    alt="Couverture : {result.title}"
-                  />
-                {:else}
-                  <img
-                    src={placeholderCover}
-                    width="60"
-                    height="90"
-                    alt="Couverture manquante"
-                  />
-                {/if}
-              </td>
-
-              <td>
-                <a
-                  class="clickable"
-                  href="/toto/{result.selfLink.split('/').pop()}"
-                  style="cursor: pointer;"
-                >
-                  {result.title}
-                </a>
-              </td>
-
-              <td>
-                {#if result.authors}
-                  {result.authors.join(", ")}
-                {:else}
-                  -
-                {/if}
-              </td>
-
-              <td>{result.publishedDate}</td>
-
-              <td>
-                <button
-                  class="add-button"
-                  onclick={() => {
-                    importGoogleBook(result.selfLink);
-                  }}
-                >
-                  <Plus />
-                </button>
-              </td>
-            </tr>
-          {/each}
-        </tbody>
-      </table>
-    </div>
+          <button
+            class="add-btn"
+            onclick={() => {
+              importGoogleBook(result.selfLink);
+            }}>Ajouter</button
+          >
+        </div>
+      </div>
+    {/each}
   {:else if searchData.bookDTOs.length === 0}
     {#if searchSubmitted}
-      <h1>0 résultats pour : "{query}"</h1>
+      <h2>0 résultats pour : "{query}"</h2>
     {/if}
   {/if}
 </main>
 
 <style>
   main {
-    padding: 4rem;
+    padding: 1rem;
     width: 100%;
 
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 2rem;
   }
 
-  .table-container {
-    width: 80%;
-    padding: 0 2rem;
+  .search-container {
+    width: 100%;
 
     display: flex;
-    justify-content: center;
+    justify-content: space-evenly;
     align-items: center;
-    gap: 2rem;
-    flex-wrap: wrap;
+
+    .sort-container {
+      padding: 0.33rem 1rem;
+      border-radius: 40px;
+      background-color: var(--transparent-yellow);
+      border: 2px solid var(--orange);
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+
+      select,
+      ::picker(select) {
+        appearance: base-select;
+      }
+
+      select {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+
+        border: none;
+        background-color: transparent;
+        color: var(--orange);
+        font-weight: 600;
+      }
+
+      select:hover {
+        cursor: pointer;
+      }
+
+      select::picker-icon {
+        color: var(--dark-green);
+        font-size: 0.75rem;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      ::picker(select) {
+        border: none;
+        border-radius: 10px;
+        color: var(--dark-green);
+        font-weight: 600;
+        box-shadow: 0 0 20px hsla(0, 0%, 0%, 0.2);
+      }
+
+      option {
+        padding: 0.5rem 1rem;
+        display: flex;
+        justify-content: flex-start;
+      }
+
+      option:hover {
+        cursor: pointer;
+      }
+
+      option::checkmark {
+        order: 1;
+        margin-left: auto;
+        content: "";
+      }
+    }
   }
 
-  /* Style général de la table */
-  .table {
+  .results-number {
+    margin: 2rem 0;
+  }
+
+  .search-result {
     width: 100%;
-    border-collapse: collapse;
-    font-size: 0.95rem;
-    color: #212529;
+    padding: 1rem 0;
+    border-top: 1px solid gray;
+
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1rem;
+
+    color: var(--dark-green);
+
+    .img-container {
+      max-width: 75px;
+
+      img {
+        border-radius: 2px;
+      }
+    }
+
+    .result-body {
+      height: 100%;
+      width: 100%;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: start;
+
+      .add-btn {
+        align-self: flex-end;
+        font-weight: 600;
+
+        background-color: var(--dark-green);
+        color: var(--yellow);
+        padding: 0.5rem 1rem;
+
+        border-radius: 20px;
+      }
+    }
   }
 
-  /* Bordures et espacements */
-  .table th,
-  .table td {
-    padding: 0.75rem;
-    vertical-align: middle;
-    text-align: left;
-  }
-
-  /* En-tête */
-  .table thead th {
-    border-bottom: 1px solid var(--dark-green);
-    font-weight: 600;
-    color: #495057;
-  }
-
-  /* Centre l'image dans sa cellule */
-  .table td:first-child {
-    text-align: center; /* Centre horizontalement */
-    vertical-align: middle; /* Centre verticalement */
-  }
-
-  .table td:first-child img {
-    display: block; /* Supprime l’espace blanc sous l’image */
-    margin: 0 auto; /* Centre l’image dans la cellule */
-  }
-
-  .table-hover tbody tr {
+  .light {
     font-weight: 500;
   }
 
-  /* Effet au survol */
-  .table-hover tbody tr:hover {
-    background-color: var(--transparent-yellow);
-    transition: 150ms;
-  }
+  @media (min-width: 768px) {
+    .search-result {
+      max-width: 40vw;
+    }
 
-  /* Coins arrondis et ombre douce */
-  .table-container {
-    overflow: hidden;
-    background: #fff;
-  }
-
-  /* Couverture (image) */
-  .table img {
-    border-radius: 2px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-  }
-
-  .add-button {
-    height: 36px;
-    width: 36px;
-
-    border-radius: 100%;
-    padding: 5px;
-    transition: 150ms;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
-  .add-button:hover {
-    background-color: var(--dark-green);
-    color: var(--yellow);
-  }
-
-  .th-content {
-    display: flex;
-    align-items: center;
-    gap: 0.3rem;
-  }
-
-  .sort-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .clickable {
-    cursor: pointer;
-    transition: font-size 0.2s ease;
-  }
-
-  .clickable:hover {
-    font-size: 1.1em;
+    .search-container {
+      justify-content: center;
+      gap: 2rem;
+    }
   }
 </style>
