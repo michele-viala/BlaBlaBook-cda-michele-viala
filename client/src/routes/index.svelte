@@ -24,21 +24,20 @@
       dernières lectures !
     </h4>
   </div>
-
-  <Carousel />
+  <div class="carousel-wrapper">
+    <Carousel />
+  </div>
 </main>
 
 <style>
   main {
-    height: 100%;
+    height: 100vh;
     width: 100%;
     padding: 3rem;
 
-    overflow: hidden;
-
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
     align-items: center;
     gap: 4rem;
   }
@@ -59,5 +58,10 @@
   .headings h4 {
     padding: 3rem;
     font-size: large;
+  }
+
+  .carousel-wrapper {
+    width: 100%;
+    flex-shrink: 0; /* empêche le carrousel d'être écrasé */
   }
 </style>

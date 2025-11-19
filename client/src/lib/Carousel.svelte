@@ -29,8 +29,19 @@
       pauseOnHover: true,
       pauseOnFocus: true,
       speed: 3000, // vitesse d’animation
-      gap: "1rem",
-      height: "600px",
+      gap: "5rem",
+      heightRatio: 0.6,
+
+      breakpoints: {
+    1024: {
+      perPage: 2,
+      heightRatio: 0.7,
+    },
+    768: {
+      perPage: 1,
+      heightRatio: 0.8,
+    }
+  }
     }}
   >
     {#each covers as cover}
@@ -43,14 +54,17 @@
 
 <style>
   .carousel-center {
+    width: 100%;
     max-width: 1500px;   /* ou la largeur que tu veux */
     margin: 0 auto; /* centre horizontalement */
+    height: auto;
   }
 
   img {
-    width: 82%;
-    height: auto;
+    width: 100%;
+    height: 100%;
     object-fit: contain;
     border-radius: 10px;
   }
+  
 </style>
