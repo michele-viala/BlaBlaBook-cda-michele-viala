@@ -1,11 +1,13 @@
 <script lang="ts">
+  import logo from "../assets/logo.png";
+  import { Menu, X } from "@lucide/svelte";
   import { authStore } from "./store/auth_store.svelte";
   import { logout } from "./api/requester";
-  import logo from "../assets/logo.png";
   import { isActiveLink } from "sv-router";
   import ConfirmModal from "./ConfirmModal.svelte";
 
   let showModal = $state(false);
+  let isSidebarOpen = $state(false);
 
   function openModal(event: MouseEvent) {
     event.preventDefault();
@@ -38,10 +40,25 @@
     </div>
   </a>
 
-  <nav>
+  <button
+    class="btn-burger"
+    onclick={() => (isSidebarOpen = !isSidebarOpen)}
+  >
+    <Menu />
+  </button>
+
+  <nav class={isSidebarOpen ? "" : "hidden"}>
+    <button
+      class="btn-close-sidebar"
+      onclick={() => (isSidebarOpen = !isSidebarOpen)}
+    >
+      <X color="#f9eca6" />
+    </button>
+
     <a
       href="/search"
       use:isActiveLink={{ className: "custom-class" }}
+      onclick={() => (isSidebarOpen = !isSidebarOpen)}
       >Recherche
     </a>
 
@@ -49,6 +66,7 @@
       <a
         href="/library"
         use:isActiveLink={{ className: "custom-class" }}
+        onclick={() => (isSidebarOpen = !isSidebarOpen)}
         >Bibliothèque
       </a>
 
@@ -100,38 +118,92 @@
     justify-content: center;
     align-items: center;
     gap: 1rem;
-  }
 
-  .logo-container {
-    width: 42px;
-    height: 42px;
-    overflow: hidden;
+    .logo-container {
+      width: 42px;
+      height: 42px;
+      overflow: hidden;
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
 
-  h1 {
-    font-size: 1.75rem;
-    color: var(--yellow);
+    h1 {
+      font-size: 1.75rem;
+      color: var(--yellow);
+    }
   }
 
   nav {
+    height: 100vh;
+    width: 200px;
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    padding: 1rem 1.5rem;
+
     display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 2rem;
+    flex-direction: column;
+    justify-content: start;
+    align-items: start;
+    gap: 1rem;
+
+    box-shadow: -10px 0 500px hsla(0, 0%, 0%, 0.75);
+
+    background-color: var(--dark-green);
+
+    transition: 200ms;
+
+    a {
+      color: var(--yellow);
+      font-size: 1.125rem;
+      font-weight: 700;
+      transition: 150ms;
+    }
+
+    a:hover {
+      color: var(--orange);
+    }
+
+    .btn-close-sidebar {
+      align-self: flex-end;
+    }
   }
 
-  a {
+  .hidden {
+    right: -200px;
+    box-shadow: none;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .btn-burger {
     color: var(--yellow);
-    font-size: 1.125rem;
-    font-weight: 700;
-    transition: 150ms;
   }
 
-  a:hover {
-    color: var(--orange);
+  /* Desktop */
+  @media (min-width: 768px) {
+    nav {
+      height: fit-content;
+      width: fit-content;
+      position: static;
+
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0;
+      box-shadow: none;
+      background-color: transparent;
+    }
+
+    .btn-burger {
+      display: none;
+    }
+
+    .btn-close-sidebar {
+      display: none;
+    }
   }
 </style>
