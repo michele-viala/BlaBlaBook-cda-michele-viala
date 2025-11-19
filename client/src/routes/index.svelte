@@ -54,7 +54,7 @@
     }
   }
   .headings h4 {
-    padding: 3rem;
+    padding: 1rem;
     font-size: large;
   }
 
