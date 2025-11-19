@@ -1,6 +1,6 @@
 <script lang="ts">
   import { Splide, SplideSlide } from "@splidejs/svelte-splide";
-  import '@splidejs/svelte-splide/css';
+  import "@splidejs/svelte-splide/css";
   import cover1984 from "../assets/book_covers/1984.jpg";
   import coverMonteCristo from "../assets/book_covers/monte_cristo.jpg";
   import coverTheShining from "../assets/book_covers/the_shining.jpg";
@@ -18,25 +18,37 @@
   ];
 </script>
 
-
-<Splide aria-label="My Favorite Images"
-options={{
+<div class="carousel-center">
+  <Splide
+    aria-label="My Favorite Images"
+    options={{
       type: "loop",
       perPage: 3,
+      autoplay: true,
+      interval: 5000, // temps entre slides (ms)
+      pauseOnHover: true,
+      pauseOnFocus: true,
+      speed: 3000, // vitesse d’animation
       gap: "1rem",
-      height: "600px", 
-    }}>
-  {#each covers as cover}
-    
-        <SplideSlide>
-          <img src={cover} alt="Couverture de livre" />
-        </SplideSlide>
-        {/each}
-      </Splide>
+      height: "600px",
+    }}
+  >
+    {#each covers as cover}
+      <SplideSlide>
+        <img src={cover} alt="Couverture de livre" />
+      </SplideSlide>
+    {/each}
+  </Splide>
+</div>
 
 <style>
-img {
-    width: 55%;
+  .carousel-center {
+    max-width: 1500px;   /* ou la largeur que tu veux */
+    margin: 0 auto; /* centre horizontalement */
+  }
+
+  img {
+    width: 82%;
     height: auto;
     object-fit: contain;
     border-radius: 10px;
