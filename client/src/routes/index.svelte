@@ -31,13 +31,11 @@
 
 <style>
   main {
-    height: 100vh;
-    width: 100%;
-    padding: 3rem;
+    padding: 2rem;
 
     display: flex;
     flex-direction: column;
-    justify-content: flex-start;
+    justify-content: center;
     align-items: center;
     gap: 4rem;
   }
@@ -61,7 +59,9 @@
   }
 
   .carousel-wrapper {
-    width: 100%;
-    flex-shrink: 0; /* empêche le carrousel d'être écrasé */
+    width: 75%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
   }
 </style>

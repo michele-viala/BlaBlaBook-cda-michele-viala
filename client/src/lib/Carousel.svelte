@@ -23,30 +23,38 @@
     aria-label="My Favorite Images"
     options={{
       type: "loop",
+      pagination: false,
+      arrows: false,
       perPage: 3,
+      perMove: 1,
       autoplay: true,
-      interval: 5000, // temps entre slides (ms)
+      interval: 3000, // temps entre slides (ms)
       pauseOnHover: true,
       pauseOnFocus: true,
-      speed: 3000, // vitesse d’animation
-      gap: "5rem",
-      heightRatio: 0.6,
+      speed: 2500, // vitesse d’animation
+      gap: "1rem",
+      heightRatio: 0.4,
 
       breakpoints: {
-    1024: {
-      perPage: 2,
-      heightRatio: 0.7,
-    },
-    768: {
-      perPage: 1,
-      heightRatio: 0.8,
-    }
-  }
+        1024: {
+          perPage: 2,
+          heightRatio: 0.8,
+        },
+        768: {
+          perPage: 1,
+          height: "0.5",
+        },
+      },
     }}
   >
     {#each covers as cover}
       <SplideSlide>
-        <img src={cover} alt="Couverture de livre" />
+        <div class="img-container">
+          <img
+            src={cover}
+            alt="Couverture de livre"
+          />
+        </div>
       </SplideSlide>
     {/each}
   </Splide>
@@ -55,16 +63,22 @@
 <style>
   .carousel-center {
     width: 100%;
-    max-width: 1500px;   /* ou la largeur que tu veux */
     margin: 0 auto; /* centre horizontalement */
     height: auto;
   }
 
-  img {
+  .img-container {
     width: 100%;
+    height: 90%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  img {
     height: 100%;
     object-fit: contain;
-    border-radius: 10px;
+    border-radius: 3px;
+    box-shadow: 0 10px 20px hsla(0, 0%, 0%, 0.2);
   }
-  
 </style>
