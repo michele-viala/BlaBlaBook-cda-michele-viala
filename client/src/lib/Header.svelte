@@ -175,6 +175,8 @@
   .hidden {
     right: -200px;
     box-shadow: none;
+    pointer-events: none;
+    visibility: hidden;
   }
 
   .btn-burger {
