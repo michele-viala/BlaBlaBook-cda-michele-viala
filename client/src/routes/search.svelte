@@ -144,10 +144,12 @@
               {/if}
             </h5>
 
-            <h5>
-              <span class="light">publié en</span>
-              {new Date(result.publishedDate).getFullYear()}
-            </h5>
+            {#if result.publishedDate}
+              <h5>
+                <span class="light">publié en</span>
+                {new Date(result.publishedDate).getFullYear()}
+              </h5>
+            {/if}
           </div>
 
           <button

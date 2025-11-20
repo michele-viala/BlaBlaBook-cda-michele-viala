@@ -93,6 +93,7 @@
     {/if}
   </nav>
 </main>
+
 {#if showModal}
   <ConfirmModal
     title="Êtes-vous sûr ?"
