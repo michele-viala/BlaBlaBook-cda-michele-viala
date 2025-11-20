@@ -21,5 +21,5 @@
     "erasableSyntaxOnly": true,       // Utiliser uniquement la syntaxe supportées par Node.js (pas d'enum, décorateurs...)
     "verbatimModuleSyntax": true,     // Avoir les imports de type via `import type`
   },
-  "include": ["./**/*", "src/types/shared/**/*"]
+  "include": ["./**/*"]
 }

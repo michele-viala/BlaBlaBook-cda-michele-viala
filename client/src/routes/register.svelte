@@ -1,7 +1,7 @@
 <script lang="ts">
   import Loader from "../lib/Loader.svelte";
   import { authStore } from "../lib/store/auth_store.svelte";
-  import { registerUserSchema } from "../../../shared/schemas/auth_schemas";
+  import { registerUserSchema } from "../schemas/auth_schemas";
   import { registerUser } from "../lib/api/requester";
   import type { User } from "../types/business";
   import { navigate } from "sv-router/generated";
@@ -58,8 +58,7 @@
       authStore.user.username = apiResult.user.username;
       authStore.user.email = apiResult.user.email;
       authStore.user.role = apiResult.user.role;
-
-      navigate("/");
+      window.location.href = "/";
     } else {
       errorMessage = apiResult.message || "Erreur lors de l'inscription.";
     }
