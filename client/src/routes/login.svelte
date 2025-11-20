@@ -3,6 +3,7 @@
   import { login } from "../lib/api/requester";
   import { loginUserSchema } from "../../../shared/schemas/auth_schemas";
   import Loader from "../lib/Loader.svelte";
+  import { navigate } from "sv-router/generated";
 
   const formData = $state({
     email: "",
@@ -45,7 +46,8 @@
       authStore.user.username = result.user.username;
       authStore.user.email = result.user.email;
       authStore.user.role = result.user.role;
-      window.location.href = "/";
+
+      navigate("/");
     } else {
       errorMessage = result.message || "Identifiants invalides.";
     }
