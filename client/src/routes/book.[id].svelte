@@ -6,7 +6,10 @@
   import { getBook, getUserInfo, updateBook } from "../lib/api/requester";
   import { apiBookToDTO } from "../lib/mappers/mappers";
   import { authStore } from "../lib/store/auth_store.svelte";
+  import { removeBookFromLibrary } from "../lib/api/requester";
   import Loader from "../lib/Loader.svelte";
+  import ConfirmModal from "../lib/ConfirmModal.svelte";
+  import { navigate } from "sv-router/generated";
 
   // Récupère les paramètres de l'URL
   const { id } = route.getParams("/book/:id");
@@ -16,7 +19,7 @@
   let book: ApiBookDTO = $state(null);
   let comments = $state([]);
   let bookStatus = $state(null);
-  // $inspect(book);
+  let showModal = $state(false);
 
   function getCurrentUserRating(): number | null {
     if (!book?.ratings) return null;
@@ -53,6 +56,29 @@
     let total = 0;
     book.ratings.forEach(entry => (total += entry.rating));
     return total / book.ratings.length;
+  }
+
+  async function handleConfirm() {
+    const result = await removeBookFromLibrary(book.id);
+
+    if (result.success) {
+      console.log(result.message);
+      navigate("/library");
+    } else {
+      console.error(result.message);
+    }
+
+    showModal = false;
+  }
+
+  function handleCancel() {
+    showModal = false;
+  }
+
+  function openModal(event: MouseEvent) {
+    event.preventDefault();
+    event.stopPropagation();
+    showModal = true;
   }
 
   onMount(async () => {
@@ -101,34 +127,53 @@
           alt=""
         />
       </div>
+
       <div class="infos-container">
         <div class="infos-headings">
           <h1 class="title">{book.title}</h1>
+
           <h2>
-            {book.authors?.join(", ")} - {book.publishDate.slice(0, 4)} - {book.publisherName}
+            de
+            <strong>{book.authors?.join(", ")}</strong>
           </h2>
-          <!-- TODO: Traduire les themes en français -->
+
+          <h2>
+            publié en
+            <strong>{book.publishDate.slice(0, 4)}</strong>
+            par
+            <strong>{book.publisherName}</strong>
+          </h2>
+
           {#if book.themes.length > 0}
             <h4>{book.themes[0]}</h4>
           {/if}
         </div>
 
-        <select
-          name="status"
-          bind:value={bookStatus}
-          onchange={updateBookStatus}
-        >
-          <option value="toRead">À lire</option>
-          <option value="inProgress">En cours</option>
-          <option value="finished">Lu</option>
-        </select>
+        <div class="btns-container">
+          <select
+            name="status"
+            bind:value={bookStatus}
+            onchange={updateBookStatus}
+          >
+            <option value="toRead">À lire</option>
+            <option value="inProgress">En cours</option>
+            <option value="finished">Lu</option>
+          </select>
+
+          <button
+            class="btn-remove"
+            onclick={openModal}
+          >
+            Retirer de la bibliothèque
+          </button>
+        </div>
 
         <p>{book.description}</p>
 
         <div class="ratings-container">
-          <span>Vous : {getCurrentUserRating()}/5</span>
-          <span>BlaBlaBook : {getAverageRating()}/5</span>
-          <span>Google : {book.googleRating}/5</span>
+          <span>Vous : <strong>{getCurrentUserRating()}/5</strong></span>
+          <span>BlaBlaBook : <strong>{getAverageRating()}/5</strong></span>
+          <span>Google : <strong>{book.googleRating}/5</strong></span>
         </div>
 
         <div class="comments">
@@ -138,13 +183,23 @@
         </div>
       </div>
     </section>
+
+    {#if showModal}
+      <ConfirmModal
+        title="Êtes-vous sûr ?"
+        message="Voulez-vous retirer ce livre de votre bibliothèque ?"
+        onConfirm={handleConfirm}
+        onCancel={handleCancel}
+      />
+    {/if}
   {/if}
 </main>
 
 <style>
   main {
+    width: 100%;
+    height: 100%;
     position: relative;
-    flex-grow: 1;
 
     display: flex;
     flex-direction: column;
@@ -154,23 +209,21 @@
 
   .book-info {
     position: relative;
-    flex-grow: 1;
+
+    width: 100%;
+    height: 100%;
+    padding: 2rem;
 
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: center;
-  }
-
-  .cover-container,
-  .infos-container {
-    flex: 1;
-    max-height: 75%;
-    max-width: 40%;
   }
 
   .cover-container {
-    height: 700px;
+    height: 500px;
+    overflow: hidden;
+    border-radius: 3px;
 
     display: flex;
     flex-direction: column;
@@ -178,14 +231,51 @@
     align-items: center;
   }
 
+  .btns-container {
+    width: 100%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .btn-remove {
+      border: none;
+      border-radius: 40px;
+      padding: 0.5rem 1rem;
+      background-color: var(--dark-green);
+      color: var(--yellow);
+      font-weight: 600;
+      transition: 200ms;
+    }
+
+    .btn-remove:hover {
+      background-color: var(--green);
+    }
+  }
+
   .infos-container {
+    margin: 1rem 0;
+
     display: flex;
     flex-direction: column;
     justify-content: center;
     align-items: start;
-    gap: 4rem;
+    gap: 1rem;
 
     color: var(--dark-green);
+
+    h1 {
+      font-size: 1.5rem;
+    }
+
+    h2 {
+      font-size: 1rem;
+      font-weight: 400;
+    }
+
+    h4 {
+      font-weight: 400;
+    }
   }
 
   .cover {
@@ -215,6 +305,12 @@
     background-color: var(--dark-green);
     color: var(--yellow);
     font-weight: 600;
+    cursor: pointer;
+    transition: 200ms;
+  }
+
+  select:hover {
+    background-color: var(--green);
   }
 
   select::picker-icon {
@@ -259,14 +355,20 @@
 
   .return-button {
     position: absolute;
-    top: 20px;
-    left: 25px;
+    top: 5px;
+    left: 10px;
     z-index: 1;
   }
 
   @media (min-width: 768px) {
     .book-info {
       flex-direction: row;
+      gap: 5rem;
+    }
+
+    .infos-container {
+      max-width: 30%;
+      gap: 2rem;
     }
   }
 </style>

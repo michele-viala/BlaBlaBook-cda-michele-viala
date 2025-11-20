@@ -4,6 +4,7 @@
   import { registerUserSchema } from "../../../shared/schemas/auth_schemas";
   import { registerUser } from "../lib/api/requester";
   import type { User } from "../types/business";
+  import { navigate } from "sv-router/generated";
 
   const formData = $state({
     username: "",
@@ -57,7 +58,8 @@
       authStore.user.username = apiResult.user.username;
       authStore.user.email = apiResult.user.email;
       authStore.user.role = apiResult.user.role;
-      window.location.href = "/";
+
+      navigate("/");
     } else {
       errorMessage = apiResult.message || "Erreur lors de l'inscription.";
     }

@@ -17,6 +17,5 @@
     "../tests/**/*.ts",
     "../tests/**/*.svelte",
     "./router.ts"
-  ],
-  "exclude": ["node_modules", "**/*.tes.ts"]
+  ]
 }
