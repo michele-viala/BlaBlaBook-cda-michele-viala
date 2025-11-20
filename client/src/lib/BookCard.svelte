@@ -35,7 +35,11 @@
   <a href={`/book/${book.id}`}>
     <div class="cover-container">
       {#if book.coverUrl}
-        <img class="cover-img" src={book.coverUrl} alt="Couverture du livre" />
+        <img
+          class="cover-img"
+          src={book.coverUrl}
+          alt="Couverture du livre"
+        />
       {:else}
         <img
           class="cover-img"
@@ -43,17 +47,17 @@
           alt="Couverture manquante"
         />
       {/if}
-    </div>
 
-    <div class="card-body">
-      <h5 class="card-title">{book.title}</h5>
-      <h6 class="card-info">
-        {book.authors.join(", ")}
-      </h6>
-      <button onclick={openModal} aria-label="Supprimer le livre">
-        <Trash />
+      <button
+        class="thrash-btn"
+        onclick={openModal}
+        aria-label="Supprimer le livre"
+      >
+        <Trash color="#ff5a5a" />
       </button>
     </div>
+
+    <h5 class="card-title">{book.title}</h5>
   </a>
 </div>
 
@@ -67,86 +71,65 @@
 {/if}
 
 <style>
-.book-card {
-  width: 100%;
-  max-width: 300px;
-  height: 460px;          /* hauteur identique pour toutes les cartes */
-  border-radius: 4px;
-  cursor: pointer;
-  transition: 100ms;
-  padding: 0.75rem;
-  box-shadow: 0 0 10px hsla(0, 0%, 0%, 0.06);
+  .book-card {
+    position: relative;
+    width: 100%;
+    max-width: 150px;
+    cursor: pointer;
+    transition: 200ms;
 
-  display: flex;
-  flex-direction: column;
-}
+    display: flex;
+    flex-direction: column;
+  }
 
-.book-card:hover {
-  scale: 1.0125;
-  box-shadow: 0 15px 30px hsla(0, 0%, 0%, 0.125);
-}
+  .book-card:hover {
+    scale: 1.0125;
 
-.cover-container {
-  width: 100%;
-  height: 350px;      /* Hauteur FIXE pour l’image */
-  border-radius: 2px;
-  overflow: hidden;   /* Empêche tout dépassement */
-  background: #fcf6d3;
-}
+    .thrash-btn {
+      opacity: 1;
+    }
+  }
 
-.cover-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;  /* Remplit sans déformer, mais CROP si nécessaire */
-}
+  .cover-container {
+    position: relative;
+    width: 100%;
+    border-radius: 3px;
+    overflow: hidden;
+    background: #fcf6d3;
+    box-shadow: 0 5px 10px hsla(0, 0%, 0%, 0.2);
+  }
 
-.card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  flex-shrink: 0;     /* Ne se fait jamais pousser hors de la carte */
-}
-
-.card-title {
-  font-weight: 700;
-  padding: 0.2rem;
-}
-
-.card-info {
-  font-weight: 500;
-}
-
-
-  /* .loader {
+  .cover-img {
     width: 100%;
     height: 100%;
+    object-fit: contain; /* Remplit sans déformer, préserve toute l'image sans cropper */
+  }
 
-    background:
-      linear-gradient(0.25turn, transparent, #fff, transparent),
-      linear-gradient(#ddd, #ddd), linear-gradient(#ddd, #ddd),
-      linear-gradient(#ddd, #ddd);
-    background-color: #fff;
-    background-repeat: no-repeat;
-    background-size:
-      100% 100%,
-      100% 270px,
-      150px 7px,
-      100px 7px;
-    background-position:
-      -215px 0,
-      0 0,
-      0 280px,
-      0 300px;
-    animation: loading 1s infinite;
-  } */
+  .card-title {
+    font-weight: 700;
+    margin-top: 0.2rem;
+  }
 
-  @keyframes loading {
-    to {
-      background-position:
-        215px 0,
-        0 0,
-        0 280px,
-        0 300px;
+  .thrash-btn {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+
+    background-color: var(--dark-green);
+    padding: 0.5rem;
+    border-radius: 100%;
+
+    opacity: 0;
+    transition: 200ms;
+  }
+
+  .thrash-btn:hover {
+    scale: 1.125;
+  }
+
+  @media (min-width: 768px) {
+    .book-card {
+      max-width: 200px;
     }
   }
 </style>
