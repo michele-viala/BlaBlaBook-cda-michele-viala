@@ -7,8 +7,7 @@
     "composite": true,
     "types": ["node"],
     "skipLibCheck": true,
-    "paths": {
-      "@shared/*": ["shared/*"],
+    
 
     /* Bundler mode */
     "moduleResolution": "bundler",

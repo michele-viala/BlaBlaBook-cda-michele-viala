@@ -1,11 +1,36 @@
-version: '3.8'
-
 services:
-  frontend:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: blablauser
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: blablabook
+    ports:
+      - "5431:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    env_file:
+      - api/.env.docker
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+
+  client:
     build:
       context: .
       dockerfile: client/Dockerfile
+      args:
+        VITE_BASE_API_URL: "http://localhost:3000/api/"
     ports:
-      - "4173:80"
-    environment:
-      - VITE_BASE_API_URL=http://localhost:3000/api/
+      - "8081:80"
+    depends_on:
+      - api
+
+volumes:
+  pgdata:

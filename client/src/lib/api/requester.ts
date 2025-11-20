@@ -1,5 +1,5 @@
 import type { User, LoginUser } from "../../types/business";
-import type { GoogleBookDTO } from "../../../../api/src/types/bookTypes";
+import type { GoogleBookDTO } from "../../types/bookTypesDTO";
 import { apiFetch } from "./fetch";
 import { ApiBookDTO } from "src/types/api";
 
