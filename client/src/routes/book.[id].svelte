@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { ApiBookDTO } from "../../../shared/types/bookTypes";
+  import type {ApiBookDTO} from "../types/bookTypesDTO";
   import { onMount } from "svelte";
   import { MoveLeft } from "@lucide/svelte";
   import { route } from "sv-router/generated";
@@ -150,15 +150,15 @@
         </div>
 
         <div class="btns-container">
-          <select
-            name="status"
-            bind:value={bookStatus}
-            onchange={updateBookStatus}
-          >
-            <option value="toRead">À lire</option>
-            <option value="inProgress">En cours</option>
-            <option value="finished">Lu</option>
-          </select>
+        <select
+          name="status"
+          bind:value={bookStatus}
+          onchange={updateBookStatus}
+        >
+          <option value="toRead">À lire</option>
+          <option value="inProgress">En cours</option>
+          <option value="finished">Lu</option>
+        </select>
 
           <button
             class="btn-remove"
@@ -218,6 +218,13 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
+  }
+
+  .cover-container,
+  .infos-container {
+    flex: 1;
+    max-height: 75%;
+    max-width: 40%;
   }
 
   .cover-container {
