@@ -5,7 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "node --watch --env-file=.env index.ts",
-    "start": "node --env-file=.env dist/index.js",
+    "start": "node --env-file=.env dist/api/index.js",
     "build": "tsc",
     "db:migrate:dev": "prisma migrate dev",
     "db:migrate:reset": "prisma migrate reset --force",
@@ -34,7 +34,7 @@
     "typescript-eslint": "^8.46.2"
   },
   "dependencies": {
-    "@prisma/client": "^6.18.0",
+    "@prisma/client": "6.18.0",
     "argon2": "^0.44.0",
     "cookie-parser": "^1.4.7",
     "cors": "^2.8.5",
@@ -42,7 +42,7 @@
     "express": "^5.1.0",
     "express-rate-limit": "^8.2.1",
     "jsonwebtoken": "^9.0.2",
-    "prisma": "^6.18.0",
+    "prisma": "6.18.0",
     "zod": "^4.1.12"
   }
 }

@@ -1,13 +1,10 @@
-import { defineConfig, env } from "prisma/config";
+import { defineConfig } from '@prisma/cli';
 import "dotenv/config";
 
 export default defineConfig({
-  schema: "./prisma/schema.prisma",
-  migrations: {
-    path: "prisma/migrations",
-  },
-  engine: "classic",
-  datasource: {
-    url: env("DATABASE_URL"),
+  datasources: {
+    db: {
+      url: process.env.DATABASE_URL, // Assurez-vous que DATABASE_URL est défini dans votre fichier .env
+    },
   },
 });
