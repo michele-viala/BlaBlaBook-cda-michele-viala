@@ -33,12 +33,11 @@
   {:else if error}
     <h2>Erreur : {error}</h2>
   {:else}
+    <div class="top-section">
+      <h1>Bonjour {authStore.user.username} !</h1>
 
-  <div class=top-section>
-    <h1>Bonjour {authStore.user.username} !</h1>
-
-    <SearchBar />
-  </div>
+      <SearchBar />
+    </div>
 
     <div class="library-container">
       {#each books as book}
@@ -53,25 +52,28 @@
 
 <style>
   main {
-    padding: 4rem;
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 2rem;
   }
+
   .top-section {
+    margin: 2rem;
+
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 1.5rem;
+    gap: 2rem;
   }
-  
+
   .library-container {
     width: 100%;
-    padding: 2rem;
+    margin: 2rem 0;
 
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 3rem;
   }
 </style>
