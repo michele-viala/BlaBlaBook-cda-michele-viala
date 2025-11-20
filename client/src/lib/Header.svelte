@@ -5,6 +5,7 @@
   import { logout } from "./api/requester";
   import { isActiveLink } from "sv-router";
   import ConfirmModal from "./ConfirmModal.svelte";
+  import { navigate } from "sv-router/generated";
 
   let showModal = $state(false);
   let isSidebarOpen = $state(false);
@@ -18,7 +19,7 @@
   async function handleLogout(event) {
     await logout();
     showModal = false;
-    window.location.href = "/";
+    navigate("/");
   }
 
   function handleCancel() {
