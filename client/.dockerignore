@@ -1,0 +1,26 @@
+# Ignorer les modules Node.js locaux, ils seront installés dans le conteneur
+node_modules
+
+# Ignorer le dossier de build local, il sera généré dans le conteneur
+dist
+
+# Fichiers de configuration spécifiques à l'environnement de développement
+.env
+.vscode/
+
+# Système de contrôle de version
+.git
+.gitignore
+
+# Logs et autres fichiers temporaires
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+*.swp
+*.swo
+
+# Le Dockerfile lui-même et la config Nginx ne doivent pas être copiés dans le contexte de build,
+# car Docker sait déjà où les trouver.
+Dockerfile
+nginx.conf

@@ -1,5 +1,5 @@
 import { prisma } from "../models/index.ts";
-import type { GoogleBookDTO } from "../../../shared/types/bookTypes.ts";
+import type { GoogleBookDTO } from "../types/bookTypes.ts";
 import { BadRequestError, NotFoundError } from "../lib/error.ts";
 
 /**

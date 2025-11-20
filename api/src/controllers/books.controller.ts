@@ -1,8 +1,8 @@
 import type { Request, Response } from "express";
 import { prisma } from "../models/index.ts";
 import { addBookToUserLibrary } from "../services/book.service.ts";
-import { GoogleBookDTOSchema } from "../../../shared/schemas/google_book_DTO.ts";
-import type { GoogleBookDTO } from "../../../shared/types/bookTypes.ts";
+import { GoogleBookDTOSchema } from "../types/schemas/google_book_DTO.ts";
+import type { GoogleBookDTO } from "../types/bookTypes.ts";
 
 export async function getAllBooks(req: Request, res: Response) {
   const books = await prisma.book.findMany();

@@ -3,7 +3,7 @@ import type { GoogleBooksVolume } from "../../types/google_api";
 import type {
   ApiBookDTO,
   GoogleBookDTO,
-} from "../../../../shared/types/bookTypes";
+} from "../../../../api/src/types/bookTypes";
 
 export function googleVolumeToDTO(volume: GoogleBooksVolume): GoogleBookDTO {
   const info = volume.volumeInfo;

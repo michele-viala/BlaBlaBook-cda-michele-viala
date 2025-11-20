@@ -15,7 +15,7 @@ import {
 import {
   registerUserSchema,
   loginUserSchema,
-} from "../../../shared/schemas/auth_schemas.ts";
+} from "../types/schemas/auth_schemas.ts";
 
 export async function registerUser(req: Request, res: Response) {
   //Valider les input avec le schema zod

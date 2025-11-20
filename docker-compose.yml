@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: client/Dockerfile
+    ports:
+      - "4173:80"
+    environment:
+      - VITE_BASE_API_URL=http://localhost:3000/api/
