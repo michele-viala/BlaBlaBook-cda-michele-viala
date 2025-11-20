@@ -96,7 +96,7 @@ export async function addBookToLibrary(GoogleBookDTO: GoogleBookDTO) {
   });
 }
 
-export async function removeBookFromLibrary(bookId: string) {
+export async function removeBookFromLibrary(bookId: number) {
   try {
     const response = await fetch(`${baseApiURL}library/mine`, {
       method: "DELETE",

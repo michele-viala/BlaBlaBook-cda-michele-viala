@@ -73,7 +73,7 @@ export async function removeBookToLibrary(req: Request, res: Response) {
   // const { id } = await bookDeleteDTOSchema.parseAsync(req.body);
   const userId = req.userId;
   const { bookId } = req.body;
-  console.log(bookId);
+  console.log(typeof bookId, bookId);
 
   const bookToRemove = await prisma.book.findUnique({ where: { id: bookId } });
   if (!bookToRemove) return res.status(404).json({ error: "Livre non trouvé" });
