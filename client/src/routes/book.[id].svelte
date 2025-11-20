@@ -157,6 +157,7 @@
     flex-grow: 1;
 
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
   }
@@ -261,5 +262,11 @@
     top: 20px;
     left: 25px;
     z-index: 1;
+  }
+
+  @media (min-width: 768px) {
+    .book-info {
+      flex-direction: row;
+    }
   }
 </style>
