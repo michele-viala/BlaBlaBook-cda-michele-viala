@@ -63,7 +63,6 @@
 
     if (result.success) {
       console.log(result.message);
-      // onRemove?.(book.id);
       navigate("/library");
     } else {
       console.error(result.message);
