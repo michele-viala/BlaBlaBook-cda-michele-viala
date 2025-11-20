@@ -91,7 +91,7 @@
             selected>Titre</option
           >
           <option value="authors">Auteur</option>
-          <option value="pusblishedDate">Publié en</option>
+          <option value="publishedDate">Publié en</option>
         </select>
 
         <button
