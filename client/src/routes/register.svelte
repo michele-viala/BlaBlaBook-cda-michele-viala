@@ -4,7 +4,6 @@
   import { registerUserSchema } from "../schemas/auth_schemas";
   import { registerUser } from "../lib/api/requester";
   import type { User } from "../types/business";
-  import { navigate } from "sv-router/generated";
 
   const formData = $state({
     username: "",
