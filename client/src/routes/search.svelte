@@ -223,13 +223,8 @@
         align-items: center;
       }
 
-      ::picker(select) {
-        border: none;
-        border-radius: 10px;
-        color: var(--dark-green);
-        font-weight: 600;
-        box-shadow: 0 0 20px hsla(0, 0%, 0%, 0.2);
-      }
+      /* Removed ::picker(select) pseudo-element due to lack of browser support.
+         If custom picker styling is needed, consider using a wrapper and a positioned icon. */
 
       option {
         padding: 0.5rem 1rem;
