@@ -137,7 +137,11 @@
 
             <h5>
               <span class="light">de</span>
-              {result.authors.join(", ")}
+              {#if result.authors}
+                {result.authors.join(", ")}
+              {:else}
+                Auteur inconnu
+              {/if}
             </h5>
 
             <h5>
