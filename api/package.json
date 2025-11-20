@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "dev": "node --watch --env-file=.env index.ts",
-    "start": "node --env-file=.env index.ts",
+    "start": "node --env-file=.env dist/index.js",
+    "build": "tsc",
     "db:migrate:dev": "prisma migrate dev",
     "db:migrate:reset": "prisma migrate reset --force",
     "db:migrate:deploy": "prisma migrate deploy",

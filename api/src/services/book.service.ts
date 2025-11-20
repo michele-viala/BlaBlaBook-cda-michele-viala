@@ -1,5 +1,4 @@
 import { prisma } from "../models/index.ts";
-import type { AddBookResult } from "../types/book.types.ts";
 import type { GoogleBookDTO } from "../../../shared/types/bookTypes.ts";
 import { BadRequestError, NotFoundError } from "../lib/error.ts";
 
@@ -10,7 +9,7 @@ import { BadRequestError, NotFoundError } from "../lib/error.ts";
 export async function addBookToUserLibrary(
   userId: number,
   GoogleBookDTO: GoogleBookDTO
-): Promise<AddBookResult> {
+) {
   // 1. Vérifier si le livre existe déjà dans la bibliothèque du user
   const existingUserBook = await prisma.usersToBooks.findFirst({
     where: {
@@ -50,10 +49,10 @@ export async function addBookToUserLibrary(
   if (!book) {
     // 3a. Gérer le Publisher
     const publisher = await prisma.publisher.upsert({
-      where: { name: GoogleBookDTO.publisher },
+      where: { name: GoogleBookDTO.publisher ?? "Unknown Publisher" },
       update: {},
       create: {
-        name: GoogleBookDTO.publisher,
+        name: GoogleBookDTO.publisher ?? "Unknown Publisher",
       },
     });
     if (!publisher) {
@@ -63,7 +62,7 @@ export async function addBookToUserLibrary(
     // 3b. Gérer les Authors
     const authorIds: number[] = [];
 
-    for (const authorData of GoogleBookDTO.authors) {
+    for (const authorData of GoogleBookDTO.authors || []) {
       const author = await prisma.author.upsert({
         where: { name: authorData },
         update: {},
