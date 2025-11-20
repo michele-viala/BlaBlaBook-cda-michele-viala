@@ -121,7 +121,7 @@
           {#if result.coverUrl}
             <img
               src={result.coverUrl}
-              alt=""
+              alt={"Couverture du livre " + result.title}
             />
           {:else}
             <img
