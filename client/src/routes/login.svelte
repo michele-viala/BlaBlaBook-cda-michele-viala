@@ -3,7 +3,6 @@
   import { login } from "../lib/api/requester";
   import { loginUserSchema } from "../schemas/auth_schemas";
   import Loader from "../lib/Loader.svelte";
-  import { navigate } from "sv-router/generated";
 
   const formData = $state({
     email: "",
