@@ -102,7 +102,7 @@
   .cover-img {
     width: 100%;
     height: 100%;
-    object-fit: contain; /* Remplit sans déformer, mais CROP si nécessaire */
+    object-fit: contain; /* Remplit sans déformer, préserve toute l'image sans cropper */
   }
 
   .card-title {
