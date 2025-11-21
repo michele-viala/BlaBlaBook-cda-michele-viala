@@ -3,7 +3,7 @@ services:
     image: postgres:17
     environment:
       POSTGRES_USER: blablauser
-      POSTGRES_PASSWORD: password
+      POSTGRES_PASSWORD: Bl4blab00k!!!
       POSTGRES_DB: blablabook
     ports:
       - "5431:5432"
