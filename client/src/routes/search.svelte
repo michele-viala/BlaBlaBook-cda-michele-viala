@@ -133,7 +133,13 @@
 
         <div class="result-body">
           <div class="info-container">
-            <h3>{result.title}</h3>
+            <a
+              class="clickable"
+              href="/toto/{result.selfLink.split('/').pop()}"
+              style="cursor: pointer;"
+            >
+              <h3>{result.title}</h3>
+            </a>
 
             <h5>
               <span class="light">de</span>
