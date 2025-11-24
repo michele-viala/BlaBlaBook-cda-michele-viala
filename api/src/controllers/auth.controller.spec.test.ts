@@ -27,7 +27,7 @@ describe("[POST] /api/auth/register", () => {
             "Le mot de passe stocké n'est pas le hachage correct du mot de passe fourni."
         );
 
-        // La ligne suivante vérifie juste que le hachage est présent et n'est pas le mot de passe en clair
+        //vérifie juste que le hachage est présent et n'est pas le mot de passe en clair
         assert.match(userFromDatabase.password, /\$/);
     });
 
