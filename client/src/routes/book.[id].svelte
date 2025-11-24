@@ -370,5 +370,6 @@
       max-width: 30%;
       gap: 2rem;
     }
+    
   }
 </style>
