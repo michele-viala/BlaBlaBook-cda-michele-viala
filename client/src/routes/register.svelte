@@ -134,9 +134,9 @@
             required
           />
           {#if errors.password}
-            <p>Le mot doit contenir :</p>
+            <p class="error">Le mot de passe doit contenir :</p>
             {#each errors.password as message}
-              <p>{message.replace("Le mot de passe doit contenir ", "")}</p>
+              <p class="error">{message.replace("Le mot de passe doit contenir ", "")}</p>
             {/each}
           {/if}
         </div>
@@ -159,7 +159,7 @@
         </div>
         {#if errors.confirmPassword}
           {#each errors.confirmPassword as message}
-            <p>{message}</p>
+            <p class="error">{message}</p>
           {/each}
         {/if}
       </div>
