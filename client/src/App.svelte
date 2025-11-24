@@ -12,24 +12,22 @@
   });
 </script>
 
-<main>
-  <div class="main-container">
-    <Header />
-
+<div class="app-container">
+  <Header />
+  <main>
     <Router />
-
-    <Footer />
-  </div>
-</main>
+  </main>
+  <Footer />
+</div>
 
 <style>
-  .main-container {
-    width: 100vw;
-    height: 100vh;
-
+  .app-container {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
+    min-height: 100vh; /* vraie hauteur visible */
+  }
+  main {
+    flex: 1; /* Le contenu prend TOUT l'espace restant */
+    padding: 1rem;
   }
 </style>

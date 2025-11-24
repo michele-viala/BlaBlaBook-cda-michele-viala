@@ -176,6 +176,7 @@
   }
 
   .hidden {
+    display: none;
     right: -200px;
     box-shadow: none;
     pointer-events: none;
@@ -189,6 +190,7 @@
   /* Desktop */
   @media (min-width: 768px) {
     .hidden {
+      display: flex;
       visibility: visible;
       right: 0;
       pointer-events: auto;
