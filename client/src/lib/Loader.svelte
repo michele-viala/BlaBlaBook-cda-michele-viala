@@ -1,11 +1,19 @@
 <script>
 </script>
 
-<main>
+<div class="loader-container">
   <div class="loader"></div>
-</main>
+</div>
 
 <style>
+  .loader-container {
+    display: flex;
+    justify-content: center; /* centre horizontalement */
+    align-items: center; /* centre verticalement */
+    height: 100%; /* prend toute la hauteur de la fenêtre */
+    width: 100%;
+  }
+
   .loader {
     width: 50px;
     padding: 8px;
