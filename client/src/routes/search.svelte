@@ -5,11 +5,10 @@
   import { addBookToLibrary } from "../lib/api/requester";
   import { googleVolumeToDTO } from "../lib/mappers/mappers";
   import { Toaster, toast } from "svelte-sonner";
-  import { searchData } from "../lib/store/search_data.svelte";
+  import { searchData, query  } from "../lib/store/search_data.svelte";
 
   import { ChevronUp, ChevronDown } from "@lucide/svelte";
 
-  let query = $state("");
   let searchSubmitted = $state(false);
   // key = title | author | publishedDate
   // let sortKey = $state(null);
@@ -20,7 +19,7 @@
     event.preventDefault();
 
     // Récupère les résultats de recherche bruts depuis Google Books
-    const response = await searchBook(query);
+    const response = await searchBook(query.query);
     // Convertit chaque volume Google en DTO interne
     searchData.bookDTOs = response.items?.map(googleVolumeToDTO) ?? [];
 
@@ -75,7 +74,7 @@
 
   <div class="search-container">
     <SearchBar
-      bind:value={query}
+      bind:value={query.query}
       {handleSearch}
     />
 
@@ -112,7 +111,7 @@
 
   {#if searchData.bookDTOs.length > 0}
     <h2 class="results-number">
-      {searchData.bookDTOs.length} résultats pour : "{query}"
+      {searchData.bookDTOs.length} résultats pour : "{query.query}"
     </h2>
 
     {#each searchData.bookDTOs as result}
