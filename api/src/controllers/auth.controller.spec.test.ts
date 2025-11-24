@@ -30,4 +30,26 @@ describe("[POST] /api/auth/register", () => {
         // La ligne suivante vérifie juste que le hachage est présent et n'est pas le mot de passe en clair
         assert.match(userFromDatabase.password, /\$/);
     });
+
+    it("should not register the user if the email is already taken", async () => {
+    // ARRANGE
+    const USER = {
+      username: "Test-username",
+      email: "test@oclock.io",
+      password: "P4$$Mundo42",
+      confirmPassword: "P4$$Mundo42"
+    };
+    await prisma.user.create({ data: {
+      username: "Already existing user",
+      email: USER.email,
+      password: "1234"
+    } });
+
+    // ACT
+    const { status } = await httpRequester.post("/auth/register", USER);
+
+    // ASSERT
+    assert.equal(status, 409);
+  });
 });
+
