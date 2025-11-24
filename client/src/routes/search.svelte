@@ -302,6 +302,14 @@
     font-weight: 500;
   }
 
+  .clickable h3 {
+  transition: transform 0.2s ease-in-out; /* animation fluide */
+}
+
+.clickable:hover h3 {
+  transform: scale(1.05); /* agrandissement de 5% */
+}
+
   @media (min-width: 768px) {
     .search-result {
       max-width: 40vw;
