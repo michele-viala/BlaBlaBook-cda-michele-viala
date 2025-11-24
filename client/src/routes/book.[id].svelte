@@ -220,7 +220,8 @@
   }
 
   .cover-container {
-    max-height: 300px;
+    max-height: 500px;
+    max-width: 400px;
     border-radius: 3px;
     box-shadow: 0 5px 5px hsla(0, 0%, 0%, 0.125);
 

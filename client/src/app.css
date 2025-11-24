@@ -10,6 +10,15 @@
   --orange: #cb9960;
 }
 
+/* FIX STICKY FOOTER SCROLL ISSUE */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  /* J'enlève overflow: hidden; ici */
+}
+
+
 * {
   font-family: "Quicksand", sans-serif;
 }
