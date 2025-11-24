@@ -14,7 +14,7 @@
 
 <div class="app-container">
   <Header />
-  <main>
+  <main class="layout-main">
     <Router />
   </main>
   <Footer />
@@ -26,8 +26,10 @@
     flex-direction: column;
     min-height: 100vh; /* vraie hauteur visible */
   }
-  main {
+  .layout-main {
     flex: 1; /* Le contenu prend TOUT l'espace restant */
     padding: 1rem;
+    display: flex;
+    justify-content: center;
   }
 </style>

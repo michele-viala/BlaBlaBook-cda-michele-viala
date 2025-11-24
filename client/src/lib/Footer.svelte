@@ -1,18 +1,14 @@
-
-<main>
+<footer>
   <span>Copyright 2025</span>
-</main>
+</footer>
 
 <style>
-  main {
-    width: 100vw;
+  footer {
+    width: 100%;
     background-color: var(--dark-green);
-    padding: 0.5rem 1.5rem;
     color: var(--yellow);
+    text-align: center;
+    padding: 0.5rem 1.5rem;
     font-weight: 600;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
   }
 </style>

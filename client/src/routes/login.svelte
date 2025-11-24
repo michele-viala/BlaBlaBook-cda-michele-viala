@@ -54,7 +54,7 @@
   }
 </script>
 
-<main>
+<section>
   {#if isLoading}
     <Loader />
   {:else}
@@ -115,22 +115,14 @@
       </button>
     </form>
   {/if}
-</main>
+</section>
 
 <style>
-  main {
-    height: 100%;
-    width: 100%;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-  }
-
+  
   form {
     height: 75%;
     width: 100%;
-
+    margin-top: 4rem;
     display: flex;
     flex-direction: column;
     justify-content: center;

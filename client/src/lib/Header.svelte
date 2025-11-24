@@ -27,7 +27,7 @@
   }
 </script>
 
-<main>
+<header>
   <a href="/">
     <div class="left-container">
       <div class="logo-container">
@@ -93,7 +93,7 @@
       </a>
     {/if}
   </nav>
-</main>
+</header>
 
 {#if showModal}
   <ConfirmModal
@@ -105,8 +105,7 @@
 {/if}
 
 <style>
-  main {
-    width: 100vw;
+  header {
     background-color: var(--dark-green);
     padding: 0.5rem 1.5rem;
 
@@ -181,6 +180,7 @@
     box-shadow: none;
     pointer-events: none;
     visibility: hidden;
+    display: none;
   }
 
   .btn-burger {
@@ -194,6 +194,7 @@
       visibility: visible;
       right: 0;
       pointer-events: auto;
+      display: flex;
     }
 
     nav {
