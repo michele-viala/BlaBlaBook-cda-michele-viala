@@ -16,8 +16,4 @@ router.post("/refresh", authController.refreshTokens);
 router.post("/logout", authController.logoutUser);
 
 //route privé
-router.get(
-  "/profile",
-  checkRoles(["member", "admin"]),
-  authController.getProfile
-);
+router.get("/profile", checkRoles(["member", "admin"]), authController.getProfile);
